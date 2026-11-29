@@ -37,6 +37,11 @@ const cvProfiles = [
     description: "Rafique, the Digital Architect of Faith with his AI and App development skills bridges Technical Mastery with Islamic Scholarship for Dawah.",
     file: "/cv-ai-app-islamic.pdf"
   },
+    {
+    title: "Digital-Madrasa-Portfolio",
+    description: "Lists around fifty freely accessible Islamic educational applications, interactive games, quizzes, and knowledge resources.",
+    file: "/cv-digital-madrasa.pdf"
+  },
   {
     title: "BCDC-IOU Medical Ethics Certificate Course Developer",
     description: "Shows Rafique's Bridge to Masters expertise, and IT skills are the core competencies for building the Medical Ethics Certificate Course.",
