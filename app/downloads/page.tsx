@@ -38,7 +38,7 @@ const cvProfiles = [
     file: "/cv-ai-app-islamic.pdf"
   },
     {
-    title: "Digital-Madrasa-Portfolio",
+    title: "Digital Madrasa Portfolio",
     description: "Lists around fifty freely accessible Islamic educational applications, interactive games, quizzes, and knowledge resources.",
     file: "/cv-digital-madrasa.pdf"
   },
