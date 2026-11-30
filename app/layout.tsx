@@ -9,9 +9,9 @@ import { Suspense } from "react"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Dr. Essa Mohamed Rafique - CV",
+  title: "Dr. Essa Mohamed Rafique | Professional Portfolio",
   description:
-    "CV of Dr. Essa Mohamed Rafique - UN & WHO Consultant, Application Programmer, and Public Health Specialist",
+    "Professional portfolio of Dr. Essa Mohamed Rafique across health and scientific research, community development, and faith and inter-faith education.",
   icons: {
     icon: "/success.ico",
   },
