@@ -129,7 +129,43 @@
   }
   .hero h1 { font-family: 'Amiri', serif; font-size: 1.7rem; font-weight: 700; margin: 0 0 .35rem; line-height: 1.25; }
   .hero h1 .ar { font-family: 'Noto Naskh Arabic', serif; direction: rtl; font-size: 1.4rem; }
-  .hero p { margin: 0; font-size: .93rem; opacity: .96; max-width: 64ch; }
+  .hero p { margin: 0 0 1rem; font-size: .93rem; opacity: .96; max-width: 64ch; }
+
+  /* Set selector links */
+  .set-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .15rem;
+  }
+  .set-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    background: rgba(255,255,255,.14);
+    border: 1.5px solid rgba(255,255,255,.28);
+    color: #fff;
+    text-decoration: none;
+    font-size: .8rem;
+    font-weight: 600;
+    padding: .38rem .9rem;
+    border-radius: var(--radius-pill);
+    transition: background .15s, border-color .15s, transform .12s;
+  }
+  .set-link:hover {
+    background: rgba(255,255,255,.25);
+    border-color: rgba(255,255,255,.5);
+    transform: translateY(-1px);
+  }
+  .set-link.active {
+    background: #fff;
+    color: var(--primary-dark);
+    border-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12);
+  }
+  .set-link .set-num {
+    font-weight: 700;
+  }
 
   /* ── Deck ── */
   .deck-section {
@@ -795,6 +831,19 @@
     <div class="set-badge" id="setBadge">📚 Set 1 of 3 · Names 1–33</div>
     <h1>Match the Name — <span class="ar">أَسْمَاءُ اللَّه</span></h1>
     <p>One Arabic Name appears in the deck. Drag it (or tap it and then tap a box) into the English meaning that matches it best. Names you get right on the first try count toward your score.</p>
+
+    <!-- Direct links for each set -->
+    <div class="set-selector" id="setSelector" aria-label="Choose a set">
+      <a href="?set=1" class="set-link" data-set="1">
+        <span class="set-num">Set 1</span> · Names 1–33
+      </a>
+      <a href="?set=2" class="set-link" data-set="2">
+        <span class="set-num">Set 2</span> · Names 34–66
+      </a>
+      <a href="?set=3" class="set-link" data-set="3">
+        <span class="set-num">Set 3</span> · Names 67–99
+      </a>
+    </div>
   </section>
 
   <!-- Deck -->
@@ -831,7 +880,7 @@
 
   <!-- Bottom actions -->
   <div class="bottom-actions">
-    <button class="btn btn-secondary" id="resetBtn">⟳ Start Over</button>
+    <button class="btn btn-secondary" id="resetBtn">⟳ Start Over (Set 1)</button>
     <button class="btn btn-primary" id="nextSetBtn" style="display:none;">Continue to Next Set →</button>
   </div>
 
@@ -999,6 +1048,15 @@ function shuffle(arr) {
   return a;
 }
 
+/* ─── Read starting set from URL (?set=1|2|3) ─── */
+function getInitialSetIndex() {
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get('set');
+  const n = parseInt(raw, 10);
+  if (n >= 1 && n <= TOTAL_SETS) return n - 1;
+  return 0;
+}
+
 /* ═══════════════════ STATE ═══════════════════ */
 const state = {
   setIdx: 0,
@@ -1057,6 +1115,12 @@ function initSet(setIndex) {
   setDisplay.textContent = String(setIndex + 1);
   setBadge.textContent = `📚 Set ${setIndex + 1} of ${TOTAL_SETS} · Names ${setIndex * SET_SIZE + 1}–${setIndex * SET_SIZE + setNames.length}`;
 
+  // Highlight the active set link
+  document.querySelectorAll('.set-link').forEach(link => {
+    const s = parseInt(link.dataset.set, 10);
+    link.classList.toggle('active', s === setIndex + 1);
+  });
+
   learnedTotal.textContent = String(setNames.length);
   learnedCount.textContent = '0';
   learnedGrid.innerHTML = '';
@@ -1074,6 +1138,7 @@ function initSet(setIndex) {
   prepareQuestion();
   updateStats();
 }
+
 /* ═══════════════════ PREPARE A QUESTION ═══════════════════ */
 function prepareQuestion() {
   if (state.currentIdx >= state.deck.length) {
@@ -1393,19 +1458,19 @@ function finishSet() {
 /* ═══════════════════ EVENT WIRING ═══════════════════ */
 nextSetBtn.addEventListener('click', () => {
   if (state.setIdx < TOTAL_SETS - 1) {
-    initSet(state.setIdx + 1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Navigate via URL so the set link is shareable / bookmarkable
+    window.location.href = `?set=${state.setIdx + 2}`;
   }
 });
 
 document.getElementById('continueFromResults').addEventListener('click', () => {
   if (state.setIdx < TOTAL_SETS - 1) {
-    initSet(state.setIdx + 1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.location.href = `?set=${state.setIdx + 2}`;
   }
 });
 
 document.getElementById('replaySet').addEventListener('click', () => {
+  // Replay current set (keep the same ?set= param)
   initSet(state.setIdx);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
@@ -1423,8 +1488,8 @@ resultsOverlay.addEventListener('click', (e) => {
 });
 
 resetBtn.addEventListener('click', () => {
-  initSet(0);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Always return to Set 1 via clean URL
+  window.location.href = '?set=1';
 });
 
 document.addEventListener('keydown', (e) => {
@@ -1537,7 +1602,7 @@ function toggleWrongAnswersList() {
 }
 
 /* ═══════════════════ BOOT ═══════════════════ */
-initSet(0);
+initSet(getInitialSetIndex());
 </script>
 </body>
 </html>
