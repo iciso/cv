@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islamic Concepts &amp; Foundations — Interactive Matching Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-deep: #064e3b;
+      --emerald-mid: #047857;
+      --emerald-light: #ecfdf5;
+      --gold-accent: #b45309;
+      --gold-soft: #fef3c7;
+      --ivory-bg: #faf8f5;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ivory-bg);
+      color: #1f2937;
+      /* Subtle Islamic geometric octagram lattice background */
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23064e3b' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M32 4l6.5 11.26L51.5 15.26 45 26.52 51.5 37.78 38.5 37.78 32 49.04 25.5 37.78 12.5 37.78 19 26.52 12.5 15.26 25.5 15.26z'/%3E%3Ccircle cx='32' cy='26.52' r='7.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Interactive Card Styling & Transitions */
+    .match-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+      user-select: none;
+    }
+
+    .match-card:hover:not(.matched):not(.disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(6, 78, 59, 0.12);
+    }
+
+    .match-card.selected {
+      border-color: #d97706 !important;
+      background-color: #fffbeb !important;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.28);
+      transform: scale(1.015);
+    }
+
+    .match-card.drag-over {
+      border-color: #059669 !important;
+      background-color: #ecfdf5 !important;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.32);
+      transform: scale(1.02);
+    }
+
+    .match-card.matched {
+      border-color: #10b981 !important;
+      background-color: #ecfdf5 !important;
+      color: #065f46 !important;
+      opacity: 0.82;
+      cursor: default;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake-error {
+      animation: shakeError 0.4s ease-in-out;
+      border-color: #ef4444 !important;
+      background-color: #fef2f2 !important;
+    }
+
+    @keyframes pulseSuccess {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .pulse-success {
+      animation: pulseSuccess 0.36s ease-out;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header Banner -->
+  <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-lg border-b-4 border-amber-500/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/45 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L14.8 8.2L21.5 9.1L16.6 13.8L17.8 20.5L12 17.3L6.2 20.5L7.4 13.8L2.5 9.1L9.2 8.2L12 2Z" />
+              <circle cx="12" cy="12" r="2.8" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Islamic Concepts &amp; Foundations</h1>
+              <span class="font-arabic text-amber-300 text-lg sm:text-xl leading-none">أصول العلم ومقاصد الشريعة</span>
+            </div>
+            <p class="text-emerald-200 text-xs sm:text-sm mt-0.5">Interactive matching &amp; reference guide: Wudu, Shahadah Conditions, Levels of Din &amp; Maqasid al-Shariah</p>
+          </div>
+        </div>
+
+        <!-- Telemetry Counters & Audio Toggle -->
+        <div class="flex items-center flex-wrap gap-2 sm:gap-2.5">
+          <div class="bg-emerald-950/65 border border-emerald-700/70 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Score</span>
+            <span id="scoreDisplay" class="text-base sm:text-lg font-bold text-amber-300">0</span>
+          </div>
+          <div class="bg-emerald-950/65 border border-emerald-700/70 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Streak</span>
+            <span id="streakDisplay" class="text-base sm:text-lg font-bold text-white">0🔥</span>
+          </div>
+          <div class="bg-emerald-950/65 border border-emerald-700/70 rounded-xl px-3 py-1.5 flex items-center gap-2" title="Elapsed Time on Current Set">
+            <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Time</span>
+            <span id="timerDisplay" class="text-base sm:text-lg font-mono font-bold text-emerald-100">00:00</span>
+          </div>
+          <div class="bg-emerald-950/65 border border-emerald-700/70 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Mastered</span>
+            <span id="masteredCountDisplay" class="text-base sm:text-lg font-bold text-emerald-300">0/4</span>
+          </div>
+          <button id="soundToggleBtn" title="Toggle Chimes" class="p-2.5 rounded-xl bg-emerald-800/85 hover:bg-emerald-700 border border-emerald-600/60 text-emerald-100 transition cursor-pointer" aria-label="Toggle Sound">
+            <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <svg id="soundOffIcon" class="w-5 h-5 hidden text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Category Selector Tabs (4 Core Sets + Play All Combined Mode) -->
+    <section aria-label="Select Concept Set">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-900/75">Select Study &amp; Matching Module</h2>
+        <div class="flex items-center gap-2">
+          <span id="overallProgressText" class="text-xs font-semibold text-amber-900 bg-amber-100/90 px-2.5 py-0.5 rounded-full border border-amber-300/70">0% Core Mastery</span>
+        </div>
+      </div>
+      <div id="categoryTabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Active Set Header & Mode Controls -->
+    <section class="bg-white/95 backdrop-blur rounded-2xl shadow-sm border border-emerald-900/10 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="activeSetBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900">Set 1 of 4</span>
+          <h3 id="activeSetTitle" class="text-lg sm:text-xl font-bold text-gray-900">The 4 Pillars of Wudu (Ablution)</h3>
+          <span id="activeSetArabic" class="font-arabic text-lg text-amber-700 font-bold">أركان الوضوء الأربعة</span>
+        </div>
+        <p id="activeSetSubtitle" class="text-sm text-gray-600">Match each obligatory pillar of ablution with its exact anatomical boundary and ruling.</p>
+      </div>
+
+      <!-- Mode Switcher & Action Controls -->
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <!-- Match Game vs Study Reference -->
+        <div class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200" role="group">
+          <button id="playModeBtn" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 bg-emerald-800 text-white shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Match Game
+          </button>
+          <button id="studyModeBtn" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-emerald-900 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            Study Reference
+          </button>
+        </div>
+
+        <!-- Hint Button -->
+        <button id="hintBtn" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          Hint
+        </button>
+
+        <!-- Shuffle / Reset Button -->
+        <button id="resetSetBtn" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Shuffle &amp; Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- Scholarly Note Callout (Contextual per Set, e.g. Tartib & Muwalat for Wudu) -->
+    <div id="scholarlyNoteBanner" class="rounded-xl px-4 py-3 bg-amber-50/95 border border-amber-200/90 text-amber-950 text-xs sm:text-sm flex items-start gap-2.5">
+      <span class="text-base shrink-0 mt-0.5">📜</span>
+      <p id="scholarlyNoteText" class="leading-relaxed"></p>
+    </div>
+
+    <!-- Dynamic Status Feedback Banner -->
+    <div id="feedbackBanner" class="rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between bg-emerald-50 border border-emerald-200 text-emerald-900 transition-all">
+      <div class="flex items-center gap-2.5">
+        <span id="feedbackIcon" class="text-base">✨</span>
+        <span id="feedbackText">Select a Concept on the left, then tap (or drag onto) its matching Definition on the right.</span>
+      </div>
+      <div class="text-xs font-bold bg-white px-2.5 py-1 rounded-lg border border-emerald-200 text-emerald-800 shrink-0 ml-2">
+        Matched: <span id="setProgressCounter">0 / 4</span>
+      </div>
+    </div>
+
+    <!-- MATCH GAME BOARD VIEW -->
+    <section id="gameBoardView" class="space-y-4">
+      <!-- Progress Bar -->
+      <div class="w-full bg-stone-200/85 rounded-full h-2.5 overflow-hidden">
+        <div id="setProgressBar" class="bg-gradient-to-r from-emerald-600 to-amber-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Two-Column Matching Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start">
+        <!-- Left Column: Arabic & Transliterated Concepts -->
+        <div class="md:col-span-5 space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900">1. Concepts &amp; Terms</h4>
+            <span class="text-xs text-gray-500">Tap or Drag</span>
+          </div>
+          <div id="termsColumn" class="space-y-2.5">
+            <!-- Term cards injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Center Visual Direction Indicator (Desktop) -->
+        <div class="hidden md:flex md:col-span-1 justify-center pt-10 text-emerald-800/30">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+        </div>
+
+        <!-- Right Column: Definitions & Explanations -->
+        <div class="md:col-span-6 space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900">2. Definitions &amp; Rulings</h4>
+            <span class="text-xs text-gray-500">Tap or Drop Here</span>
+          </div>
+          <div id="definitionsColumn" class="space-y-2.5">
+            <!-- Definition cards injected dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY REFERENCE VIEW -->
+    <section id="studyBoardView" class="hidden space-y-4">
+      <div class="bg-emerald-900/5 border border-emerald-900/15 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <span class="text-2xl">📖</span>
+          <div>
+            <h4 class="font-bold text-emerald-950 text-sm sm:text-base">Structured Study Reference</h4>
+            <p class="text-xs sm:text-sm text-emerald-900/80">Review the Arabic terms, transliterations, and precise meanings before testing yourself.</p>
+          </div>
+        </div>
+        <button id="startQuizFromStudyBtn" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer shrink-0">
+          Practice Matching →
+        </button>
+      </div>
+
+      <div id="studyCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Study cards injected dynamically -->
+      </div>
+    </section>
+
+    <!-- Set Completion Celebration Banner -->
+    <section id="completionBanner" class="hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl border-2 border-amber-400/75 text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-400/20 border border-amber-300 text-3xl mx-auto">
+        🌙
+      </div>
+      <div class="space-y-1">
+        <p class="font-arabic text-2xl text-amber-300">بَارَكَ ٱللَّٰهُ فِيكَ — أحسنت!</p>
+        <h3 id="completionTitle" class="text-2xl font-bold">Module Completed!</h3>
+        <p id="completionMessage" class="text-emerald-100 text-sm sm:text-base max-w-xl mx-auto">
+          You have accurately matched all concepts in this module.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="replaySetBtn" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm transition cursor-pointer">
+          Replay This Module
+        </button>
+        <button id="nextSetBtn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-sm shadow-md transition cursor-pointer">
+          Continue to Next Module →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-emerald-900/10 bg-white/70 py-4 px-4 text-center text-xs text-gray-500">
+    <p>Islamic Concepts &amp; Foundations Reference • Arkan al-Wudu, Shurut al-Shahadah, Maratib al-Din &amp; Maqasid al-Shariah</p>
+  </footer>
+
+  <script>
+    /**
+     * Core Dataset of the 4 Requested Islamic Concept Sets
+     */
+    const CORE_SETS = [
+      {
+        id: 'pillars-wudu',
+        shortTitle: '4 Pillars of Wudu',
+        title: 'The 4 Pillars of Wudu (Ablution)',
+        arabic: 'أركان الوضوء الأربعة',
+        badge: 'Set 1 • 4 Pillars',
+        subtitle: 'The four Qur’anic integrals (Fara’id / Arkan) of ritual ablution established in Surah Al-Ma’idah (5:6).',
+        scholarlyNote: 'Jurisprudential Note: All four Sunni schools agree on these 4 Qur’anic pillars. Additionally, the Shafi’i and Hanbali schools count Sequence (Tartib — الترتيب) as a 5th pillar, while the Maliki and Hanbali schools also require Continuity (Muwalat — الموالاة, washing limbs without long interruption).',
+        items: [
+          {
+            id: 'wudu-1',
+            term: '1. Washing the Face (Ghasl al-Wajh)',
+            arabic: 'غسل الوجه',
+            category: '1st Pillar of Wudu',
+            definition: 'Washing the entire face once from the normal hairline of the forehead down to the bottom of the chin, and from ear to ear (including rinsing mouth and nose in several schools).'
+          },
+          {
+            id: 'wudu-2',
+            term: '2. Washing Both Arms to the Elbows (Ghasl al-Yadayn)',
+            arabic: 'غسل اليدين إلى المرفقين',
+            category: '2nd Pillar of Wudu',
+            definition: 'Washing both hands and forearms completely from the fingertips up to and including the elbows.'
+          },
+          {
+            id: 'wudu-3',
+            term: '3. Wiping Over the Head (Mash al-Ra’s)',
+            arabic: 'مسح الرأس',
+            category: '3rd Pillar of Wudu',
+            definition: 'Wiping wet hands over the head (from the front hairline to the nape of the neck and back, including the ears as part of the head).'
+          },
+          {
+            id: 'wudu-4',
+            term: '4. Washing Both Feet to the Ankles (Ghasl al-Rijlayn)',
+            arabic: 'غسل الرجلين إلى الكعبين',
+            category: '4th Pillar of Wudu',
+            definition: 'Washing both feet thoroughly from the tips of the toes up to and including the protruding ankle bones on each side.'
+          }
+        ]
+      },
+      {
+        id: 'conditions-shahadah',
+        shortTitle: '8 Conditions of Shahadah',
+        title: 'The 8 Conditions of the Shahadah (Testimony of Faith)',
+        arabic: 'شروط لا إله إلا الله الثمانية',
+        badge: 'Set 2 • 8 Conditions',
+        subtitle: 'The eight essential conditions (Shurut) required for "La ilaha illallah" to be valid and beneficial.',
+        scholarlyNote: 'Scholarly Note: Wahb ibn Munabbih (rahimahullah) famously explained that "La ilaha illallah" is the key to Paradise, and every key has teeth (conditions) that allow it to open the lock.',
+        items: [
+          {
+            id: 'shahadah-1',
+            term: '1. Knowledge (Al-‘Ilm)',
+            arabic: 'العلم المنافي للجهل',
+            category: 'Condition 1 of 8',
+            definition: 'Understanding the true meaning of the testimony—what it negates (all false deities) and what it affirms (sole worship of Allah)—dispelling ignorance.'
+          },
+          {
+            id: 'shahadah-2',
+            term: '2. Certainty (Al-Yaqin)',
+            arabic: 'اليقين المنافي للشك',
+            category: 'Condition 2 of 8',
+            definition: 'Having firm, unwavering conviction in the truth of the Shahadah in one’s heart, completely dispelling doubt or hesitation.'
+          },
+          {
+            id: 'shahadah-3',
+            term: '3. Acceptance (Al-Qabul)',
+            arabic: 'القبول المنافي للرد',
+            category: 'Condition 3 of 8',
+            definition: 'Accepting everything that this testimony entails with the heart and tongue, dispelling arrogance, refusal, or rejection.'
+          },
+          {
+            id: 'shahadah-4',
+            term: '4. Submission & Compliance (Al-Inqiyad)',
+            arabic: 'الانقياد المنافي للترك',
+            category: 'Condition 4 of 8',
+            definition: 'Yielding obediently to Allah’s commands and laws in action and behavior, dispelling abandonment and neglect.'
+          },
+          {
+            id: 'shahadah-5',
+            term: '5. Truthfulness (Al-Sidq)',
+            arabic: 'الصدق المنافي للكذب',
+            category: 'Condition 5 of 8',
+            definition: 'Pronouncing the testimony honestly from the heart so that outward speech aligns with inward belief, dispelling falsehood and hypocrisy.'
+          },
+          {
+            id: 'shahadah-6',
+            term: '6. Sincerity (Al-Ikhlas)',
+            arabic: 'الإخلاص المنافي للشرك',
+            category: 'Condition 6 of 8',
+            definition: 'Purifying all acts of worship solely for Allah alone without seeking worldly praise or associating partners (Shirk).'
+          },
+          {
+            id: 'shahadah-7',
+            term: '7. Love (Al-Mahabbah)',
+            arabic: 'المحبة المنافية للبغض',
+            category: 'Condition 7 of 8',
+            definition: 'Loving Allah, His Messenger ﷺ, this pure declaration, and its faithful people, dispelling dislike or resentment toward divine guidance.'
+          },
+          {
+            id: 'shahadah-8',
+            term: '8. Rejection of False Worship (Al-Kufr bit-Taghut)',
+            arabic: 'الكفر بما يُعبد من دون الله',
+            category: 'Condition 8 of 8',
+            definition: 'Disbelieving in and disavowing everything worshipped besides Allah, affirming that divinity belongs exclusively to Him alone.'
+          }
+        ]
+      },
+      {
+        id: 'levels-religion',
+        shortTitle: '3 Levels of Religion',
+        title: 'The 3 Levels of Religion (Maratib al-Din)',
+        arabic: 'مراتب الدين الثلاث',
+        badge: 'Set 3 • 3 Levels',
+        subtitle: 'The three ascending dimensions of the religion taught by Angel Jibril in the famous Hadith of Jibril.',
+        scholarlyNote: 'Hadith Reference: In Sahih Muslim, Angel Jibril questioned the Prophet ﷺ about Islam, Iman, and Ihsan—forming a concentric hierarchy where every Muhsin is a Mu’min, and every Mu’min is a Muslim.',
+        items: [
+          {
+            id: 'din-1',
+            term: '1. Islam (Outward Submission)',
+            arabic: 'الإسلام',
+            category: '1st Level (Broadest)',
+            definition: 'Outward submission and compliance to Allah through the five foundational acts: Shahadah, Salah, Zakah, Sawm, and Hajj.'
+          },
+          {
+            id: 'din-2',
+            term: '2. Iman (Inner Faith & Conviction)',
+            arabic: 'الإيمان',
+            category: '2nd Level (Inner Core)',
+            definition: 'Deep inward belief in the six articles of faith: Allah, His Angels, His Revealed Books, His Messengers, the Last Day, and Divine Decree (Al-Qadr).'
+          },
+          {
+            id: 'din-3',
+            term: '3. Ihsan (Spiritual Excellence)',
+            arabic: 'الإحسان',
+            category: '3rd Level (Highest Pinnacle)',
+            definition: 'Spiritual perfection and mindfulness: worshipping Allah as though you see Him, and knowing that even though you do not see Him, He truly sees you.'
+          }
+        ]
+      },
+      {
+        id: 'maqasid-shariah',
+        shortTitle: '5 Objectives of Shariah',
+        title: 'The 5 Objectives of Islamic Law (Maqasid al-Shariah)',
+        arabic: 'مقاصد الشريعة (الضرورات الخمس)',
+        badge: 'Set 4 • 5 Objectives',
+        subtitle: 'The five universal necessities (Al-Daruriyyat al-Khams) that Islamic Sacred Law is designed to protect and nurture.',
+        scholarlyNote: 'Usul al-Fiqh Note: Classical scholars such as Al-Ghazali and Al-Shatibi categorized these five essentials as the foundational pillars of human welfare in both this world and the Hereafter.',
+        items: [
+          {
+            id: 'maqasid-1',
+            term: '1. Preservation of Faith (Hifz al-Din)',
+            arabic: 'حفظ الدين',
+            category: '1st Objective',
+            definition: 'Safeguarding sound belief, freedom of worship, moral guidance, and the spiritual bond between humanity and the Creator.'
+          },
+          {
+            id: 'maqasid-2',
+            term: '2. Preservation of Life (Hifz al-Nafs)',
+            arabic: 'حفظ النفس',
+            category: '2nd Objective',
+            definition: 'Protecting human life, bodily integrity, health, safety, and basic sustenance while prohibiting unjust harm or aggression.'
+          },
+          {
+            id: 'maqasid-3',
+            term: '3. Preservation of Intellect (Hifz al-‘Aql)',
+            arabic: 'حفظ العقل',
+            category: '3rd Objective',
+            definition: 'Nurturing sound reasoning, education, and mental clarity while prohibiting intoxicants and substances that impair judgment.'
+          },
+          {
+            id: 'maqasid-4',
+            term: '4. Preservation of Lineage & Honor (Hifz al-Nasl)',
+            arabic: 'حفظ النسل والعرض',
+            category: '4th Objective',
+            definition: 'Protecting family integrity, lawful marriage, parental rights, human dignity, and the healthy continuity of future generations.'
+          },
+          {
+            id: 'maqasid-5',
+            term: '5. Preservation of Wealth (Hifz al-Mal)',
+            arabic: 'حفظ المال',
+            category: '5th Objective',
+            definition: 'Protecting lawful property rights, fair trade, economic justice, and charitable circulation while forbidding theft, fraud, and exploitation.'
+          }
+        ]
+      }
+    ];
+
+    // Build Combined "All 20 Concepts" Set dynamically
+    const COMBINED_SET = {
+      id: 'all-combined',
+      shortTitle: 'All 20 Combined',
+      title: 'Grand Challenge: All 20 Islamic Concepts',
+      arabic: 'التحدي الشامل (٢٠ مفهوماً)',
+      badge: 'Master Challenge • 20 Items',
+      subtitle: 'Test your complete mastery across Wudu, Shahadah Conditions, Levels of Din, and Maqasid al-Shariah.',
+      scholarlyNote: 'Grand Mastery Mode: All 20 items from the four modules are shuffled together. Use Study Reference mode anytime to review individual categories.',
+      items: CORE_SETS.flatMap((s) => s.items)
+    };
+
+    const ALL_MODULES = [...CORE_SETS, COMBINED_SET];
+
+    // Application State
+    const state = {
+      activeSetIndex: 0,
+      mode: 'play', // 'play' | 'study'
+      selectedTermId: null,
+      selectedDefId: null,
+      matchedIds: new Set(),
+      completedSets: new Set(),
+      score: 0,
+      streak: 0,
+      soundEnabled: true,
+      shuffledTerms: [],
+      shuffledDefs: [],
+      elapsedSeconds: 0,
+      timerInterval: null
+    };
+
+    // Web Audio API Synthesizer for gentle chimes (no external sound URLs)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'select') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'match') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.085, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else if (type === 'error') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+          gain.gain.setValueAtTime(0.075, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'complete') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.1);
+            g.gain.setValueAtTime(0.085, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+            o.start(now + idx * 0.1);
+            o.stop(now + idx * 0.1 + 0.35);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors if restricted by browser autoplay policy
+      }
+    }
+
+    // Timer Management
+    function startTimer() {
+      stopTimer();
+      state.elapsedSeconds = 0;
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        if (state.mode === 'play' && completionBannerEl.classList.contains('hidden')) {
+          state.elapsedSeconds += 1;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(state.elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(state.elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    // Fisher-Yates Shuffle
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // DOM Element References
+    const categoryTabsEl = document.getElementById('categoryTabs');
+    const activeSetBadgeEl = document.getElementById('activeSetBadge');
+    const activeSetTitleEl = document.getElementById('activeSetTitle');
+    const activeSetArabicEl = document.getElementById('activeSetArabic');
+    const activeSetSubtitleEl = document.getElementById('activeSetSubtitle');
+    const scholarlyNoteTextEl = document.getElementById('scholarlyNoteText');
+    const termsColumnEl = document.getElementById('termsColumn');
+    const definitionsColumnEl = document.getElementById('definitionsColumn');
+    const studyCardsGridEl = document.getElementById('studyCardsGrid');
+    const gameBoardViewEl = document.getElementById('gameBoardView');
+    const studyBoardViewEl = document.getElementById('studyBoardView');
+    const completionBannerEl = document.getElementById('completionBanner');
+    const setProgressCounterEl = document.getElementById('setProgressCounter');
+    const setProgressBarEl = document.getElementById('setProgressBar');
+    const feedbackBannerEl = document.getElementById('feedbackBanner');
+    const feedbackIconEl = document.getElementById('feedbackIcon');
+    const feedbackTextEl = document.getElementById('feedbackText');
+
+    // Load or Reset Active Module
+    function loadSet(index) {
+      state.activeSetIndex = index;
+      state.selectedTermId = null;
+      state.selectedDefId = null;
+      state.matchedIds.clear();
+
+      const currentSet = ALL_MODULES[index];
+      state.shuffledTerms = shuffleArray(currentSet.items);
+      state.shuffledDefs = shuffleArray(currentSet.items);
+
+      // Update Module Metadata
+      activeSetBadgeEl.textContent = currentSet.badge;
+      activeSetTitleEl.textContent = currentSet.title;
+      activeSetArabicEl.textContent = currentSet.arabic;
+      activeSetSubtitleEl.textContent = currentSet.subtitle;
+      scholarlyNoteTextEl.textContent = currentSet.scholarlyNote;
+
+      completionBannerEl.classList.add('hidden');
+      setFeedback('neutral', '✨', `Match all ${currentSet.items.length} pairs in "${currentSet.shortTitle}". Click or drag to pair!`);
+
+      startTimer();
+      renderCategoryTabs();
+      updateProgressUI();
+      renderGameBoard();
+      renderStudyBoard();
+    }
+
+    // Render Category Tabs (4 Core Sets + Combined Challenge)
+    function renderCategoryTabs() {
+      categoryTabsEl.innerHTML = '';
+      ALL_MODULES.forEach((set, idx) => {
+        const isActive = idx === state.activeSetIndex;
+        const isCompleted = state.completedSets.has(set.id);
+        const isCombined = set.id === 'all-combined';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${
+          isActive
+            ? isCombined
+              ? 'bg-amber-800 text-white border-amber-700 shadow-md ring-2 ring-amber-400/70'
+              : 'bg-emerald-900 text-white border-emerald-800 shadow-md ring-2 ring-amber-400/65'
+            : isCombined
+            ? 'bg-amber-50/75 hover:bg-amber-100/75 text-amber-950 border-amber-300/80 shadow-xs'
+            : 'bg-white hover:bg-emerald-50/75 text-gray-800 border-emerald-900/15 shadow-xs'
+        }`;
+
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                isActive
+                  ? 'bg-black/25 text-amber-200'
+                  : isCombined
+                  ? 'bg-amber-200/80 text-amber-900'
+                  : 'bg-stone-100 text-stone-600'
+              }">${set.items.length} items</span>
+              <span class="font-arabic text-xs truncate ${isActive ? 'text-amber-200' : 'text-amber-700'}">${set.arabic}</span>
+            </div>
+            <p class="font-bold text-xs sm:text-sm truncate mt-1 ${isActive ? 'text-white' : 'text-gray-900'}">${set.shortTitle}</p>
+          </div>
+          <div class="shrink-0">
+            ${
+              isCompleted
+                ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full ${
+                    isActive ? 'bg-amber-400 text-emerald-950' : 'bg-emerald-100 text-emerald-700'
+                  } font-bold text-xs" title="Completed">✓</span>`
+                : `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full ${
+                    isActive ? 'bg-white/15 text-amber-200' : 'bg-stone-100 text-stone-500'
+                  } text-xs font-semibold">${isCombined ? '★' : idx + 1}</span>`
+            }
+          </div>
+        `;
+
+        btn.addEventListener('click', () => loadSet(idx));
+        categoryTabsEl.appendChild(btn);
+      });
+
+      // Update Core Mastery Progress (out of 4 core sets)
+      const coreMastered = CORE_SETS.filter((s) => state.completedSets.has(s.id)).length;
+      const pct = Math.round((coreMastered / CORE_SETS.length) * 100);
+      document.getElementById('masteredCountDisplay').textContent = `${coreMastered}/${CORE_SETS.length}`;
+      document.getElementById('overallProgressText').textContent = `${pct}% Core Mastery`;
+    }
+
+    // Update Feedback Banner
+    function setFeedback(type, icon, message) {
+      feedbackIconEl.textContent = icon;
+      feedbackTextEl.textContent = message;
+
+      feedbackBannerEl.className = 'rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between border transition-all ';
+      if (type === 'success') {
+        feedbackBannerEl.className += 'bg-emerald-100/95 border-emerald-300 text-emerald-950';
+      } else if (type === 'error') {
+        feedbackBannerEl.className += 'bg-rose-50 border-rose-300 text-rose-900';
+      } else if (type === 'hint') {
+        feedbackBannerEl.className += 'bg-amber-50 border-amber-300 text-amber-950';
+      } else {
+        feedbackBannerEl.className += 'bg-emerald-50/85 border-emerald-200 text-emerald-900';
+      }
+    }
+
+    // Update Score, Streak, and Current Progress Bar
+    function updateProgressUI() {
+      const currentSet = ALL_MODULES[state.activeSetIndex];
+      const total = currentSet.items.length;
+      const matched = state.matchedIds.size;
+      const pct = Math.round((matched / total) * 100);
+
+      setProgressCounterEl.textContent = `${matched} / ${total}`;
+      setProgressBarEl.style.width = `${pct}%`;
+      document.getElementById('scoreDisplay').textContent = state.score;
+      document.getElementById('streakDisplay').textContent = `${state.streak}🔥`;
+    }
+
+    // Render Matching Game Columns
+    function renderGameBoard() {
+      termsColumnEl.innerHTML = '';
+      definitionsColumnEl.innerHTML = '';
+
+      // Left Column: Concepts & Arabic Terms
+      state.shuffledTerms.forEach((item) => {
+        const isMatched = state.matchedIds.has(item.id);
+        const isSelected = state.selectedTermId === item.id;
+
+        const card = document.createElement('div');
+        card.dataset.termId = item.id;
+        card.draggable = !isMatched;
+        card.className = `match-card rounded-xl p-3.5 sm:p-4 border-2 bg-white shadow-xs flex items-center justify-between gap-3 ${
+          isMatched
+            ? 'matched border-emerald-400'
+            : isSelected
+            ? 'selected cursor-pointer'
+            : 'border-emerald-900/15 hover:border-emerald-600/50 cursor-pointer'
+        }`;
+
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200/70">${item.category}</span>
+              <span class="font-arabic text-base text-amber-700 font-bold">${item.arabic}</span>
+            </div>
+            <h5 class="font-bold text-gray-900 text-sm sm:text-base mt-1">${item.term}</h5>
+          </div>
+          <div class="shrink-0">
+            ${
+              isMatched
+                ? '<span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">✓</span>'
+                : '<span class="w-7 h-7 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center text-xs" title="Drag or Click">⠿</span>'
+            }
+          </div>
+        `;
+
+        if (!isMatched) {
+          card.addEventListener('click', () => handleTermSelect(item.id));
+          card.addEventListener('dragstart', (e) => {
+            state.selectedTermId = item.id;
+            renderGameBoard();
+            e.dataTransfer.setData('text/plain', item.id);
+            e.dataTransfer.effectAllowed = 'move';
+          });
+        }
+
+        termsColumnEl.appendChild(card);
+      });
+
+      // Right Column: Definitions & Explanations
+      state.shuffledDefs.forEach((item) => {
+        const isMatched = state.matchedIds.has(item.id);
+        const isSelected = state.selectedDefId === item.id;
+
+        const card = document.createElement('div');
+        card.dataset.defId = item.id;
+        card.className = `match-card rounded-xl p-3.5 sm:p-4 border-2 bg-white shadow-xs flex items-start justify-between gap-3 ${
+          isMatched
+            ? 'matched border-emerald-400'
+            : isSelected
+            ? 'selected cursor-pointer'
+            : 'border-amber-900/15 hover:border-amber-600/50 cursor-pointer'
+        }`;
+
+        card.innerHTML = `
+          <p class="text-xs sm:text-sm leading-relaxed text-gray-700 font-medium">${item.definition}</p>
+          <div class="shrink-0 mt-0.5">
+            ${
+              isMatched
+                ? '<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">✓</span>'
+                : '<span class="w-6 h-6 rounded-full border-2 border-dashed border-stone-300 flex items-center justify-center"></span>'
+            }
+          </div>
+        `;
+
+        if (!isMatched) {
+          card.addEventListener('click', () => handleDefSelect(item.id));
+
+          // Drag & Drop handlers
+          card.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            card.classList.add('drag-over');
+          });
+          card.addEventListener('dragleave', () => {
+            card.classList.remove('drag-over');
+          });
+          card.addEventListener('drop', (e) => {
+            e.preventDefault();
+            card.classList.remove('drag-over');
+            const draggedTermId = e.dataTransfer.getData('text/plain') || state.selectedTermId;
+            if (draggedTermId) {
+              state.selectedTermId = draggedTermId;
+              handleDefSelect(item.id);
+            }
+          });
+        }
+
+        definitionsColumnEl.appendChild(card);
+      });
+    }
+
+    // Handle Term Selection
+    function handleTermSelect(termId) {
+      if (state.matchedIds.has(termId)) return;
+      playTone('select');
+      state.selectedTermId = state.selectedTermId === termId ? null : termId;
+      renderGameBoard();
+      if (state.selectedTermId && state.selectedDefId) {
+        evaluatePair();
+      }
+    }
+
+    // Handle Definition Selection
+    function handleDefSelect(defId) {
+      if (state.matchedIds.has(defId)) return;
+      playTone('select');
+      state.selectedDefId = state.selectedDefId === defId ? null : defId;
+      renderGameBoard();
+      if (state.selectedTermId && state.selectedDefId) {
+        evaluatePair();
+      }
+    }
+
+    // Evaluate Selected Pair
+    function evaluatePair() {
+      const termId = state.selectedTermId;
+      const defId = state.selectedDefId;
+      const currentSet = ALL_MODULES[state.activeSetIndex];
+
+      if (termId === defId) {
+        // Match Success
+        state.matchedIds.add(termId);
+        state.selectedTermId = null;
+        state.selectedDefId = null;
+        state.streak += 1;
+        const streakBonus = Math.min(state.streak * 10, 50);
+        state.score += 100 + streakBonus;
+
+        const matchedItem = currentSet.items.find((i) => i.id === termId);
+        playTone('match');
+        setFeedback('success', '✅', `Matched! "${matchedItem.term}" (+${100 + streakBonus} pts).`);
+        updateProgressUI();
+        renderGameBoard();
+
+        const termEl = termsColumnEl.querySelector(`[data-term-id="${termId}"]`);
+        const defEl = definitionsColumnEl.querySelector(`[data-def-id="${defId}"]`);
+        if (termEl) termEl.classList.add('pulse-success');
+        if (defEl) defEl.classList.add('pulse-success');
+
+        if (state.matchedIds.size === currentSet.items.length) {
+          handleSetCompletion();
+        }
+      } else {
+        // Mismatch
+        playTone('error');
+        state.streak = 0;
+        updateProgressUI();
+        setFeedback('error', '❌', 'Not a match — check the Arabic term and definition carefully, then try again!');
+
+        const termEl = termsColumnEl.querySelector(`[data-term-id="${termId}"]`);
+        const defEl = definitionsColumnEl.querySelector(`[data-def-id="${defId}"]`);
+        if (termEl) termEl.classList.add('shake-error');
+        if (defEl) defEl.classList.add('shake-error');
+
+        setTimeout(() => {
+          state.selectedTermId = null;
+          state.selectedDefId = null;
+          renderGameBoard();
+        }, 480);
+      }
+    }
+
+    // Handle Set Completion
+    function handleSetCompletion() {
+      stopTimer();
+      const currentSet = ALL_MODULES[state.activeSetIndex];
+      state.completedSets.add(currentSet.id);
+      playTone('complete');
+      renderCategoryTabs();
+
+      const mins = Math.floor(state.elapsedSeconds / 60);
+      const secs = state.elapsedSeconds % 60;
+      const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs} seconds`;
+
+      document.getElementById('completionTitle').textContent = `${currentSet.title} Mastered!`;
+      document.getElementById('completionMessage').textContent = `Masha'Allah! You paired all ${currentSet.items.length} concepts in ${timeStr}.`;
+
+      const nextIdx = (state.activeSetIndex + 1) % ALL_MODULES.length;
+      const nextSet = ALL_MODULES[nextIdx];
+      document.getElementById('nextSetBtn').textContent = `Next: ${nextSet.shortTitle} →`;
+
+      completionBannerEl.classList.remove('hidden');
+      completionBannerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Render Study Reference View
+    function renderStudyBoard() {
+      const currentSet = ALL_MODULES[state.activeSetIndex];
+      studyCardsGridEl.innerHTML = '';
+
+      currentSet.items.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 sm:p-5 border border-emerald-900/12 shadow-xs hover:shadow-md transition space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900">${item.category}</span>
+            <span class="font-arabic text-lg font-bold text-amber-700">${item.arabic}</span>
+          </div>
+          <h5 class="text-base sm:text-lg font-bold text-gray-900">${item.term}</h5>
+          <p class="text-sm text-gray-600 leading-relaxed">${item.definition}</p>
+        `;
+        studyCardsGridEl.appendChild(card);
+      });
+    }
+
+    // Switch Between Match Game & Study Reference Mode
+    function switchMode(newMode) {
+      state.mode = newMode;
+      const playBtn = document.getElementById('playModeBtn');
+      const studyBtn = document.getElementById('studyModeBtn');
+      const hintBtn = document.getElementById('hintBtn');
+      const resetBtn = document.getElementById('resetSetBtn');
+
+      if (newMode === 'play') {
+        playBtn.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 bg-emerald-800 text-white shadow-sm cursor-pointer';
+        studyBtn.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-emerald-900 transition flex items-center gap-1.5 cursor-pointer';
+        gameBoardViewEl.classList.remove('hidden');
+        studyBoardViewEl.classList.add('hidden');
+        feedbackBannerEl.classList.remove('hidden');
+        hintBtn.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+      } else {
+        studyBtn.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 bg-amber-600 text-white shadow-sm cursor-pointer';
+        playBtn.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-emerald-900 transition flex items-center gap-1.5 cursor-pointer';
+        gameBoardViewEl.classList.add('hidden');
+        studyBoardViewEl.classList.remove('hidden');
+        completionBannerEl.classList.add('hidden');
+        feedbackBannerEl.classList.add('hidden');
+        hintBtn.classList.add('hidden');
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    // Event Bindings
+    document.getElementById('playModeBtn').addEventListener('click', () => switchMode('play'));
+    document.getElementById('studyModeBtn').addEventListener('click', () => switchMode('study'));
+    document.getElementById('startQuizFromStudyBtn').addEventListener('click', () => switchMode('play'));
+
+    document.getElementById('resetSetBtn').addEventListener('click', () => {
+      playTone('select');
+      loadSet(state.activeSetIndex);
+    });
+
+    document.getElementById('replaySetBtn').addEventListener('click', () => {
+      playTone('select');
+      loadSet(state.activeSetIndex);
+    });
+
+    document.getElementById('nextSetBtn').addEventListener('click', () => {
+      playTone('select');
+      const nextIdx = (state.activeSetIndex + 1) % ALL_MODULES.length;
+      loadSet(nextIdx);
+    });
+
+    // Hint Action
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      const currentSet = ALL_MODULES[state.activeSetIndex];
+      const unmatched = currentSet.items.filter((i) => !state.matchedIds.has(i.id));
+      if (unmatched.length === 0) return;
+
+      const target = unmatched[0];
+      state.selectedTermId = target.id;
+      state.selectedDefId = null;
+      renderGameBoard();
+
+      const defCard = definitionsColumnEl.querySelector(`[data-def-id="${target.id}"]`);
+      if (defCard) {
+        defCard.classList.add('ring-4', 'ring-amber-400/75', 'bg-amber-50');
+        defCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setTimeout(() => {
+          defCard.classList.remove('ring-4', 'ring-amber-400/75', 'bg-amber-50');
+        }, 1450);
+      }
+
+      playTone('select');
+      setFeedback('hint', '💡', `Hint: Find the matching explanation for "${target.term}" (${target.arabic}).`);
+    });
+
+    // Sound Toggle
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundOnIcon').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('soundOffIcon').classList.toggle('hidden', state.soundEnabled);
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSet(0);
+    });
+  </script>
+</body>
+</html>
