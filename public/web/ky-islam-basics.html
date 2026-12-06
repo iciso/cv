@@ -6,9 +6,9 @@
     <title>KYFCT Quiz - Basics of Islam</title>
     <style>
         :root {
-            --primary-color: #064e3b; /* Deep Emerald */
+            --primary-color: #064e3b;
             --primary-hover: #047857;
-            --secondary-color: #d97706; /* Warm Amber */
+            --secondary-color: #d97706;
             --background-color: #f3f4f6;
             --card-background: #ffffff;
             --text-main: #1f2937;
@@ -38,7 +38,7 @@
 
         .quiz-container {
             background: var(--card-background);
-            max-width: 700px;
+            max-width: 720px;
             width: 100%;
             border-radius: var(--border-radius);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
@@ -46,7 +46,6 @@
             transition: var(--transition);
         }
 
-        /* Progress Bar */
         .progress-bar-container {
             width: 100%;
             height: 6px;
@@ -61,10 +60,9 @@
         }
 
         .quiz-content {
-            padding: 40px;
+            padding: 36px 32px;
         }
 
-        /* Screen States */
         .screen {
             display: none;
         }
@@ -73,55 +71,113 @@
             display: block;
         }
 
-        /* Welcome Screen Styling */
+        /* Welcome / Session Select */
         .welcome-screen h1 {
             color: var(--primary-color);
-            font-size: 2rem;
-            margin-bottom: 20px;
+            font-size: 1.85rem;
+            margin-bottom: 16px;
             text-align: center;
             border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 15px;
+            padding-bottom: 14px;
         }
 
         .welcome-screen p {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             line-height: 1.7;
             color: var(--text-muted);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+        }
+
+        .session-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        @media (min-width: 560px) {
+            .session-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .session-card {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: var(--border-radius);
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .session-card:hover {
+            background: #ecfdf5;
+            border-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .session-card h3 {
+            color: var(--primary-color);
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .session-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        .session-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
         }
 
         /* Question Elements */
         .question-meta {
-            font-size: 0.875rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--secondary-color);
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+        }
+
+        .session-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
         }
 
         .question-text {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 600;
             color: var(--primary-color);
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             line-height: 1.4;
         }
 
-        /* Options */
         .options-container {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 25px;
+            gap: 11px;
+            margin-bottom: 22px;
         }
 
         .option-btn {
             background: #f9fafb;
             border: 2px solid #e5e7eb;
             border-radius: var(--border-radius);
-            padding: 16px 20px;
-            font-size: 1rem;
+            padding: 15px 18px;
+            font-size: 0.98rem;
             font-weight: 500;
             text-align: left;
             cursor: pointer;
@@ -154,18 +210,17 @@
             color: #991b1b;
         }
 
-        /* Feedback Explanation Box */
         .explanation-box {
             background-color: #f0fdfa;
             border-left: 4px solid var(--primary-color);
-            padding: 20px;
+            padding: 18px;
             border-radius: 6px;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
+            margin-bottom: 22px;
+            font-size: 0.93rem;
             line-height: 1.6;
             color: var(--text-muted);
             display: none;
-            max-height: 250px;
+            max-height: 260px;
             overflow-y: auto;
         }
 
@@ -175,279 +230,772 @@
             font-weight: 600;
         }
 
-        /* Utility Buttons */
         .btn {
-            display: inline-block;
-            width: 100%;
             background-color: var(--primary-color);
-            color: #ffffff;
+            color: white;
             border: none;
-            padding: 16px;
-            font-size: 1.1rem;
-            font-weight: 600;
+            padding: 14px 28px;
             border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
-            text-align: center;
+            width: 100%;
+            margin-top: 8px;
         }
 
         .btn:hover {
             background-color: var(--primary-hover);
-            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.2);
         }
 
-        .action-container {
-            margin-top: 20px;
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: var(--text-main);
         }
 
-        /* Results Screen */
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .btn-row .btn {
+            margin-top: 0;
+        }
+
+        /* Results */
         .results-screen {
             text-align: center;
         }
 
-        .score-circle {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: #ecfdf5;
-            border: 5px solid var(--correct-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-        }
-
-        .score-num {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        .score-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-        }
-
         .results-screen h2 {
             color: var(--primary-color);
-            margin-bottom: 15px;
             font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 18px 0;
         }
 
         .results-screen p {
             color: var(--text-muted);
             line-height: 1.6;
-            margin-bottom: 30px;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
-
-<div class="quiz-container">
-    <div class="progress-bar-container">
-        <div class="progress-bar" id="progressBar"></div>
-    </div>
-    
-    <div class="quiz-content">
-        <!-- Start / Intro Screen -->
-        <div id="welcomeScreen" class="screen active">
-            <div class="welcome-screen">
-                <h1>Basics of Islam Quiz</h1>
-                <p>The Basics of Islam is the barest of knowledge we as Muslims must have.</p>
-                <p>The main message of Islam is the same as the basic message in all revealed religions, as they are all from the same source: The One True God.</p>
-                <p>He has placed us in this worldly life as a test. We cannot navigate the twists and turns of this life without His guidance, which He has provided in the form of revelation and through His Messengers. This quiz is designed to explore that guidance to help save our lives in this world, and our souls in the next.</p>
-                <button class="btn" id="startBtn">Start Quiz</button>
-            </div>
+    <div class="quiz-container">
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
         </div>
 
-        <!-- Question Screen -->
-        <div id="questionScreen" class="screen">
-            <div class="question-meta">Question <span id="currentQuestionNum">1</span> of 10</div>
-            <div class="question-text" id="questionText">Question content goes here?</div>
-            
-            <div class="options-container" id="optionsContainer">
-                <!-- Buttons will be dynamically rendered here -->
-            </div>
+        <div class="quiz-content">
+            <!-- Welcome / Session Selection -->
+            <div class="screen active" id="welcomeScreen">
+                <div class="welcome-screen">
+                    <h1>Basics of Islam Quiz</h1>
+                    <p>The Basics of Islam is the barest of knowledge we as Muslims must have.</p>
+                    <p>The main message of Islam is the same as the basic message in all revealed religions, as they are all from the same source: The One True God.</p>
+                    <p>He has placed us in this worldly life as a test. We cannot navigate the twists and turns of this life without His guidance, which He has provided in the form of revelation and through His Messengers. This quiz is designed to explore that guidance to help save our lives in this world, and our souls in the next.</p>
+                    <p><strong>Choose a session</strong> (each contains 10 questions). Complete them in any order. Topics already covered elsewhere (Five Pillars, Six Articles of Faith, Arkān of Ṣalāh) are not repeated here.</p>
 
-            <div class="explanation-box" id="explanationBox">
-                <h4>Context & Evidence</h4>
-                <div id="explanationText">Explanation goes here.</div>
-            </div>
-
-            <div class="action-container">
-                <button class="btn" id="nextBtn" style="display: none;">Next Question</button>
-            </div>
-        </div>
-
-        <!-- Results Screen -->
-        <div id="resultsScreen" class="screen">
-            <div class="results-screen">
-                <div class="score-circle">
-                    <span class="score-num" id="scoreValue">0</span>
-                    <span class="score-label">Score</span>
+                    <div class="session-grid" id="sessionGrid">
+                        <!-- Populated by JS -->
+                    </div>
                 </div>
+            </div>
+
+            <!-- Question Screen -->
+            <div class="screen" id="questionScreen">
+                <div class="session-label" id="sessionLabel"></div>
+                <div class="question-meta">Question <span id="currentQuestionNum">1</span> of 10</div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options-container" id="optionsContainer"></div>
+                <div class="explanation-box" id="explanationBox">
+                    <h4>Context & Evidence</h4>
+                    <div id="explanationText"></div>
+                </div>
+                <button class="btn" id="nextBtn" style="display:none;">Next Question</button>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="screen results-screen" id="resultsScreen">
                 <h2 id="resultTitle">Well Done!</h2>
-                <p id="resultFeedback">You have completed the quiz. Keep studying the divine guidance to beautify your faith.</p>
-                <button class="btn" id="restartBtn">Take Quiz Again</button>
+                <div class="score-display"><span id="scoreValue">0</span>/10</div>
+                <p id="resultFeedback">You have completed this session. Keep studying the divine guidance to beautify your faith.</p>
+                <div class="btn-row">
+                    <button class="btn btn-secondary" id="backToSessionsBtn">All Sessions</button>
+                    <button class="btn" id="restartBtn">Retake This Session</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<script>
-    // Quiz Database containing Questions, Choices, Answers, and Contextual Explanations
-    const quizData = [
+    <script>
+    // ============================================================
+    // FIVE SESSIONS (10 questions each)
+    // ============================================================
+    const sessions = [
         {
-            question: "What is true of divine love?",
-            options: [
-                "Love of Allah is not combined with a feeling of awe and divine majesty.",
-                "Love of Allah is in the heart, it does not actually move a person to worship Allah.",
-                "A Muslim must love Allah.",
-                "None of the above"
-            ],
-            correctIndex: 2,
-            explanation: `Almighty Allah said (what means): "Say (O Muhammad): 'if you (really) love Allah then follow me (i.e. accept Islamic monotheism, follow the Quran and Sunnah), Allah will love you and forgive you your sins. And Allah is Oft-Forgiving, Most Merciful.'" [3:31].<br><br>Abu Huraira narrated that the Prophet (pbuh) said: "if Allah loves a person, He calls Jibrael saying, 'Allah loves so and so; O Jibrael love him.'..." [Al-Bukhari & Muslim].`
+            id: 1,
+            title: "Love of Allah & Worship",
+            description: "The heart of faith: loving Allah, the meaning of worship, and how to draw closer to Him.",
+            questions: [
+                {
+                    question: "What is true of divine love?",
+                    options: [
+                        "Love of Allah is not combined with a feeling of awe and divine majesty.",
+                        "Love of Allah is in the heart, it does not actually move a person to worship Allah.",
+                        "A Muslim must love Allah.",
+                        "None of the above"
+                    ],
+                    correctIndex: 2,
+                    explanation: `Almighty Allah said (what means): "Say (O Muhammad): 'If you (really) love Allah then follow me (i.e. accept Islamic monotheism, follow the Quran and Sunnah), Allah will love you and forgive you your sins. And Allah is Oft-Forgiving, Most Merciful.'" [3:31].<br><br>Abu Huraira narrated that the Prophet (ﷺ) said: "If Allah loves a person, He calls Jibrīl saying, 'Allah loves so and so; O Jibrīl love him.'..." [Al-Bukhari & Muslim].`
+                },
+                {
+                    question: "A romantic relationship outside marriage",
+                    options: [
+                        "is always acceptable in Islam",
+                        "is acceptable as long as it does not reach the level of obsession.",
+                        "is acceptable as long as it does not lead one to worship other gods.",
+                        "is prohibited in Islam"
+                    ],
+                    correctIndex: 3,
+                    explanation: "A relationship between a man and a woman outside of marriage, which is what is called an unlawful relationship, is ḥarām, regardless of the level of this relationship and whether it goes as far as an intimate relationship or zinā."
+                },
+                {
+                    question: "The very definition of worship states that it is",
+                    options: [
+                        "everything Allah loves and is pleased with.",
+                        "spending one’s time in nothing but prayers.",
+                        "doing that which is pleasing to others no matter what it be",
+                        "serving mankind."
+                    ],
+                    correctIndex: 0,
+                    explanation: "Worship (ʿIbādah) is a comprehensive term for everything Allah loves and is pleased with—both inward and outward actions. This is initiated first by establishing obligatory duties (Farāʾiḍ) and is continually beautified through supererogatory deeds (Nawāfil)."
+                },
+                {
+                    question: "Love for ___ should be given precedence if it conflicts with the love for Allah?",
+                    options: [
+                        "parents",
+                        "a beautiful wife",
+                        "none of the above because love for Allah must come first",
+                        "one’s children"
+                    ],
+                    correctIndex: 2,
+                    explanation: "Love of Allah is the highest form of love. Any love that competes with or overrides the love of Allah and His Messenger is a form of shirk in love. The believer prioritises Allah above all creation."
+                },
+                {
+                    question: "The most sublime form of love is:",
+                    options: [
+                        "Love of wealth and status",
+                        "Love of family",
+                        "Love of Allah",
+                        "Love of one’s own self"
+                    ],
+                    correctIndex: 2,
+                    explanation: "The purest and highest love is the love of Allah. All other legitimate loves (family, spouse, children, the Prophet ﷺ) are secondary and must be subordinate to the love of the Creator."
+                },
+                {
+                    question: "What are the qualities Allah does not love?",
+                    options: [
+                        "Those who are patient and grateful",
+                        "Those who are extravagant, arrogant, and those who spread corruption",
+                        "Those who repent and purify themselves",
+                        "Those who put their trust in Him"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Allah states in the Quran that He does not love the extravagant (musrifūn), the arrogant, those who spread corruption (fasād), the treacherous, and the ungrateful, among other blameworthy traits."
+                },
+                {
+                    question: "What are some qualities Allah loves that a Muslim should try to develop?",
+                    options: [
+                        "Patience.",
+                        "All of the answers mentioned herein",
+                        "Taqwa (piety / God-consciousness).",
+                        "Tawakkul (trust in Allah)"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Seven beloved qualities include: Repentance (Tawbah), Purification (Ṭahārah), Piety (Taqwa), Goodness & Perfection (Iḥsān), Trust in Allah (Tawakkul), Justice (Qisṭ), and Patience (Ṣabr)."
+                },
+                {
+                    question: "How is love for Prophet Muhammad ﷺ viewed in Islam?",
+                    options: [
+                        "Love of the Prophet is disparaged.",
+                        "A Muslim may or may not love the Prophet; what is important is loving Allah",
+                        "It is forbidden to love Prophet Muhammad as it contradicts loving Allah",
+                        "Loving Prophet Muhammad is part of loving Allah."
+                    ],
+                    correctIndex: 3,
+                    explanation: `Loving the Prophet is a non-negotiable requirement of faith. The Messenger of Allah said: "None of you is a believer till I am dearer to him than his child, his father and the whole of mankind." [Muslim]. It is a requisite of loving Allah.`
+                },
+                {
+                    question: "How can a Muslim achieve the love of Allah? Choose the right order.",
+                    options: [
+                        "Shahādah, voluntary acts, obligatory duties.",
+                        "Obligatory duties, Shahādah, voluntary acts.",
+                        "Shahādah, obligatory duties, voluntary acts.",
+                        "Voluntary acts, Shahādah, obligatory duties."
+                    ],
+                    correctIndex: 2,
+                    explanation: "We must enter the faith (Shahādah), then fulfill what is obligatory upon us (Farāʾiḍ) as the fundamental baseline to draw close to Allah, and lastly stack voluntary/supererogatory deeds (Nawāfil) to attain deeper closeness and love."
+                },
+                {
+                    question: "A deepened state of love for Allah comes with:",
+                    options: [
+                        "leading a nomadic life.",
+                        "spiritual effort, prayer and developing qualities that He loves.",
+                        "yoga and meditation.",
+                        "None of the above."
+                    ],
+                    correctIndex: 1,
+                    explanation: "True love of Allah is cultivated through sincere spiritual effort, adherence to prayer, seeking knowledge, and intentionally nurturing the characteristics, patience, and internal attributes that He loves."
+                }
+            ]
         },
         {
-            question: "A romantic relationship outside marriage",
-            options: [
-                "is always acceptable in Islam",
-                "is acceptable as long as it does not reach the level of obsession.",
-                "is acceptable as long as it does not lead one to worship other gods.",
-                "is prohibited in Islam"
-            ],
-            correctIndex: 3,
-            explanation: "A relationship between a man and a woman outside of marriage, which is what is called an unlawful relationship, is haraam, regardless of the level of this relationship and whether it goes as far as an intimate relationship or zina."
+            id: 2,
+            title: "Concept of God",
+            description: "Who is Allah? His existence, unique nature, and perfect attributes.",
+            questions: [
+                {
+                    question: "What is the strongest and simplest indication that the universe has a Creator?",
+                    options: [
+                        "Ancient myths and legends",
+                        "The clear signs of design, order, and purpose in creation",
+                        "The opinions of famous scientists alone",
+                        "Human imagination"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Quran repeatedly points to the heavens, the earth, the alternation of night and day, and the intricate design in living beings as clear signs (āyāt) for people of understanding. Order and purpose in creation point to a wise, purposeful Creator rather than random chance."
+                },
+                {
+                    question: "In Islam, Allah is best described as:",
+                    options: [
+                        "A distant force that started the universe and then left it",
+                        "One of many gods who share power",
+                        "The unique, eternal, all-knowing, all-powerful Creator who alone deserves worship",
+                        "A human-like being who lives in a particular place"
+                    ],
+                    correctIndex: 2,
+                    explanation: "Islam teaches pure monotheism. Allah is unique (Aḥad), eternal, self-sufficient, all-knowing, and all-powerful. He has no partners, no equals, no offspring, and nothing resembles Him. He alone is worthy of worship."
+                },
+                {
+                    question: "Which statement about Allah’s attributes is correct?",
+                    options: [
+                        "Allah has some imperfect attributes like human beings",
+                        "Allah’s attributes are perfect; nothing is like Him",
+                        "We should invent new attributes for Allah based on philosophy",
+                        "Allah has no attributes at all"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Allah has the most beautiful names and perfect attributes (al-Asmāʾ al-Ḥusnā). We affirm what He and His Messenger affirmed about Him, without likening Him to creation (tashbīh) and without denying His attributes (taʿṭīl). “There is nothing like unto Him” [42:11]."
+                },
+                {
+                    question: "Why does Islam emphasise that Allah is completely unlike His creation?",
+                    options: [
+                        "To make religion complicated",
+                        "To protect the purity of Tawḥīd and prevent any form of idolatry or humanisation of God",
+                        "Because Muslims are not allowed to think about God",
+                        "Because the Quran never mentions Allah’s attributes"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Affirming that nothing resembles Allah safeguards pure monotheism. It prevents people from imagining God in human form, giving Him partners, or reducing Him to a created being. This is a core protection against shirk."
+                },
+                {
+                    question: "What does the name “Allah” primarily indicate?",
+                    options: [
+                        "A tribal Arabian god",
+                        "The proper name of the One True God who alone is worthy of worship",
+                        "A title shared by many deities",
+                        "Only the God of the Arabs"
+                    ],
+                    correctIndex: 1,
+                    explanation: "“Allah” is the proper name of the One True God in the Arabic language, used by Arabic-speaking Jews, Christians, and Muslims for centuries. It uniquely refers to the Creator who has no partners and alone deserves worship."
+                },
+                {
+                    question: "Which of the following is a correct understanding of Allah’s knowledge?",
+                    options: [
+                        "Allah knows only the past and present, not the future",
+                        "Allah’s knowledge is limited to what humans tell Him",
+                        "Allah knows everything — the past, present, future, and the hidden — perfectly",
+                        "Allah learns as events unfold"
+                    ],
+                    correctIndex: 2,
+                    explanation: "Allah’s knowledge is perfect and all-encompassing. Nothing is hidden from Him. He knows what was, what is, what will be, and what could have been. This is part of His attribute of being Al-ʿAlīm (The All-Knowing)."
+                },
+                {
+                    question: "How should a Muslim respond when they recognise Allah’s greatness?",
+                    options: [
+                        "With arrogance and self-importance",
+                        "With humility, gratitude, love, and submission",
+                        "By ignoring the signs in creation",
+                        "By claiming to be equal to Allah"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Recognising Allah’s greatness naturally leads to humility (khushūʿ), gratitude (shukr), love, hope, fear, and willing submission. These are the fruits of true knowledge of Allah."
+                },
+                {
+                    question: "What is the Islamic view of “chance” or pure randomness as an explanation for the universe?",
+                    options: [
+                        "It is a fully satisfactory explanation",
+                        "It is accepted as equal to the idea of a Creator",
+                        "It is insufficient; the order and fine-tuning of the universe point to a purposeful Creator",
+                        "Islam has no opinion on the matter"
+                    ],
+                    correctIndex: 2,
+                    explanation: "The Quran challenges people to reflect: could such precise order, life-supporting conditions, and intricate systems arise without guidance? The consistent message is that creation itself is a clear sign pointing to a wise, powerful, and purposeful Creator."
+                },
+                {
+                    question: "Which statement best reflects the Islamic understanding of Allah’s relationship to time and space?",
+                    options: [
+                        "Allah is limited by time and space like His creation",
+                        "Allah created time and space and is not bound by them",
+                        "Allah exists only inside the universe",
+                        "Allah needs the universe in order to exist"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Allah is the Creator of time, space, and the entire universe. He is not contained by His creation, nor does He depend on it. He is the First and the Last, the Eternal who has always existed and will always exist."
+                },
+                {
+                    question: "Why is knowing Allah (maʿrifatullāh) considered the most important knowledge?",
+                    options: [
+                        "Because it is the foundation of worship, love, fear, hope, and right living",
+                        "Because it replaces the need for any practical action",
+                        "Because only scholars need this knowledge",
+                        "Because it is purely theoretical and has no effect on daily life"
+                    ],
+                    correctIndex: 0,
+                    explanation: "Knowing who Allah is — His oneness, His perfect attributes, His rights — is the foundation of the entire religion. Correct knowledge of Allah produces correct worship, sincere love, proper fear and hope, and a life oriented toward pleasing Him."
+                }
+            ]
         },
         {
-            question: "The very definition of worship states that it is",
-            options: [
-                "everything Allah loves and is pleased with.",
-                "spending one’s time in nothing but prayers.",
-                "doing that which is pleasing to others no matter what it be",
-                "serving mankind."
-            ],
-            correctIndex: 0,
-            explanation: "Worship ('Ibadah) is a comprehensive term for everything Allah loves and is pleased with—both inward and outward actions. This is initiated first by establishing obligatory duties (Faraid) and is continually beautified through supererogatory deeds (Nawafil)."
+            id: 3,
+            title: "Monotheism (Tawḥīd)",
+            description: "The pure oneness of Allah — the heart of Islam and the message of every prophet.",
+            questions: [
+                {
+                    question: "What is the central message of Islam and of every true prophet?",
+                    options: [
+                        "That people should follow their desires",
+                        "That there is only One God who alone deserves worship",
+                        "That multiple gods can be worshipped together",
+                        "That religion is only for the elite"
+                    ],
+                    correctIndex: 1,
+                    explanation: "From Adam to Muhammad (peace be upon them all), every prophet called people to the same core message: worship Allah alone and abandon the worship of anything besides Him. This is the essence of Tawḥīd."
+                },
+                {
+                    question: "What does Tawḥīd primarily mean?",
+                    options: [
+                        "Believing that Allah exists but also worshipping saints or idols",
+                        "Affirming the absolute Oneness of Allah in His Lordship, His names & attributes, and His right to be worshipped alone",
+                        "Believing in many gods who share power",
+                        "Following cultural traditions without reference to revelation"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Tawḥīd is the pure monotheism of Islam. It includes: (1) Tawḥīd al-Rubūbiyyah — Allah alone is the Creator, Sustainer and Controller; (2) Tawḥīd al-Asmāʾ wa’l-Ṣifāt — affirming His unique names and attributes; (3) Tawḥīd al-Ulūhiyyah — directing all worship to Him alone."
+                },
+                {
+                    question: "Why is associating partners with Allah (shirk) considered the greatest sin?",
+                    options: [
+                        "Because it is a minor social mistake",
+                        "Because it violates the exclusive right of Allah to be worshipped and is an injustice against the Creator",
+                        "Because it only affects other people, not one’s relationship with God",
+                        "Because the Quran never mentions it"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Shirk is the gravest sin because it denies Allah’s exclusive right to worship. Allah says He does not forgive shirk if one dies upon it without repentance [4:48, 4:116]. It is the ultimate injustice against the Creator."
+                },
+                {
+                    question: "Which of the following is an example of shirk?",
+                    options: [
+                        "Making duʿāʾ (supplication) only to Allah",
+                        "Calling upon a deceased person, saint, or idol for help or intercession as if they can answer independently",
+                        "Loving one’s parents",
+                        "Seeking medical treatment while trusting Allah"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Directing acts of worship — including duʿāʾ, seeking help, sacrifice, or vowing — to anyone other than Allah is shirk. The Quran repeatedly condemns calling upon those who cannot create, benefit, or harm."
+                },
+                {
+                    question: "What is the correct Islamic attitude toward intercession (shafāʿah)?",
+                    options: [
+                        "Anyone can intercede for anyone at any time without Allah’s permission",
+                        "Intercession belongs to Allah alone; no one intercedes except by His permission and for those He is pleased with",
+                        "We should call upon the dead to intercede for us as a regular practice",
+                        "Intercession has no place in Islam at all"
+                    ],
+                    correctIndex: 1,
+                    explanation: "True intercession is real but belongs entirely to Allah. No one can intercede except after He gives permission, and only for those with whom He is pleased. We do not call upon the dead or saints; we call upon Allah alone."
+                },
+                {
+                    question: "How does Tawḥīd affect a person’s daily life?",
+                    options: [
+                        "It has no practical effect",
+                        "It frees a person from servitude to other people, superstitions, and false hopes, and directs the heart fully to Allah",
+                        "It makes a person dependent on amulets and intermediaries",
+                        "It encourages worship of nature and ancestors"
+                    ],
+                    correctIndex: 1,
+                    explanation: "True Tawḥīd liberates the heart. A person who worships Allah alone no longer lives in fear of created things, nor places ultimate hope in them. Life becomes oriented around pleasing the Creator rather than pleasing creation."
+                },
+                {
+                    question: "What is the meaning of the testimony “Lā ilāha illā Allāh”?",
+                    options: [
+                        "There is no god",
+                        "There is no deity worthy of worship except Allah",
+                        "Allah is one of many gods",
+                        "We can worship Allah and others together"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The kalimah means: “There is no deity (worthy of worship) except Allah.” It negates the right of anything else to be worshipped and affirms that worship belongs to Allah alone."
+                },
+                {
+                    question: "Why do Muslims face the Kaʿbah in prayer if they do not worship it?",
+                    options: [
+                        "Because the Kaʿbah is a god",
+                        "Because it is a unified direction (qiblah) commanded by Allah for the unity of the worshippers; the object of worship is Allah alone",
+                        "Because stones have special power",
+                        "Because early Muslims worshipped the building"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Facing the Kaʿbah is an act of obedience to Allah’s command, creating unity among worshippers worldwide. Muslims do not worship the Kaʿbah or the Black Stone; they worship the Lord of the Kaʿbah alone."
+                },
+                {
+                    question: "What is the relationship between Tawḥīd and the purpose of life?",
+                    options: [
+                        "They are unrelated",
+                        "The purpose of life is to know and worship Allah alone — this is the practical expression of Tawḥīd",
+                        "The purpose of life is to accumulate wealth",
+                        "Tawḥīd is only a theoretical belief with no link to purpose"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Allah says: “I did not create jinn and mankind except to worship Me.” [51:56]. The purpose of life is to recognise Allah’s oneness and to live in willing, loving submission to Him. This is Tawḥīd in action."
+                },
+                {
+                    question: "How should a new Muslim protect their Tawḥīd?",
+                    options: [
+                        "By never learning about Allah’s names and attributes",
+                        "By learning authentic knowledge, avoiding practices that involve calling upon other than Allah, and keeping the heart attached only to Him",
+                        "By collecting amulets and relying on intermediaries",
+                        "By following every cultural tradition without question"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Protecting Tawḥīd requires sound knowledge of who Allah is, regular remembrance of Him, sincere worship directed only to Him, and caution against any practice (however common) that involves directing worship or ultimate reliance to other than Allah."
+                }
+            ]
         },
         {
-            question: "Love for _ should be given precedence if it conflicts with the love for Allah?",
-            options: [
-                "parents",
-                "a beautiful wife",
-                "none of the above because love for Allah precedes everyone else’s.",
-                "a child"
-            ],
-            correctIndex: 2,
-            explanation: `Allah says (interpretation of the meaning): "O you who believe! Let not your properties or your children divert you from the remembrance of Allah" [63:9]. Loving for the sake of Allah is a sign of perfect faith, but loving something alongside or above Allah is the essence of shirk.`
+            id: 4,
+            title: "Revelation",
+            description: "Why we need guidance from Allah, and why the Quran is the final, preserved revelation.",
+            questions: [
+                {
+                    question: "Why do human beings need revelation from God?",
+                    options: [
+                        "Because human reason alone is sufficient for all moral and spiritual guidance",
+                        "Because we need clear guidance about who God is, why we exist, how to worship Him, and what happens after death",
+                        "Because revelation is only for ancient people",
+                        "Because science has already answered every important question"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Human reason can recognise that a Creator exists and can grasp some moral truths, but it cannot independently know the details of how to worship God, the unseen realities, or the precise path to success in the Hereafter. Revelation provides that essential guidance."
+                },
+                {
+                    question: "What is the Quran according to Islam?",
+                    options: [
+                        "A book written by Prophet Muhammad from his own ideas",
+                        "The literal word of Allah, revealed to Prophet Muhammad ﷺ through the angel Jibrīl, and preserved to this day",
+                        "A collection of old folk stories",
+                        "One of many equal scriptures with no special status"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Muslims believe the Quran is the speech of Allah, revealed in clear Arabic to the Prophet Muhammad ﷺ over 23 years via the angel Jibrīl. It has been memorised and written down from the time of the Prophet and remains unchanged."
+                },
+                {
+                    question: "How was the Quran preserved?",
+                    options: [
+                        "Only in the memory of a few people and later reconstructed",
+                        "Through mass memorisation (hifẓ) and written recording from the time of the Prophet, with a standardised written compilation soon after his death",
+                        "It was lost and rewritten centuries later",
+                        "It exists only in translations"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Quran was memorised by large numbers of Companions and written on various materials during the Prophet’s lifetime. Under Abū Bakr and later ʿUthmān (may Allah be pleased with them), it was compiled and standardised. The oral and written transmission has continued unbroken."
+                },
+                {
+                    question: "What is one of the most remarkable features of the Quran highlighted by Muslims?",
+                    options: [
+                        "It is the longest book ever written",
+                        "Its linguistic excellence, internal consistency, preserved text, and ability to transform individuals and societies",
+                        "It was written in many different languages originally",
+                        "It contains no laws or guidance for life"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Quran’s unmatched Arabic eloquence, its consistency over 23 years of revelation, its preservation, its accurate historical references, and its profound impact on human hearts and civilisations are among the signs Muslims point to as evidence of its divine origin."
+                },
+                {
+                    question: "Does the Quran confirm previous revelations?",
+                    options: [
+                        "No, it rejects all earlier scriptures completely",
+                        "Yes, it confirms the original messages given to earlier prophets while clarifying and correcting later alterations, and it is the final criterion",
+                        "It has nothing to say about previous books",
+                        "It says previous revelations were false from the beginning"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Quran confirms the original Torah, Gospel, and other revelations given to earlier prophets. At the same time it states that some people altered or forgot parts of those messages. The Quran is the final, protected criterion (muhaymin) over previous scriptures."
+                },
+                {
+                    question: "What is the relationship between the Quran and the Sunnah (Prophetic example)?",
+                    options: [
+                        "The Sunnah is unnecessary once one has the Quran",
+                        "The Sunnah explains, details, and shows the practical application of the Quran; both are essential sources of guidance",
+                        "The Sunnah contradicts the Quran",
+                        "Only the Sunnah is important; the Quran is secondary"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Allah commands obedience to the Messenger. The Prophet’s life, statements, and approvals (Sunnah) explain how to implement the Quran — how to pray, give zakāh, perform Ḥajj, and live ethically. The two sources work together."
+                },
+                {
+                    question: "Why is the Quran described as a “guidance for mankind”?",
+                    options: [
+                        "Because it only addresses Arabs",
+                        "Because it provides clear direction for belief, worship, morality, and the path to success in this life and the next",
+                        "Because it is only a book of history",
+                        "Because it is meant only for scholars"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Quran repeatedly describes itself as guidance (hudā), a clear light, a reminder, and a criterion between right and wrong. It addresses the fundamental questions of human existence and provides a complete way of life."
+                },
+                {
+                    question: "What should a person do when they encounter a verse of the Quran they do not understand?",
+                    options: [
+                        "Immediately reject it",
+                        "Seek reliable knowledge from qualified teachers and authentic explanations, while maintaining humility and trust in Allah",
+                        "Invent their own interpretation without knowledge",
+                        "Ignore the Quran completely"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Quran encourages reflection, but understanding requires knowledge of Arabic, context, the Prophet’s explanation, and the understanding of the early generations. A new Muslim should learn from trustworthy sources rather than jumping to personal conclusions."
+                },
+                {
+                    question: "Is the Quran only for Muslims?",
+                    options: [
+                        "Yes, non-Muslims are forbidden from reading it",
+                        "No, it is a message for all of humanity; anyone may read it and benefit from its guidance",
+                        "It is only for Arabic speakers",
+                        "It is only for men"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Quran addresses “mankind” and “people” repeatedly. It is a universal message. Non-Muslims are invited to read it, reflect on it, and consider its claim to be from the Creator of all."
+                },
+                {
+                    question: "What is the proper attitude of a Muslim toward the Quran?",
+                    options: [
+                        "To leave it on a high shelf and rarely open it",
+                        "To recite it, understand it, reflect on it, implement its teachings, and let it transform one’s character and life",
+                        "To treat it as a decoration only",
+                        "To argue about it without trying to live by it"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Quran is not merely a book to be respected from a distance. It is meant to be recited, understood, contemplated, and lived. The best people are those who learn the Quran and teach it, and whose character is the Quran (as was said of the Prophet ﷺ)."
+                }
+            ]
         },
         {
-            question: "The most sublime form of love is:",
-            options: [
-                "genuine, romantic love between a young man and a woman.",
-                "love of Allah.",
-                "love for money.",
-                "love between a parent and a child."
-            ],
-            correctIndex: 1,
-            explanation: "The most beautiful, sincere, elevated, and exalted kind of love is the love of the One Whom hearts were created to love. Allah is loved for His own sake in every respect. All except Him are loved secondary to our love for Him."
-        },
-        {
-            question: "What are the qualities Allah does not love?",
-            options: [
-                "All of the answers mentioned herein",
-                "Arrogance, and doing wrong to others.",
-                "Sins and disbelief.",
-                "Boasting and stinginess."
-            ],
-            correctIndex: 0,
-            explanation: "Allah explicitly mentions in the Qur'an that He does not love extravagance (Israaf), pride (Istikbaar), arrogant boasting (Mukhtal fakhoor), transgression (Udwaan), wrongdoing/oppression (Zulm), treachery (Khiyaanah), or mischief-making (Ifsaad)."
-        },
-        {
-            question: "What are some qualities Allah loves that a Muslim should try to develop?",
-            options: [
-                "Patience.",
-                "All of the answers mentioned herein",
-                "Taqwa ie. Piety or God conciousness.",
-                "Tawakkul or Trust in Allah"
-            ],
-            correctIndex: 1,
-            explanation: "Seven beloved qualities include: Repentance (Tawbah), Purification (Taharah), Piety (Taqwa), Goodness & Perfection (Ihsan), Trust in Allah (Tawakkul), Justice (Qist), and Patience (Sabr)."
-        },
-        {
-            question: "How is love for Prophet Muhammad viewed in Islam?",
-            options: [
-                "Love of the Prophet is disparaged.",
-                "Muslim may or may not love the Prophet, what is important is loving Allah",
-                "It is forbidden to love Prophet Muhammad as it contradicts loving Allah",
-                "Loving Prophet Muhammad is part of loving Allah."
-            ],
-            correctIndex: 3,
-            explanation: `Loving the Prophet is a non-negotiable requirement of faith. The Messenger of Allah said: "None of you is a believer till I am dearer to him than his child, his father and the whole of mankind." [Muslim]. It is a requisite of loving Allah.`
-        },
-        {
-            question: "How can a Muslim achieve the love of Allah? Choose the right order.",
-            options: [
-                "Shahadah, voluntary acts, obligatory duties.",
-                "Obligatory duties, Shahadah, voluntary acts.",
-                "Shahadah, obligatory duties, voluntary acts.",
-                "Voluntary acts, Shahadah, obligatory duties."
-            ],
-            correctIndex: 2,
-            explanation: "We must enter the faith (Shahadah), then fulfill what is obligatory upon us (Faraid) as the fundamental baseline to draw close to Allah, and lastly stack voluntary/supererogatory deeds (Nawafil) to attain deeper closeness and love."
-        },
-        {
-            question: "A deepened state of love for Allah comes with:",
-            options: [
-                "leading a nomadic life.",
-                "spiritual effort, prayer and developing qualities that He loves.",
-                "yoga and meditation.",
-                "None of the above."
-            ],
-            correctIndex: 1,
-            explanation: "True love of Allah is cultivated through sincere spiritual effort, adherence to prayer, seeking knowledge, and intentionally nurturing the characteristics, patience, and internal attributes that He loves."
+            id: 5,
+            title: "Prophethood",
+            description: "The role of prophets, the finality of Muhammad ﷺ, and the unified message they all carried.",
+            questions: [
+                {
+                    question: "What was the core message of all the prophets?",
+                    options: [
+                        "Each prophet brought a completely different religion",
+                        "To believe in and worship the One True God alone, and to live righteously",
+                        "To establish worldly kingdoms only",
+                        "To teach people to worship the prophets themselves"
+                    ],
+                    correctIndex: 1,
+                    explanation: "From Adam, Nūḥ, Ibrāhīm, Mūsā, ʿĪsā, to Muhammad (peace be upon them all), every prophet called people to Tawḥīd — the worship of Allah alone — and to righteous conduct. Their messages were consistent at the core."
+                },
+                {
+                    question: "Why did Allah send prophets?",
+                    options: [
+                        "Because He needed helpers",
+                        "To guide humanity, convey His message, purify souls, establish justice, and serve as living examples",
+                        "To create confusion among people",
+                        "Only to perform miracles for entertainment"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Prophets were sent as mercy, warners, and bearers of glad tidings. They conveyed revelation, taught people how to worship, purified moral character, and demonstrated the practical application of divine guidance in real life."
+                },
+                {
+                    question: "What is unique about Prophet Muhammad ﷺ?",
+                    options: [
+                        "He is one of many equal final prophets",
+                        "He is the final prophet and messenger; no prophet will come after him, and his message is for all humanity until the Day of Judgment",
+                        "He was sent only to the Arabs",
+                        "His message cancelled the need for any earlier prophets"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Muhammad ﷺ is the Seal of the Prophets (Khātam an-Nabiyyīn). His message completes and confirms the previous messages and is universal and final. Belief in his prophethood is an essential part of faith."
+                },
+                {
+                    question: "How should Muslims view the earlier prophets (such as Abraham, Moses, and Jesus)?",
+                    options: [
+                        "They should be rejected",
+                        "They should be believed in, loved, and respected as true prophets of Allah, without exaggeration or denial",
+                        "They should be worshipped",
+                        "Only Muhammad is a prophet; the others were ordinary men"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Belief in all the prophets is an article of faith. Muslims love and respect every true prophet. We do not exaggerate their status (as some did with Jesus) nor deny them. We follow the final revelation that confirms them."
+                },
+                {
+                    question: "What is the difference between a prophet (nabī) and a messenger (rasūl) in common Islamic usage?",
+                    options: [
+                        "There is absolutely no difference",
+                        "A messenger is typically sent with a new revealed law or major new message, while a prophet continues and upholds the existing message; every messenger is a prophet",
+                        "Prophets are higher than messengers",
+                        "Only messengers performed miracles"
+                    ],
+                    correctIndex: 1,
+                    explanation: "In Islamic terminology, every rasūl (messenger) is a nabī (prophet), but not every nabī is a rasūl. Messengers were generally sent with a new revealed legislation or to a people who had no previous warner, while prophets often continued an existing message."
+                },
+                {
+                    question: "Why is obedience to the Prophet Muhammad ﷺ required?",
+                    options: [
+                        "Because he is divine",
+                        "Because Allah commanded obedience to His Messenger; obeying the Prophet is part of obeying Allah",
+                        "Because the Companions decided it later",
+                        "It is optional and not important"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Allah says: “Whoever obeys the Messenger has obeyed Allah.” [4:80] and “Whatever the Messenger gives you, take it; and whatever he forbids you, refrain from it.” [59:7]. Obedience to the Prophet is obedience to Allah."
+                },
+                {
+                    question: "What is the Sunnah?",
+                    options: [
+                        "Only the cultural habits of 7th-century Arabia",
+                        "The teachings, actions, approvals, and way of life of the Prophet Muhammad ﷺ, which explain and implement the Quran",
+                        "A later invention with no connection to the Prophet",
+                        "Only the battles he fought"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Sunnah is the living example of the Prophet. It shows how he understood and applied the Quran in worship, character, family life, and society. It is the second primary source of Islamic guidance."
+                },
+                {
+                    question: "How did the Prophet Muhammad ﷺ describe his relationship to the earlier prophets?",
+                    options: [
+                        "He said he cancelled all of them",
+                        "He likened the prophets to brothers with the same father and different mothers; he is the final brick that completed the structure",
+                        "He said he had no connection to them",
+                        "He claimed to be the only prophet who ever existed"
+                    ],
+                    correctIndex: 1,
+                    explanation: "The Prophet ﷺ said the prophets are like brothers from one father and different mothers, and that he is the final brick that completed the beautiful structure of prophethood. This shows continuity and finality."
+                },
+                {
+                    question: "What is required of a person who accepts that Muhammad ﷺ is the Messenger of Allah?",
+                    options: [
+                        "Only to say the words once and then ignore his teachings",
+                        "To believe in him, love him more than oneself and family, obey his commands, avoid what he prohibited, and take him as the best example",
+                        "To treat him as a god",
+                        "To follow only the parts of his teaching that match modern trends"
+                    ],
+                    correctIndex: 1,
+                    explanation: "True belief in the Prophet includes affirmation of the heart, love that prioritises him over all creation, obedience, and taking him as the excellent model (uswah ḥasanah) in character and practice."
+                },
+                {
+                    question: "What is the best way for a new Muslim to grow in love and understanding of the Prophet ﷺ?",
+                    options: [
+                        "By reading unreliable stories and exaggerations",
+                        "By studying his authentic biography (Sīrah), his character, his sayings, and by sending ṣalāh upon him and following his Sunnah",
+                        "By ignoring his life and only reading the Quran in translation",
+                        "By treating him as an ordinary historical figure with no special relevance today"
+                    ],
+                    correctIndex: 1,
+                    explanation: "Knowing the Prophet’s life, his mercy, his patience, his justice, and his devotion increases love for him. Regularly sending blessings upon him (ṣalāh and salām) and striving to follow his example are among the best ways to strengthen that love."
+                }
+            ]
         }
     ];
 
-    // State Variables
+    // ============================================================
+    // STATE & DOM
+    // ============================================================
+    let currentSession = null;
     let currentQuestionIndex = 0;
     let score = 0;
     let hasAnswered = false;
 
-    // DOM Elements
     const welcomeScreen = document.getElementById('welcomeScreen');
     const questionScreen = document.getElementById('questionScreen');
     const resultsScreen = document.getElementById('resultsScreen');
     const progressBar = document.getElementById('progressBar');
-    
-    const startBtn = document.getElementById('startBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const restartBtn = document.getElementById('restartBtn');
-    
+    const sessionGrid = document.getElementById('sessionGrid');
+    const sessionLabel = document.getElementById('sessionLabel');
     const questionText = document.getElementById('questionText');
     const optionsContainer = document.getElementById('optionsContainer');
     const currentQuestionNum = document.getElementById('currentQuestionNum');
-    
     const explanationBox = document.getElementById('explanationBox');
     const explanationText = document.getElementById('explanationText');
-    
+    const nextBtn = document.getElementById('nextBtn');
     const scoreValue = document.getElementById('scoreValue');
     const resultTitle = document.getElementById('resultTitle');
     const resultFeedback = document.getElementById('resultFeedback');
+    const restartBtn = document.getElementById('restartBtn');
+    const backToSessionsBtn = document.getElementById('backToSessionsBtn');
 
-    // Event Listeners
-    startBtn.addEventListener('click', startQuiz);
-    nextBtn.addEventListener('click', handleNext);
-    restartBtn.addEventListener('click', restartQuiz);
+    // ============================================================
+    // INIT
+    // ============================================================
+    function renderSessionCards() {
+        sessionGrid.innerHTML = '';
+        sessions.forEach(session => {
+            const card = document.createElement('div');
+            card.className = 'session-card';
+            card.innerHTML = `
+                <span class="session-number">Session ${session.id}</span>
+                <h3>${session.title}</h3>
+                <p>${session.description}</p>
+            `;
+            card.addEventListener('click', () => startSession(session.id));
+            sessionGrid.appendChild(card);
+        });
+    }
 
-    function startQuiz() {
-        welcomeScreen.classList.remove('active');
-        questionScreen.classList.add('active');
+    function startSession(sessionId) {
+        currentSession = sessions.find(s => s.id === sessionId);
         currentQuestionIndex = 0;
         score = 0;
+        hasAnswered = false;
+
+        welcomeScreen.classList.remove('active');
+        resultsScreen.classList.remove('active');
+        questionScreen.classList.add('active');
+
+        sessionLabel.textContent = `Session ${currentSession.id}: ${currentSession.title}`;
         loadQuestion();
     }
 
@@ -455,22 +1003,18 @@
         hasAnswered = false;
         nextBtn.style.display = 'none';
         explanationBox.style.display = 'none';
-        
-        const currentQuestion = quizData[currentQuestionIndex];
-        
-        // Update UI Text
+
+        const q = currentSession.questions[currentQuestionIndex];
         currentQuestionNum.textContent = currentQuestionIndex + 1;
-        questionText.textContent = currentQuestion.question;
-        
-        // Progress Bar
-        const progressPercent = ((currentQuestionIndex) / quizData.length) * 100;
+        questionText.textContent = q.question;
+
+        const progressPercent = (currentQuestionIndex / currentSession.questions.length) * 100;
         progressBar.style.width = `${progressPercent}%`;
 
-        // Load Options
         optionsContainer.innerHTML = '';
-        currentQuestion.options.forEach((option, index) => {
+        q.options.forEach((option, index) => {
             const button = document.createElement('button');
-            button.classList.add('option-btn');
+            button.className = 'option-btn';
             button.innerHTML = `<span>${option}</span>`;
             button.addEventListener('click', () => selectOption(index));
             optionsContainer.appendChild(button);
@@ -481,38 +1025,31 @@
         if (hasAnswered) return;
         hasAnswered = true;
 
-        const currentQuestion = quizData[currentQuestionIndex];
+        const q = currentSession.questions[currentQuestionIndex];
         const optionButtons = optionsContainer.querySelectorAll('.option-btn');
 
         optionButtons.forEach((btn, index) => {
-            // Disable all buttons to prevent double-answering
             btn.disabled = true;
-
-            if (index === currentQuestion.correctIndex) {
+            if (index === q.correctIndex) {
                 btn.classList.add('correct');
             } else if (index === selectedIndex) {
                 btn.classList.add('incorrect');
             }
         });
 
-        if (selectedIndex === currentQuestion.correctIndex) {
+        if (selectedIndex === q.correctIndex) {
             score++;
         }
 
-        // Display explanation
-        explanationText.innerHTML = currentQuestion.explanation;
+        explanationText.innerHTML = q.explanation;
         explanationBox.style.display = 'block';
         nextBtn.style.display = 'block';
-        
-        // Smooth scroll to explanation if content is long
-        setTimeout(() => {
-            explanationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 100);
+        nextBtn.textContent = currentQuestionIndex === currentSession.questions.length - 1 ? 'See Results' : 'Next Question';
     }
 
     function handleNext() {
         currentQuestionIndex++;
-        if (currentQuestionIndex < quizData.length) {
+        if (currentQuestionIndex < currentSession.questions.length) {
             loadQuestion();
         } else {
             showResults();
@@ -523,25 +1060,49 @@
         questionScreen.classList.remove('active');
         resultsScreen.classList.add('active');
         progressBar.style.width = '100%';
-        
-        scoreValue.textContent = `${score}/${quizData.length}`;
-        
-        if (score === quizData.length) {
-            resultTitle.textContent = "Excellent! Perfect Score!";
-            resultFeedback.textContent = "Masha'Allah, you have shown comprehensive knowledge of the foundational principles and messages of Islam.";
-        } else if (score >= 7) {
-            resultTitle.textContent = "Great Job!";
-            resultFeedback.textContent = "You have a strong understanding of the basics! Continue striving to seek knowledge and perfect your faith.";
+
+        scoreValue.textContent = score;
+        const percentage = (score / 10) * 100;
+
+        if (percentage === 100) {
+            resultTitle.textContent = 'Excellent!';
+            resultFeedback.textContent = 'Perfect score. May Allah increase you in beneficial knowledge and make it a proof for you.';
+        } else if (percentage >= 70) {
+            resultTitle.textContent = 'Well Done!';
+            resultFeedback.textContent = 'Strong understanding. Review the explanations for the ones you missed and keep going.';
+        } else if (percentage >= 40) {
+            resultTitle.textContent = 'Good Effort';
+            resultFeedback.textContent = 'You are building a foundation. Re-read the explanations and try this session again soon.';
         } else {
-            resultTitle.textContent = "Keep Learning!";
-            resultFeedback.textContent = "Every step towards seeking knowledge is highly rewarded. Re-read the commentaries and try again to master these concepts.";
+            resultTitle.textContent = 'Keep Learning';
+            resultFeedback.textContent = 'This is a starting point. Go through the explanations carefully and retake the session. Every step counts.';
         }
     }
 
-    function restartQuiz() {
+    function restartSession() {
+        currentQuestionIndex = 0;
+        score = 0;
+        hasAnswered = false;
         resultsScreen.classList.remove('active');
-        startQuiz();
+        questionScreen.classList.add('active');
+        loadQuestion();
     }
-</script>
+
+    function backToSessions() {
+        resultsScreen.classList.remove('active');
+        questionScreen.classList.remove('active');
+        welcomeScreen.classList.add('active');
+        progressBar.style.width = '0%';
+        currentSession = null;
+    }
+
+    // Event listeners
+    nextBtn.addEventListener('click', handleNext);
+    restartBtn.addEventListener('click', restartSession);
+    backToSessionsBtn.addEventListener('click', backToSessions);
+
+    // Start
+    renderSessionCards();
+    </script>
 </body>
 </html>
