@@ -1,264 +1,1956 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chronicles of the Crescent Quiz</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f9;
-            color: #333;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islamic Months &amp; Hijri Calendar Quiz — 4 Learning Sessions</title>
+  <style>
+    :root {
+      --bg-cream: #FAF8F3;
+      --surface-white: #FFFFFF;
+      --emerald-deep: #0F5132;
+      --emerald-mid: #166534;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --gold-accent: #B48A3E;
+      --gold-soft: #FEF9EC;
+      --gold-border: #F3DFAA;
+      --text-primary: #1C2520;
+      --text-secondary: #4B5852;
+      --text-muted: #6E7B75;
+      --border-subtle: #E3DFD5;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --danger-text: #991B1B;
+      --shadow-sm: 0 2px 8px rgba(15, 81, 50, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 81, 50, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
-                        url('https://2.bp.blogspot.com/-W8GoNyQUj44/WNUh97llyMI/AAAAAAAACpo/m7LeDTVrmmsElut1519p1UbFt8wEpnoHACLcB/s1600/islamic-calendar-month.jpg');
-            background-size: cover;
-            background-position: center;
-            height: 400px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      /* Subtle Islamic star-and-octagon geometric watermark */
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230F5132' stroke-opacity='0.04' stroke-width='1'%3E%3Cpath d='M36 4l8 13.86h16l-8 13.85 8 13.86H44L36 59.43l-8-13.86H12l8-13.86-8-13.85h16z'/%3E%3Ccircle cx='36' cy='31.71' r='9'/%3E%3C/g%3E%3C/svg%3E");
+    }
 
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-        }
+    .arabic {
+      font-family: "Traditional Arabic", "Amiri", "Scheherazade New", "Geeza Pro", serif;
+      direction: rtl;
+    }
 
-        .container {
-            max-width: 800px;
-            margin: 30px auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #093822 0%, var(--emerald-deep) 55%, #14532D 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--gold-accent);
+      box-shadow: var(--shadow-md);
+    }
 
-        .question {
-            margin-bottom: 25px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #eee;
-        }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-        .question h3 {
-            margin-bottom: 15px;
-            color: #2c3e50;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
 
-        .options label {
-            display: block;
-            margin-bottom: 10px;
-            cursor: pointer;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            transition: background 0.3s;
-        }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(180, 138, 62, 0.2);
+      border: 1.5px solid rgba(243, 223, 170, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #F6DF9B;
+    }
 
-        .options label:hover {
-            background-color: #f0f7ff;
-        }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
 
-        input[type="radio"] {
-            margin-right: 10px;
-        }
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
 
-        button {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            background-color: #27ae60;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
+    .brand .arabic-sub {
+      font-size: 1.2rem;
+      color: #F6DF9B;
+      font-weight: 600;
+    }
 
-        button:hover {
-            background-color: #219150;
-        }
+    .brand p {
+      font-size: 0.85rem;
+      color: #D1FAE5;
+      margin-top: 0.15rem;
+    }
 
-        #result {
-            margin-top: 20px;
-            padding: 20px;
-            display: none;
-            border-radius: 5px;
-            text-align: center;
-            font-weight: bold;
-        }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
 
-        .correct-ans {
-            color: #27ae60;
-        }
+    .stat-pill {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
 
-        .wrong-ans {
-            color: #e74c3c;
-        }
-    </style>
+    .stat-pill span.label {
+      color: #A7F3D0;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-pill strong {
+      color: #FDE68A;
+      font-size: 0.95rem;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.12);
+      hover: background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(243, 223, 170, 0.45);
+      color: #FFFBEB;
+      border-radius: 10px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.18s ease;
+    }
+
+    .btn-header:hover {
+      background: rgba(180, 138, 62, 0.35);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Quick Reference Collapsible Drawer */
+    .ref-drawer {
+      background: var(--surface-white);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: none;
+      animation: fadeSlideDown 0.25s ease;
+    }
+
+    .ref-drawer.open {
+      display: block;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ref-header {
+      background: var(--gold-soft);
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .ref-header h2 {
+      font-size: 1rem;
+      color: #785316;
+      font-weight: 700;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 0.75rem;
+      padding: 1.1rem;
+    }
+
+    .month-chip {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+      background: #FCFBF8;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .month-chip.sacred {
+      border-color: var(--gold-accent);
+      background: #FFFDF7;
+    }
+
+    .month-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .month-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--emerald-deep);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sacred-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--gold-soft);
+      color: #8A5E14;
+      border: 1px solid var(--gold-border);
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    .month-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .month-ar {
+      font-size: 1.05rem;
+      color: var(--emerald-deep);
+      font-weight: 700;
+    }
+
+    .month-note {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Session Tabs */
+    .sessions-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .sessions-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 440px) {
+      .sessions-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .session-tab {
+      background: var(--surface-white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .session-tab:hover {
+      border-color: var(--emerald-deep);
+      transform: translateY(-2px);
+    }
+
+    .session-tab.active {
+      background: var(--emerald-deep);
+      border-color: var(--emerald-deep);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(15, 81, 50, 0.22);
+    }
+
+    .session-tab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .session-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-accent);
+    }
+
+    .session-tab.active .session-label {
+      color: #FDE68A;
+    }
+
+    .session-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #F3F4F6;
+      color: var(--text-secondary);
+    }
+
+    .session-tab.active .session-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .session-tab.completed .session-badge {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .session-tab.active.completed .session-badge {
+      background: #FDE68A;
+      color: #093822;
+    }
+
+    .session-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-card {
+        padding: 1.15rem;
+      }
+    }
+
+    .session-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .session-banner h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--emerald-deep);
+    }
+
+    .session-banner p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Progress Bar */
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #ECE8DE;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-deep), var(--gold-accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 10%;
+    }
+
+    /* Question & Options */
+    .question-topic {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7C5818;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.2rem;
+      line-height: 1.45;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #FCFBF8;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--emerald-deep);
+      background: #F4FAF7;
+      transform: translateX(3px);
+    }
+
+    .option-btn.selected:not(.revealed) {
+      border-color: var(--emerald-deep);
+      background: var(--emerald-soft);
+      box-shadow: 0 0 0 2px rgba(15, 81, 50, 0.15);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #EFECE4;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--emerald-deep);
+      color: #FFFFFF;
+    }
+
+    /* Post-submission states */
+    .option-btn.correct {
+      background: var(--emerald-soft);
+      border-color: #10B981;
+      color: #064E3B;
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-letter {
+      background: #059669;
+      color: #FFFFFF;
+    }
+
+    .option-btn.incorrect {
+      background: var(--danger-bg);
+      border-color: #F87171;
+      color: var(--danger-text);
+    }
+
+    .option-btn.incorrect .option-letter {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-status-icon {
+      margin-left: auto;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Explanation Box (2-3 Lines Rich Feedback) */
+    .explanation-box {
+      margin-top: 1.25rem;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--emerald-deep);
+      background: #F5FBF8;
+      border-top: 1px solid #D1FAE5;
+      border-right: 1px solid #D1FAE5;
+      border-bottom: 1px solid #D1FAE5;
+      display: none;
+      animation: fadeSlideDown 0.24s ease;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-box.wrong-tone {
+      border-left-color: var(--gold-accent);
+      background: var(--gold-soft);
+      border-top-color: var(--gold-border);
+      border-right-color: var(--gold-border);
+      border-bottom-color: var(--gold-border);
+    }
+
+    .explanation-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+      color: var(--emerald-deep);
+    }
+
+    .explanation-box.wrong-tone .explanation-heading {
+      color: #85580F;
+    }
+
+    .explanation-text {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    /* Bottom Action Controls */
+    .quiz-footer {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .helper-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: var(--emerald-deep);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.4rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.2);
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0B3E26;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #B48A3E, #9A722B);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 1.45rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(180, 138, 62, 0.28);
+      transition: all 0.18s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--emerald-deep);
+      border: 1.5px solid var(--emerald-deep);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--emerald-soft);
+    }
+
+    /* End-of-Session Summary Card */
+    .summary-view {
+      display: none;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .summary-view.visible {
+      display: flex;
+    }
+
+    .summary-hero {
+      background: linear-gradient(135deg, #093822 0%, var(--emerald-deep) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      border: 2px solid var(--gold-accent);
+    }
+
+    .summary-score-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: rgba(180, 138, 62, 0.22);
+      border: 2.5px solid #F6DF9B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.85rem;
+    }
+
+    .summary-score-circle strong {
+      font-size: 1.65rem;
+      line-height: 1.1;
+      color: #FDE68A;
+    }
+
+    .summary-score-circle span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #D1FAE5;
+    }
+
+    .summary-hero h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .summary-hero p {
+      font-size: 0.92rem;
+      color: #D1FAE5;
+      max-width: 580px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .review-list-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      margin-bottom: 0.25rem;
+    }
+
+    .review-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .review-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      background: #FCFBF8;
+    }
+
+    .review-item.was-correct {
+      border-left: 4px solid #10B981;
+    }
+
+    .review-item.was-wrong {
+      border-left: 4px solid #EF4444;
+    }
+
+    .review-q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .review-q-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .review-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .review-tag.ok {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .review-tag.bad {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .review-answers {
+      font-size: 0.84rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .review-explanation {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.65);
+    }
+  </style>
 </head>
 <body>
 
-    <header class="hero">
-        <h1>Chronicles of the Crescent</h1>
-        <p>Test your knowledge on the Hijri Calendar and the significance of the Islamic months.</p>
-    </header>
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Crescent & Eight-Pointed Star SVG -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            <polygon points="17 5 17.9 7.1 20 8 17.9 8.9 17 11 16.1 8.9 14 8 16.1 7.1 17 5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Islamic Months &amp; Hijri Calendar Quiz</h1>
+            <span class="arabic arabic-sub">الأشهر الهجرية</span>
+          </div>
+          <p>4 Guided Learning Sessions • 10 Questions per Session • Instant Explanations for New Muslims</p>
+        </div>
+      </div>
 
-    <div class="container">
-        <form id="quizForm">
-            <!-- Question 1 -->
-            <div class="question">
-                <h3>1. During the month of Dhul-Hijjah, which important Pillar of Islam is commemorated?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q1" value="wrong"> Sawm (Fasting)</label>
-                    <label><input type="radio" name="q1" value="correct"> Hajj (Pilgrimage)</label>
-                    <label><input type="radio" name="q1" value="wrong"> Zakath (Obligatory Charity)</label>
-                </div>
-            </div>
-
-            <!-- Question 2 -->
-            <div class="question">
-                <h3>2. The Islamic calendar is based on which cycle?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q2" value="wrong"> Solar</label>
-                    <label><input type="radio" name="q2" value="correct"> Lunar</label>
-                    <label><input type="radio" name="q2" value="wrong"> Both Solar and Lunar</label>
-                </div>
-            </div>
-
-            <!-- Question 3 -->
-            <div class="question">
-                <h3>3. What is the first month of the Islamic calendar?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q3" value="wrong"> Ramadhan</label>
-                    <label><input type="radio" name="q3" value="wrong"> Dhul-Hijjah</label>
-                    <label><input type="radio" name="q3" value="correct"> Muharram</label>
-                </div>
-            </div>
-
-            <!-- Question 4 -->
-            <div class="question">
-                <h3>4. In which month do Muslims fast from dawn to dusk?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q4" value="correct"> Ramadhan</label>
-                    <label><input type="radio" name="q4" value="wrong"> Shaaban</label>
-                    <label><input type="radio" name="q4" value="wrong"> Rabi-ul-Awwal</label>
-                </div>
-            </div>
-
-            <!-- Question 5 -->
-            <div class="question">
-                <h3>5. When is the Islamic festival Eid-ul-Fitr celebrated?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q5" value="wrong"> 1st day of Ramadhan</label>
-                    <label><input type="radio" name="q5" value="correct"> 1st day of Shawwal</label>
-                    <label><input type="radio" name="q5" value="wrong"> 1st day of Muharram</label>
-                </div>
-            </div>
-
-            <!-- Question 6 -->
-            <div class="question">
-                <h3>6. Which four months are considered sacred in Islam (warfare is prohibited)?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q6" value="wrong"> Muharram, Safar, Rajjab, Shaaban</label>
-                    <label><input type="radio" name="q6" value="correct"> Muharram, Rajjab, Dhul-Qaida, Dhul-Hijjah</label>
-                    <label><input type="radio" name="q6" value="wrong"> Muharram, Ramadhan, Shawwal, Shaaban</label>
-                </div>
-            </div>
-
-            <!-- Question 7 -->
-            <div class="question">
-                <h3>7. During which month is Eid-ul-Adha celebrated?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q7" value="wrong"> Shawwal</label>
-                    <label><input type="radio" name="q7" value="correct"> Dhul-Hijjah</label>
-                    <label><input type="radio" name="q7" value="wrong"> Muharram</label>
-                </div>
-            </div>
-
-            <!-- Question 8 -->
-            <div class="question">
-                <h3>8. What is the Islamic calendar named after?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q8" value="correct"> The Hijrah (Emigration)</label>
-                    <label><input type="radio" name="q8" value="wrong"> The Roman Calendar</label>
-                    <label><input type="radio" name="q8" value="wrong"> The Solar Cycle</label>
-                </div>
-            </div>
-
-            <!-- Question 9 -->
-            <div class="question">
-                <h3>9. How many days does an Islamic month consist of?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q9" value="wrong"> 28 or 29 days</label>
-                    <label><input type="radio" name="q9" value="correct"> 29 or 30 days</label>
-                    <label><input type="radio" name="q9" value="wrong"> 30 or 31 days</label>
-                </div>
-            </div>
-
-            <!-- Question 10 -->
-            <div class="question">
-                <h3>10. In which month was the Quran first revealed?</h3>
-                <div class="options">
-                    <label><input type="radio" name="q10" value="wrong"> Muharram</label>
-                    <label><input type="radio" name="q10" value="wrong"> Rabi-ul-Awwal</label>
-                    <label><input type="radio" name="q10" value="correct"> Ramadhan</label>
-                </div>
-            </div>
-
-            <button type="button" onclick="checkQuiz()">Submit Quiz</button>
-        </form>
-
-        <div id="result"></div>
+      <div class="header-actions">
+        <div class="stat-pill">
+          <span class="label">Total Score</span>
+          <strong id="totalScoreDisplay">0 / 40</strong>
+        </div>
+        <button type="button" id="toggleRefBtn" class="btn-header" aria-expanded="false">
+          <span>📅 12 Months Guide</span>
+        </button>
+        <button type="button" id="soundToggleBtn" class="btn-header" title="Toggle Sound Effects" aria-label="Toggle Sound">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <script>
-        function checkQuiz() {
-            const form = document.getElementById('quizForm');
-            const resultDiv = document.getElementById('result');
-            let score = 0;
-            const totalQuestions = 10;
+  <main>
+    <!-- Collapsible 12 Hijri Months Quick Reference Drawer -->
+    <section id="refDrawer" class="ref-drawer" aria-label="12 Hijri Months Quick Reference">
+      <div class="ref-header">
+        <h2>📅 The 12 Months of the Islamic (Hijri) Lunar Calendar</h2>
+        <button type="button" id="closeRefBtn" class="btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.78rem;">Close ✕</button>
+      </div>
+      <div id="refGrid" class="ref-grid"></div>
+    </section>
 
-            const answers = new FormData(form);
-            for (let value of answers.values()) {
-                if (value === 'correct') {
-                    score++;
-                }
-            }
+    <!-- 4 Session Navigation Tabs -->
+    <nav class="sessions-nav" id="sessionsNav" aria-label="Quiz Sessions"></nav>
 
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `You scored ${score} out of ${totalQuestions}!`;
-            
-            if (score === totalQuestions) {
-                resultDiv.style.backgroundColor = '#d4edda';
-                resultDiv.className = 'correct-ans';
-            } else if (score >= 5) {
-                resultDiv.style.backgroundColor = '#fff3cd';
-                resultDiv.style.color = '#856404';
-            } else {
-                resultDiv.style.backgroundColor = '#f8d7da';
-                resultDiv.className = 'wrong-ans';
-            }
-            
-            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    <!-- Main Quiz Workspace -->
+    <section class="quiz-card">
+      <!-- Active Question Flow -->
+      <div id="activeQuizView">
+        <div class="session-banner">
+          <div>
+            <h2 id="sessionHeading">Session 1: Foundations &amp; Months 1–4</h2>
+            <p id="sessionSubheading">Lunar calendar basics, Hijrah origin, Sacred Months, Muharram, Safar &amp; Rabi' al-Awwal</p>
+          </div>
+          <div class="stat-pill" style="background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-deep);">
+            <span class="label" style="color: var(--emerald-mid);">Session Score</span>
+            <strong id="sessionScoreDisplay" style="color: var(--emerald-deep);">0 / 10</strong>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-meta">
+          <span id="questionCounterText">Question 1 of 10</span>
+          <span id="progressPercentText">10%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <!-- Question Content -->
+        <span id="questionTopic" class="question-topic">Hijri Calendar Basics</span>
+        <h3 id="questionText" class="question-text">Loading question...</h3>
+
+        <!-- Multiple Choice Options -->
+        <div id="optionsList" class="options-list" role="radiogroup"></div>
+
+        <!-- Immediate 2-3 Line Educational Explanation Box -->
+        <div id="explanationBox" class="explanation-box" role="status" aria-live="polite">
+          <div id="explanationHeading" class="explanation-heading">
+            <span>✅ Correct!</span>
+          </div>
+          <p id="explanationText" class="explanation-text"></p>
+        </div>
+
+        <!-- Footer Action Buttons -->
+        <div class="quiz-footer">
+          <span id="helperHint" class="helper-hint">Select an answer above, then click "Check Answer" to read its explanation.</span>
+          <div style="display: flex; gap: 0.6rem; margin-left: auto;">
+            <button type="button" id="submitAnswerBtn" class="btn-primary" disabled>Check Answer</button>
+            <button type="button" id="nextQuestionBtn" class="btn-gold" style="display: none;">Next Question →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- End-of-Session Summary & Review -->
+      <div id="summaryView" class="summary-view">
+        <div class="summary-hero">
+          <div class="summary-score-circle">
+            <strong id="summaryScoreNumber">8/10</strong>
+            <span>Score</span>
+          </div>
+          <h3 id="summaryHeadline">Masha'Allah! Session Complete</h3>
+          <p id="summaryFeedback">Great effort! Review the key takeaways below before advancing to the next session.</p>
+          <div class="summary-actions">
+            <button type="button" id="retrySessionBtn" class="btn-outline" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.4);">
+              ↻ Retry This Session
+            </button>
+            <button type="button" id="nextSessionBtn" class="btn-gold">
+              Start Next Session →
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="review-list-title">📖 Session Review &amp; Explanations (All 10 Questions)</h4>
+          <p style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 0.9rem;">
+            Review every question from this session along with its concise explanation to reinforce your learning.
+          </p>
+          <div id="reviewItemsContainer" class="review-items"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Islamic Months &amp; Hijri Calendar Learning Companion • Designed for New Muslims &amp; Students of Knowledge
+  </footer>
+
+  <script>
+    /**
+     * Quick Reference Data for all 12 Hijri Months
+     */
+    const HIJRI_MONTHS_REF = [
+      { num: 1, name: "Muharram", ar: "مُحَرَّم", sacred: true, note: "1st month; Sacred Month; Day of Ashura (10th)." },
+      { num: 2, name: "Safar", ar: "صَفَر", sacred: false, note: "2nd month; free of pre-Islamic superstitions." },
+      { num: 3, name: "Rabi' al-Awwal", ar: "رَبِيع الأَوَّل", sacred: false, note: "Birth, Hijrah arrival in Madinah & passing of the Prophet ﷺ." },
+      { num: 4, name: "Rabi' al-Thani", ar: "رَبِيع الثَّانِي", sacred: false, note: "4th lunar month (also called Rabi' al-Akhir)." },
+      { num: 5, name: "Jumada al-Ula", ar: "جُمَادَى الأُولَى", sacred: false, note: "5th month; historically named after winter frost." },
+      { num: 6, name: "Jumada al-Akhirah", ar: "جُمَادَى الآخِرَة", sacred: false, note: "6th month; marks the midpoint of the Hijri year." },
+      { num: 7, name: "Rajab", ar: "رَجَب", sacred: true, note: "7th month; Sacred Month; Al-Isra wal-Mi'raj." },
+      { num: 8, name: "Sha'ban", ar: "شَعْبَان", sacred: false, note: "8th month; Prophet ﷺ fasted frequently preparing for Ramadan." },
+      { num: 9, name: "Ramadan", ar: "رَمَضَان", sacred: false, note: "9th month; obligatory fasting, Qur'an revealed & Laylat al-Qadr." },
+      { num: 10, name: "Shawwal", ar: "شَوَّال", sacred: false, note: "10th month; Eid al-Fitr (1st) & 6 Sunnah fasts." },
+      { num: 11, name: "Dhul Qa'dah", ar: "ذُو القَعْدَة", sacred: true, note: "11th month; Sacred Month of truce before pilgrimage." },
+      { num: 12, name: "Dhul Hijjah", ar: "ذُو الحِجَّة", sacred: true, note: "12th month; Sacred Month; Hajj, Arafah (9th) & Eid al-Adha (10th)." }
+    ];
+
+    /**
+     * 4 Comprehensive Sessions — Uniformly 10 Questions Each (40 Total)
+     * Every question includes a warm, informative 2-3 line explanation for new Muslims.
+     */
+    const QUIZ_SESSIONS = [
+      {
+        id: 1,
+        shortTitle: "Foundations & Months 1–4",
+        fullTitle: "Session 1: Foundations of the Hijri Calendar & Months 1–4",
+        subtitle: "Lunar cycles, the Hijrah origin, the 4 Sacred Months, Muharram, Safar, Rabi' al-Awwal & Rabi' al-Thani",
+        questions: [
+          {
+            topic: "Hijri Calendar Basics",
+            question: "What astronomical cycle determines the start and length of each month in the Islamic (Hijri) calendar?",
+            options: [
+              "The Earth's orbit around the Sun (365 days)",
+              "The phases of the Moon and sighting of the new crescent (Hilal)",
+              "The seasonal equinoxes and solstices",
+              "A fixed 30-day administrative schedule"
+            ],
+            correctIndex: 1,
+            explanation: "The Islamic calendar is strictly lunar, with each month beginning at sunset upon sighting the new crescent moon (Hilal) and lasting either 29 or 30 days. Because 12 lunar months total 354 or 355 days, Islamic occasions gracefully rotate through all seasons over a 33-year cycle."
+          },
+          {
+            topic: "Origin of the Hijri Era",
+            question: "Which pivotal event in Islamic history marks Year 1 of the Hijri calendar?",
+            options: [
+              "The birth of Prophet Muhammad ﷺ in Makkah",
+              "The first revelation of the Qur'an in Cave Hira",
+              "The migration (Hijrah) of Prophet Muhammad ﷺ from Makkah to Madinah",
+              "The peaceful opening of Makkah"
+            ],
+            correctIndex: 2,
+            explanation: "The Hijri calendar dates from 622 CE when Prophet Muhammad ﷺ and his companions migrated (made Hijrah) from Makkah to Madinah to establish a safe community of faith. Caliph Umar ibn al-Khattab later instituted this event as the starting point of Islamic dating."
+          },
+          {
+            topic: "The Four Sacred Months",
+            question: "How many months did Allah designate as Sacred Months (Al-Ashhur al-Hurum) in the Qur'an (9:36)?",
+            options: [
+              "Two months",
+              "Three months",
+              "Four months",
+              "Six months"
+            ],
+            correctIndex: 2,
+            explanation: "Allah declared four months of the year as sacred: Dhul Qa'dah, Dhul Hijjah, Muharram (three consecutive months), and Rajab (standing alone). During these months, warfare was historically forbidden and both good deeds and sins carry heightened spiritual weight."
+          },
+          {
+            topic: "1st Month: Muharram",
+            question: "Which month is the very first month of the Islamic Hijri year and is called 'The Sacred Month of Allah'?",
+            options: [
+              "Ramadan",
+              "Muharram",
+              "Rabi' al-Awwal",
+              "Shawwal"
+            ],
+            correctIndex: 1,
+            explanation: "Muharram is the opening month of the Hijri calendar and one of the four Sacred Months. Prophet Muhammad ﷺ encouraged voluntary fasting during Muharram, describing it as the best month for fasting after Ramadan."
+          },
+          {
+            topic: "The Day of Ashura",
+            question: "What significant event is commemorated by fasting on the 10th of Muharram (the Day of Ashura)?",
+            options: [
+              "Allah saving Prophet Musa (Moses) and the Children of Israel from Pharaoh",
+              "The completion of the Kaaba by Prophet Ibrahim",
+              "The obligation of the five daily prayers",
+              "The first Eid celebration in Madinah"
+            ],
+            correctIndex: 0,
+            explanation: "On the 10th of Muharram (Ashura), Allah parted the sea to rescue Prophet Musa (Moses) and his followers from Pharaoh's tyranny. Fasting on Ashura—ideally paired with the 9th of Muharram—expiates the minor sins of the preceding year."
+          },
+          {
+            topic: "2nd Month: Safar",
+            question: "What is the authentic Islamic teaching regarding the second month, Safar?",
+            options: [
+              "It is an unlucky month in which travel and weddings must be avoided",
+              "It is an ordinary lunar month with no bad luck or evil omens attached to it",
+              "It is a month of obligatory daily fasting",
+              "It is one of the four Sacred Months"
+            ],
+            correctIndex: 1,
+            explanation: "In pre-Islamic Arabia, people falsely believed Safar brought misfortune, so Prophet Muhammad ﷺ explicitly abolished this superstition by stating, 'There is no bad omen in Safar.' For a Muslim, all months belong to Allah and are auspicious for righteous deeds, marriage, and travel."
+          },
+          {
+            topic: "3rd Month: Rabi' al-Awwal",
+            question: "Why holds the third month, Rabi' al-Awwal, special historical significance in the Prophet's biography (Seerah)?",
+            options: [
+              "It was the month in which the Qur'an was first revealed",
+              "Prophet Muhammad ﷺ was born, arrived in Madinah after the Hijrah, and later passed away in this month",
+              "It is the month of the annual Hajj pilgrimage",
+              "It marks the Battle of Badr"
+            ],
+            correctIndex: 1,
+            explanation: "Rabi' al-Awwal is deeply connected to the life of Prophet Muhammad ﷺ: he was born in this month, entered Madinah to build the first masjid during his Hijrah, and returned to Allah in this same month. It inspires Muslims to study his character and send abundant blessings (Salawat) upon him."
+          },
+          {
+            topic: "4th Month: Rabi' al-Thani",
+            question: "What is another authentic name commonly used for the fourth Islamic month, Rabi' al-Thani?",
+            options: [
+              "Rabi' al-Akhir",
+              "Jumada al-Ula",
+              "Dhul Qa'dah",
+              "Safar al-Khayr"
+            ],
+            correctIndex: 0,
+            explanation: "The fourth month is equally known as Rabi' al-Thani ('the second Rabi') or Rabi' al-Akhir ('the latter Rabi'). Originally named during a verdant spring season in ancient Arabia, it reminds believers to stay steady in daily prayers and Qur'an reading outside major festival seasons."
+          },
+          {
+            topic: "New Moon Observation",
+            question: "When does a new Islamic day and a new Hijri month officially begin?",
+            options: [
+              "At midnight (12:00 AM)",
+              "At dawn (Fajr prayer)",
+              "At sunset (Maghrib) upon sighting the new crescent moon",
+              "At noon (Dhuhr prayer)"
+            ],
+            correctIndex: 2,
+            explanation: "In the Islamic calendar, the day begins at sunset (Maghrib), which is why the night precedes the day (e.g., Friday night begins Thursday at sunset). Consequently, a new month starts at sunset once the slender new crescent moon is sighted after the 29th day."
+          },
+          {
+            topic: "Lunar vs. Solar Year",
+            question: "Approximately how many days shorter is a 12-month Hijri lunar year compared to a 365-day Gregorian solar year?",
+            options: [
+              "About 3 days shorter",
+              "About 11 days shorter",
+              "About 25 days shorter",
+              "They have the exact same number of days"
+            ],
+            correctIndex: 1,
+            explanation: "A Hijri year consists of 354 or 355 days, making it roughly 10 to 11 days shorter than the solar calendar. This ensures fairness for Muslims worldwide, as the longer fasts of summer and shorter fasts of winter are shared equally across generations and hemispheres."
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "Mid-Year: Months 5–8",
+        fullTitle: "Session 2: Mid-Year Months — Jumada al-Ula to Sha'ban",
+        subtitle: "Jumada al-Ula, Jumada al-Akhirah, the Sacred Month of Rajab, Al-Isra wal-Mi'raj & Sha'ban",
+        questions: [
+          {
+            topic: "5th & 6th Months: Jumada",
+            question: "What are the 5th and 6th months of the Islamic calendar called?",
+            options: [
+              "Rabi' al-Awwal and Rabi' al-Thani",
+              "Jumada al-Ula and Jumada al-Akhirah",
+              "Rajab and Sha'ban",
+              "Dhul Qa'dah and Dhul Hijjah"
+            ],
+            correctIndex: 1,
+            explanation: "Jumada al-Ula ('First Jumada') and Jumada al-Akhirah ('Latter Jumada') are the 5th and 6th months, marking the middle of the Hijri year. Their name derives from the Arabic root for 'freezing,' recalling the chilly winter season when the months were originally named."
+          },
+          {
+            topic: "7th Month: Rajab",
+            question: "What distinguishes the seventh month, Rajab, among the four Sacred Months of Islam?",
+            options: [
+              "It is the only Sacred Month that occurs on its own rather than consecutively with the other three",
+              "It is the month of obligatory Zakat payment",
+              "Fasting the entire month of Rajab is mandatory",
+              "It is the final month of the year"
+            ],
+            correctIndex: 0,
+            explanation: "While Dhul Qa'dah, Dhul Hijjah, and Muharram occur three in a row, Rajab stands alone as the 7th month—called 'Rajab al-Fard' (the solitary sacred month). Respecting its sanctity means avoiding injustice and increasing sincere worship as a spiritual warm-up toward Ramadan."
+          },
+          {
+            topic: "Al-Isra wal-Mi'raj",
+            question: "Which miraculous night journey is widely associated in Islamic history with the month of Rajab?",
+            options: [
+              "The Hijrah to Abyssinia",
+              "Al-Isra wal-Mi'raj (the Night Journey to Jerusalem and Ascension to the Heavens)",
+              "The Revelation of Surah Al-Fatihah",
+              "The Farewell Pilgrimage"
+            ],
+            correctIndex: 1,
+            explanation: "During Al-Isra wal-Mi'raj, Prophet Muhammad ﷺ was taken by night from Masjid al-Haram in Makkah to Masjid al-Aqsa in Jerusalem and ascended through the heavens. On this remarkable occasion, Allah gifted the Muslim Ummah the five daily obligatory prayers (Salah)."
+          },
+          {
+            topic: "Virtue of Rajab & Sha'ban",
+            question: "How did classical scholars describe the spiritual progression across Rajab, Sha'ban, and Ramadan?",
+            options: [
+              "Rajab is the month of planting seeds, Sha'ban is the month of watering, and Ramadan is the month of harvest",
+              "Rajab is for Hajj, Sha'ban is for Zakat, and Ramadan is for Eid",
+              "Only Ramadan matters; Rajab and Sha'ban have no spiritual value",
+              "All three are months of mandatory fasting"
+            ],
+            correctIndex: 0,
+            explanation: "Early scholars beautifully likened Rajab to planting seeds of repentance, Sha'ban to watering them through extra fasting and Qur'an recitation, and Ramadan to harvesting the spiritual fruit. Gradual preparation makes entering Ramadan joyful and sustainable for new Muslims."
+          },
+          {
+            topic: "8th Month: Sha'ban",
+            question: "Which month immediately precedes Ramadan and serves as the final preparation month before the annual fast?",
+            options: [
+              "Safar",
+              "Shawwal",
+              "Sha'ban",
+              "Dhul Qa'dah"
+            ],
+            correctIndex: 2,
+            explanation: "Sha'ban is the 8th month of the Hijri calendar and acts as the gateway to Ramadan. Its name relates to 'branching out,' as Arabs historically dispersed in search of water after the peaceful month of Rajab."
+          },
+          {
+            topic: "The Prophet's Practice in Sha'ban",
+            question: "What voluntary act of worship did Prophet Muhammad ﷺ perform more frequently in Sha'ban than in any other month outside Ramadan?",
+            options: [
+              "Voluntary fasting (Sawm)",
+              "Performing Umrah every week",
+              "Giving Eid charity",
+              "Praying Tarawih in congregation"
+            ],
+            correctIndex: 0,
+            explanation: "Aisha (may Allah be pleased with her) reported that the Prophet ﷺ used to fast nearly the entire month of Sha'ban, save a few days. He explained that people often overlook Sha'ban between Rajab and Ramadan, yet it is a month in which deeds are raised to the Lord of the Worlds."
+          },
+          {
+            topic: "Making Up Missed Fasts",
+            question: "If a Muslim missed obligatory Ramadan fasts due to illness or travel, by which month should they complete their make-up (Qada) fasts?",
+            options: [
+              "Before the end of Sha'ban (prior to the next Ramadan)",
+              "Only during the first ten days of Muharram",
+              "Only on Mondays in Rajab",
+              "Missed fasts never need to be made up"
+            ],
+            correctIndex: 0,
+            explanation: "Aisha (may Allah be pleased with her) shared that whenever she had missed fasts to make up from Ramadan, she would complete them in Sha'ban before the next Ramadan arrived. Thus, Sha'ban is an important reminder to fulfill any pending fasts or spiritual goals."
+          },
+          {
+            topic: "Mid-Sha'ban (Laylat al-Bara'ah)",
+            question: "What important condition did Prophet Muhammad ﷺ mention regarding Allah's forgiveness on the 15th night of Sha'ban?",
+            options: [
+              "Allah forgives all His creation except one who associates partners with Him (Shirk) or harbors malice/hatred toward a fellow believer",
+              "One must stay awake reciting a specific 100-rak'ah prayer",
+              "Only pilgrims in Makkah are forgiven",
+              "One must fast for 15 consecutive days afterward"
+            ],
+            correctIndex: 0,
+            explanation: "Authentic narrations highlight that on the middle night of Sha'ban, Allah gazes upon His creation and grants widespread forgiveness—except to someone committing Shirk or holding bitter rancor against another person. Clearing our hearts and reconciling relationships is therefore the best preparation for Ramadan."
+          },
+          {
+            topic: "Fasting Right Before Ramadan",
+            question: "What did Prophet Muhammad ﷺ advise regarding fasting one or two days immediately before Ramadan begins ('Day of Doubt')?",
+            options: [
+              "Everyone must fast two extra days just in case",
+              "Do not precede Ramadan by fasting one or two days before it, unless it coincides with a person's regular voluntary fasting habit",
+              "Eat twice as much at night",
+              "Travel out of town until the crescent is confirmed"
+            ],
+            correctIndex: 1,
+            explanation: "The Prophet ﷺ instructed Muslims not to fast one or two days right before Ramadan so that voluntary worship remains clearly distinct from the obligatory fast, unless it falls on one's habitual Monday or Thursday fast. This preserves energy and clarity for the first day of Ramadan."
+          },
+          {
+            topic: "Midpoint of the Hijri Year",
+            question: "Which month marks the exact halfway point (6th month) of the 12-month Islamic calendar?",
+            options: [
+              "Rajab",
+              "Jumada al-Akhirah",
+              "Sha'ban",
+              "Ramadan"
+            ],
+            correctIndex: 1,
+            explanation: "Jumada al-Akhirah is the 6th month, completing the first half of the Hijri year before entering the spiritually charged second half beginning with Rajab, Sha'ban, and Ramadan."
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "Ramadan & Shawwal",
+        fullTitle: "Session 3: Ramadan & Shawwal — Fasting, Laylat al-Qadr & Eid al-Fitr",
+        subtitle: "The 9th and 10th months: Revelation of the Qur'an, rules of Sawm, Laylat al-Qadr, Zakat al-Fitr & Eid",
+        questions: [
+          {
+            topic: "9th Month: Ramadan",
+            question: "Which number month is Ramadan in the Hijri calendar, and why is it uniquely honored in the Qur'an?",
+            options: [
+              "7th month; because Hajj takes place in it",
+              "9th month; because the Noble Qur'an was revealed in it and fasting it is one of the Five Pillars of Islam",
+              "10th month; because Eid al-Adha occurs in it",
+              "12th month; because it is the end of the year"
+            ],
+            correctIndex: 1,
+            explanation: "Ramadan is the 9th lunar month and the only month explicitly mentioned by name in the Qur'an (2:185) as the month in which the Qur'an was sent down as guidance for humanity. Fasting from dawn to sunset during Ramadan is the fourth Pillar of Islam."
+          },
+          {
+            topic: "Daily Fasting Window",
+            question: "During Ramadan, what are the exact daily start and end times for fasting (Sawm)?",
+            options: [
+              "From sunrise until midnight",
+              "From true dawn (Fajr) until sunset (Maghrib)",
+              "From noon (Dhuhr) until nightfall (Isha)",
+              "For 24 continuous hours without eating"
+            ],
+            correctIndex: 1,
+            explanation: "A Muslim begins fasting at true dawn (Fajr adhan) after eating the pre-dawn meal (Suhoor) and breaks the fast immediately at sunset (Maghrib adhan) with Iftar. During daylight hours, one abstains from food, drink, and marital intimacy while guarding speech and character."
+          },
+          {
+            topic: "Sunnah of Suhoor & Iftar",
+            question: "What is the recommended Sunnah practice regarding the pre-dawn meal (Suhoor) and breaking the fast (Iftar)?",
+            options: [
+              "Skip Suhoor completely and delay Iftar until late at night",
+              "Eat Suhoor close to dawn for blessing, and hasten to break the fast at sunset with dates and water",
+              "Only drink water for both meals",
+              "Break the fast before the Maghrib call to prayer"
+            ],
+            correctIndex: 1,
+            explanation: "Prophet Muhammad ﷺ said, 'Take Suhoor, for indeed there is blessing in Suhoor,' and encouraged hastening to break the fast right at sunset, ideally with fresh or dried dates and water. These simple Sunnah habits sustain physical strength and spiritual gratitude."
+          },
+          {
+            topic: "Exemptions from Fasting",
+            question: "How does Islamic mercy accommodate someone who is traveling or temporarily ill during Ramadan?",
+            options: [
+              "They are permitted not to fast during travel or illness and simply make up those missed days later in the year",
+              "They are permanently excused from Islam",
+              "They must fast double days immediately afterward",
+              "They cannot participate in any Ramadan prayers"
+            ],
+            correctIndex: 0,
+            explanation: "Allah states in Surah Al-Baqarah (2:185) that He intends ease for you and does not intend hardship. Travelers and those temporarily sick are mercifully permitted to break or skip the fast and make up the equal number of days once recovered or back home."
+          },
+          {
+            topic: "Tarawih & Qur'an",
+            question: "What special voluntary night prayer is performed in mosques and homes during the nights of Ramadan?",
+            options: [
+              "Salat al-Istisqa",
+              "Salat al-Tarawih (Qiyam Ramadan)",
+              "Salat al-Kusuf",
+              "Salat al-Janazah"
+            ],
+            correctIndex: 1,
+            explanation: "Tarawih is the peaceful evening prayer offered after Isha throughout Ramadan, during which large portions—or the entire Qur'an—are recited. Standing in prayer during Ramadan with sincere faith and hope for Allah's reward brings forgiveness of past sins."
+          },
+          {
+            topic: "Laylat al-Qadr (Night of Decree)",
+            question: "When should Muslims earnestly seek Laylat al-Qadr (the Night of Decree), which is better than a thousand months?",
+            options: [
+              "On the 1st night of Ramadan",
+              "In the odd-numbered nights of the last ten nights of Ramadan (21st, 23rd, 25th, 27th, 29th)",
+              "On the afternoon of Eid al-Fitr",
+              "On the 10th of Muharram"
+            ],
+            correctIndex: 1,
+            explanation: "Laylat al-Qadr—the blessed night on which the Qur'an began its revelation—is hidden within the last ten nights of Ramadan, particularly the odd nights. Worship on this single night surpasses more than 83 years (1,000 months) of devotion."
+          },
+          {
+            topic: "Supplication on Laylat al-Qadr",
+            question: "Which concise supplication (Du'a) did Prophet Muhammad ﷺ teach Aisha to recite when seeking Laylat al-Qadr?",
+            options: [
+              "Allahumma innaka 'Afuwwun tuhibbul-'afwa fa'fu 'anni (O Allah, You are Most Forgiving and love forgiveness, so forgive me)",
+              "Subhana Rabbiyal-Adheem",
+              "Labbayk Allahumma Labbayk",
+              "BarakAllahu lakuma"
+            ],
+            correctIndex: 0,
+            explanation: "When Aisha asked what she should say if she encountered Laylat al-Qadr, the Prophet ﷺ taught her this heartfelt prayer asking for Allah's complete pardon ('Afw). It is short, easy for new Muslims to memorize, and profound in meaning."
+          },
+          {
+            topic: "Zakat al-Fitr",
+            question: "What is Zakat al-Fitr, which becomes obligatory at the conclusion of Ramadan?",
+            options: [
+              "A 2.5% annual tax on real estate",
+              "A modest, mandatory charity of staple food (or its value) paid before the Eid al-Fitr prayer to purify the fasting person and feed the needy",
+              "A fee paid to enter the mosque on Eid",
+              "An optional donation paid only by elders"
+            ],
+            correctIndex: 1,
+            explanation: "Zakat al-Fitr is given on behalf of every member of a Muslim household prior to the Eid al-Fitr prayer. It purifies the fasting person from any idle talk or minor shortcomings during Ramadan and ensures that impoverished families can celebrate Eid with dignity."
+          },
+          {
+            topic: "10th Month: Shawwal & Eid al-Fitr",
+            question: "Which joyful celebration occurs on the 1st day of the 10th Islamic month, Shawwal?",
+            options: [
+              "Eid al-Adha (Festival of Sacrifice)",
+              "Eid al-Fitr (Festival of Breaking the Fast)",
+              "The Day of Arafah",
+              "Islamic New Year's Day"
+            ],
+            correctIndex: 1,
+            explanation: "The 1st of Shawwal marks Eid al-Fitr, a day of gratitude, congregational morning prayer, charity, and warm community celebration after completing Ramadan. Fasting is strictly prohibited on Eid day itself because it is a divinely appointed day of feasting and joy."
+          },
+          {
+            topic: "Six Fasts of Shawwal",
+            question: "What is the great reward mentioned by Prophet Muhammad ﷺ for fasting six voluntary days during Shawwal after Ramadan?",
+            options: [
+              "It equals the reward of fasting for an entire lifetime (a full year)",
+              "It replaces next year's Ramadan",
+              "It counts as a full Hajj pilgrimage",
+              "It removes the need for Zakat"
+            ],
+            correctIndex: 0,
+            explanation: "The Prophet ﷺ said, 'Whoever fasts Ramadan and follows it with six days of Shawwal, it is as if they fasted the entire year' (since each good deed is multiplied tenfold: 30 + 6 = 36 × 10 = 360 days). These six days can be fasted consecutively or spread out across Shawwal after Eid day."
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "Dhul Qa'dah & Dhul Hijjah",
+        fullTitle: "Session 4: Dhul Qa'dah & Dhul Hijjah — Hajj, Arafah & Eid al-Adha",
+        subtitle: "The final two Sacred Months: Dhul Qa'dah, the blessed 10 days of Dhul Hijjah, Arafah, Qurbani & Tashreeq",
+        questions: [
+          {
+            topic: "11th Month: Dhul Qa'dah",
+            question: "Why was the eleventh Islamic month named 'Dhul Qa'dah' (literally 'The Month of Sitting/Truce')?",
+            options: [
+              "Because people were forbidden to walk outside",
+              "Because it is a Sacred Month during which Arabs historically ceased warfare and stayed home peacefully before traveling for Hajj",
+              "Because it is the shortest month of the year",
+              "Because all mosques were closed"
+            ],
+            correctIndex: 1,
+            explanation: "Dhul Qa'dah is the 11th month and the first of the three consecutive Sacred Months. Its name reflects the sacred truce observed in Arabia so pilgrims could prepare and travel safely toward Makkah without fear of conflict."
+          },
+          {
+            topic: "12th Month: Dhul Hijjah",
+            question: "Which month is the twelfth and final month of the Islamic calendar, during which the annual Hajj pilgrimage takes place?",
+            options: [
+              "Muharram",
+              "Shawwal",
+              "Dhul Qa'dah",
+              "Dhul Hijjah"
+            ],
+            correctIndex: 3,
+            explanation: "Dhul Hijjah ('Possessor of the Pilgrimage') is the 12th and concluding month of the Hijri year, as well as a Sacred Month. It brings together the fifth Pillar of Islam (Hajj), the Day of Arafah, and the global festival of Eid al-Adha."
+          },
+          {
+            topic: "First Ten Days of Dhul Hijjah",
+            question: "What did Prophet Muhammad ﷺ teach about righteous deeds performed during the first ten days of Dhul Hijjah?",
+            options: [
+              "There are no days in the year in which righteous deeds are more beloved to Allah than these ten days",
+              "Good deeds are only rewarded in Makkah during these days",
+              "Worship should be reduced until Eid",
+              "Only pilgrims can earn rewards in Dhul Hijjah"
+            ],
+            correctIndex: 0,
+            explanation: "The Prophet ﷺ declared that no good deeds performed on any other days are more beloved to Allah than those done during the first ten days of Dhul Hijjah. Muslims everywhere increase their Dhikr (Takbir, Tahlil, Tahmid), charity, Qur'an recitation, and voluntary fasting during this blessed window."
+          },
+          {
+            topic: "Essence of Hajj",
+            question: "Who is obligated to perform the Hajj pilgrimage to Makkah?",
+            options: [
+              "Every Muslim every single year",
+              "Every adult Muslim once in a lifetime, provided they are physically and financially able without harming their dependents",
+              "Only scholars and imams",
+              "Only residents of the Arabian Peninsula"
+            ],
+            correctIndex: 1,
+            explanation: "Hajj is the fifth Pillar of Islam and is obligatory once in a lifetime for any adult Muslim who possesses the physical health and lawful financial means to make the journey safely. Those unable due to hardship or illness are not burdened beyond their capacity."
+          },
+          {
+            topic: "The Day of Arafah (9th Dhul Hijjah)",
+            question: "What is the recommended Sunnah for Muslims NOT performing Hajj on the 9th of Dhul Hijjah (the Day of Arafah)?",
+            options: [
+              "Fasting the Day of Arafah, which expiates the minor sins of the previous year and the coming year",
+              "Celebrating Eid a day early",
+              "Performing Umrah twice",
+              "Remaining silent all day"
+            ],
+            correctIndex: 0,
+            explanation: "While pilgrims stand in heartfelt supplication on the plain of Arafah, Prophet Muhammad ﷺ encouraged non-pilgrims around the world to fast on the 9th of Dhul Hijjah. He taught that fasting the Day of Arafah expiates the sins of two full years—the past year and the coming year."
+          },
+          {
+            topic: "10th of Dhul Hijjah: Eid al-Adha",
+            question: "Which major Islamic festival is celebrated on the 10th of Dhul Hijjah, commemorating Prophet Ibrahim's devotion to Allah?",
+            options: [
+              "Eid al-Fitr",
+              "Eid al-Adha (The Festival of Sacrifice)",
+              "Laylat al-Qadr",
+              "The Day of Ashura"
+            ],
+            correctIndex: 1,
+            explanation: "Eid al-Adha ('Festival of Sacrifice') begins on the 10th of Dhul Hijjah, honoring Prophet Ibrahim's willingness to sacrifice his son Isma'il in obedience to Allah before Allah ransomed him with a ram. Muslims gather for the morning Eid prayer and share joy with family and neighbors."
+          },
+          {
+            topic: "Qurbani / Udhiyah Distribution",
+            question: "How is the meat of the Qurbani (Udhiyah) sacrifice traditionally divided during Eid al-Adha?",
+            options: [
+              "All of it must be burned on an altar",
+              "One-third for one's own family, one-third for relatives and friends, and one-third given in charity to the poor and needy",
+              "It can only be eaten by the person who paid for it",
+              "It must be stored away for a full year"
+            ],
+            correctIndex: 1,
+            explanation: "Unlike ancient rituals, Islam teaches that neither the meat nor the blood reaches Allah, rather your piety (Taqwa) reaches Him (Qur'an 22:37). Dividing the meat into three shares—for household, guests/relatives, and the needy—ensures everyone partakes in Eid nourishment."
+          },
+          {
+            topic: "Days of Tashreeq (11th–13th Dhul Hijjah)",
+            question: "What are the 11th, 12th, and 13th days of Dhul Hijjah called, and what is the ruling on fasting during them?",
+            options: [
+              "The Days of Tashreeq; they are days of eating, drinking, and remembering Allah, so fasting is prohibited",
+              "The Days of Silence; mandatory fasting applies",
+              "The Days of Mourning; no celebrations are allowed",
+              "The First Days of Muharram"
+            ],
+            correctIndex: 0,
+            explanation: "The 11th, 12th, and 13th of Dhul Hijjah are known as Ayyam al-Tashreeq—the extended celebration days of Eid al-Adha. Prophet Muhammad ﷺ described them as days of eating, drinking, and glorifying Allah (Takbir), so fasting is forbidden during these festive days."
+          },
+          {
+            topic: "The Takbirat of Dhul Hijjah",
+            question: "What phrase of glorification is especially recited aloud after prayers and in daily life during the days of Dhul Hijjah and Eid?",
+            options: [
+              "Allahu Akbar, Allahu Akbar, La ilaha illallah, wallahu Akbar, Allahu Akbar, wa lillahil-hamd",
+              "Astaghfirullahal-Adheem only",
+              "Inna lillahi wa inna ilayhi raji'un",
+              "Bismillahir-Rahmanir-Rahim only"
+            ],
+            correctIndex: 0,
+            explanation: "Reciting the Takbirat ('Allah is the Greatest, there is no deity worthy of worship except Allah, and to Allah belongs all praise') fills the atmosphere of Dhul Hijjah and Eid with gratitude and remembrance of Allah's majesty."
+          },
+          {
+            topic: "Complete Mastery Check: The 4 Sacred Months",
+            question: "Putting the whole calendar together: Which complete list correctly names all FOUR Sacred Months of the Hijri year?",
+            options: [
+              "Ramadan, Shawwal, Muharram, and Safar",
+              "Muharram, Rajab, Dhul Qa'dah, and Dhul Hijjah",
+              "Rabi' al-Awwal, Sha'ban, Ramadan, and Dhul Hijjah",
+              "Safar, Jumada al-Ula, Rajab, and Shawwal"
+            ],
+            correctIndex: 1,
+            explanation: "The four Sacred Months established in the Qur'an and Sunnah are Muharram (1st), Rajab (7th), Dhul Qa'dah (11th), and Dhul Hijjah (12th). Remembering these four alongside Ramadan (9th) and Shawwal (10th) gives a new Muslim a complete roadmap of the Islamic year!"
+          }
+        ]
+      }
+    ];
+
+    /**
+     * Application State
+     */
+    const state = {
+      currentSessionIdx: 0,
+      currentQuestionIdx: 0,
+      selectedOptionIdx: null,
+      isAnswered: false,
+      soundEnabled: true,
+      // Store answers per session: sessionAnswers[sessionIdx][qIdx] = { selectedIdx, isCorrect }
+      sessionAnswers: QUIZ_SESSIONS.map(() => [])
+    };
+
+    /**
+     * Gentle Web Audio API Chimes (zero external dependencies)
+     */
+    let audioCtx = null;
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
-    </script>
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "select") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(480, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else if (type === "wrong") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(185, now + 0.22);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "complete") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.1);
+            g.gain.setValueAtTime(0.08, now + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+            o.start(now + i * 0.1);
+            o.stop(now + i * 0.1 + 0.35);
+          });
+        }
+      } catch (err) {
+        // Ignore if browser restricts audio
+      }
+    }
+
+    /**
+     * Render 12 Months Quick Reference Grid
+     */
+    function renderMonthsReference() {
+      const grid = document.getElementById("refGrid");
+      grid.innerHTML = HIJRI_MONTHS_REF.map((m) => `
+        <div class="month-chip ${m.sacred ? "sacred" : ""}">
+          <div class="month-chip-top">
+            <span class="month-num">${m.num}</span>
+            ${m.sacred ? `<span class="sacred-badge">Sacred Month</span>` : ""}
+            <span class="arabic month-ar">${m.ar}</span>
+          </div>
+          <div class="month-name">${m.name}</div>
+          <div class="month-note">${m.note}</div>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * Compute Score Helpers
+     */
+    function getSessionScore(sIdx) {
+      return state.sessionAnswers[sIdx].filter((a) => a && a.isCorrect).length;
+    }
+
+    function getTotalScore() {
+      return QUIZ_SESSIONS.reduce((sum, _, idx) => sum + getSessionScore(idx), 0);
+    }
+
+    function isSessionCompleted(sIdx) {
+      const answers = state.sessionAnswers[sIdx];
+      return answers.length === 10 && answers.every((a) => a !== undefined);
+    }
+
+    /**
+     * Render Top 4 Session Navigation Tabs
+     */
+    function renderSessionTabs() {
+      const nav = document.getElementById("sessionsNav");
+      nav.innerHTML = "";
+
+      QUIZ_SESSIONS.forEach((session, idx) => {
+        const isActive = idx === state.currentSessionIdx;
+        const completed = isSessionCompleted(idx);
+        const score = getSessionScore(idx);
+        const answeredCount = state.sessionAnswers[idx].filter(Boolean).length;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `session-tab ${isActive ? "active" : ""} ${completed ? "completed" : ""}`;
+        btn.innerHTML = `
+          <div class="session-tab-header">
+            <span class="session-label">Session ${session.id} • 10 Qs</span>
+            <span class="session-badge">${
+              completed ? `✓ ${score}/10` : answeredCount > 0 ? `${answeredCount}/10` : "10 Qs"
+            }</span>
+          </div>
+          <div class="session-title">${session.shortTitle}</div>
+        `;
+        btn.addEventListener("click", () => switchSession(idx));
+        nav.appendChild(btn);
+      });
+
+      document.getElementById("totalScoreDisplay").textContent = `${getTotalScore()} / 40`;
+    }
+
+    /**
+     * Switch to a Specific Session
+     */
+    function switchSession(sIdx) {
+      state.currentSessionIdx = sIdx;
+      const existingAnswers = state.sessionAnswers[sIdx];
+
+      if (isSessionCompleted(sIdx)) {
+        renderSessionTabs();
+        showSessionSummary();
+        return;
+      }
+
+      // Resume at first unanswered question in this session
+      let nextUnanswered = 0;
+      while (nextUnanswered < 10 && existingAnswers[nextUnanswered]) {
+        nextUnanswered++;
+      }
+      state.currentQuestionIdx = nextUnanswered;
+      state.selectedOptionIdx = null;
+      state.isAnswered = false;
+
+      renderSessionTabs();
+      renderCurrentQuestion();
+    }
+
+    /**
+     * Render Current Question Card
+     */
+    function renderCurrentQuestion() {
+      const session = QUIZ_SESSIONS[state.currentSessionIdx];
+      const qIdx = state.currentQuestionIdx;
+      const questionObj = session.questions[qIdx];
+
+      document.getElementById("activeQuizView").style.display = "block";
+      document.getElementById("summaryView").classList.remove("visible");
+
+      document.getElementById("sessionHeading").textContent = session.fullTitle;
+      document.getElementById("sessionSubheading").textContent = session.subtitle;
+      document.getElementById("sessionScoreDisplay").textContent = `${getSessionScore(state.currentSessionIdx)} / 10`;
+
+      const progressPct = Math.round(((qIdx + 1) / 10) * 100);
+      document.getElementById("questionCounterText").textContent = `Question ${qIdx + 1} of 10`;
+      document.getElementById("progressPercentText").textContent = `${progressPct}%`;
+      document.getElementById("progressFill").style.width = `${progressPct}%`;
+
+      document.getElementById("questionTopic").textContent = questionObj.topic;
+      document.getElementById("questionText").textContent = questionObj.question;
+
+      // Reset explanation & buttons
+      const expBox = document.getElementById("explanationBox");
+      expBox.classList.remove("visible", "wrong-tone");
+
+      const submitBtn = document.getElementById("submitAnswerBtn");
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      submitBtn.style.display = "inline-flex";
+      submitBtn.disabled = true;
+      nextBtn.style.display = "none";
+      document.getElementById("helperHint").textContent =
+        "Choose an option above, then click \"Check Answer\" to reveal the explanation.";
+
+      // Render Option Buttons
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      questionObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", "false");
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+          <span class="option-status-icon" aria-hidden="true"></span>
+        `;
+
+        btn.addEventListener("click", () => handleSelectOption(idx));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    /**
+     * Handle Option Selection Before Submission
+     */
+    function handleSelectOption(optIdx) {
+      if (state.isAnswered) return;
+      playSound("select");
+      state.selectedOptionIdx = optIdx;
+
+      const optionBtns = document.querySelectorAll("#optionsList .option-btn");
+      optionBtns.forEach((btn, idx) => {
+        const isSel = idx === optIdx;
+        btn.classList.toggle("selected", isSel);
+        btn.setAttribute("aria-checked", isSel ? "true" : "false");
+      });
+
+      document.getElementById("submitAnswerBtn").disabled = false;
+    }
+
+    /**
+     * Submit Current Answer & Reveal 2-3 Line Educational Explanation
+     */
+    function handleCheckAnswer() {
+      if (state.isAnswered || state.selectedOptionIdx === null) return;
+      state.isAnswered = true;
+
+      const sIdx = state.currentSessionIdx;
+      const qIdx = state.currentQuestionIdx;
+      const questionObj = QUIZ_SESSIONS[sIdx].questions[qIdx];
+      const chosenIdx = state.selectedOptionIdx;
+      const isCorrect = chosenIdx === questionObj.correctIndex;
+
+      // Record answer
+      state.sessionAnswers[sIdx][qIdx] = {
+        selectedIdx: chosenIdx,
+        isCorrect
+      };
+
+      // Highlight options
+      const optionBtns = document.querySelectorAll("#optionsList .option-btn");
+      optionBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.add("revealed");
+        const iconSpan = btn.querySelector(".option-status-icon");
+
+        if (idx === questionObj.correctIndex) {
+          btn.classList.add("correct");
+          iconSpan.textContent = "✓";
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.classList.add("incorrect");
+          iconSpan.textContent = "✕";
+        }
+      });
+
+      // Display rich 2-3 line explanation
+      const expBox = document.getElementById("explanationBox");
+      const expHeading = document.getElementById("explanationHeading");
+      const expText = document.getElementById("explanationText");
+
+      if (isCorrect) {
+        playSound("correct");
+        expBox.classList.remove("wrong-tone");
+        expHeading.innerHTML = `<span>✅ Correct! — Key Takeaway:</span>`;
+      } else {
+        playSound("wrong");
+        expBox.classList.add("wrong-tone");
+        const rightAnswerText = questionObj.options[questionObj.correctIndex];
+        expHeading.innerHTML = `<span>💡 Not quite — Correct Answer: "${rightAnswerText}"</span>`;
+      }
+
+      expText.textContent = questionObj.explanation;
+      expBox.classList.add("visible");
+
+      // Update live counters & swap button to Next / Finish
+      document.getElementById("sessionScoreDisplay").textContent = `${getSessionScore(sIdx)} / 10`;
+      renderSessionTabs();
+
+      document.getElementById("submitAnswerBtn").style.display = "none";
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = qIdx === 9 ? "View Session Summary →" : "Next Question →";
+      document.getElementById("helperHint").textContent =
+        "Read the explanation above, then continue when ready.";
+    }
+
+    /**
+     * Advance to Next Question or Summary Screen
+     */
+    function handleNextQuestion() {
+      if (state.currentQuestionIdx < 9) {
+        state.currentQuestionIdx += 1;
+        state.selectedOptionIdx = null;
+        state.isAnswered = false;
+        renderCurrentQuestion();
+      } else {
+        showSessionSummary();
+      }
+    }
+
+    /**
+     * Show End-of-Session Summary & Full Review List
+     */
+    function showSessionSummary() {
+      const sIdx = state.currentSessionIdx;
+      const session = QUIZ_SESSIONS[sIdx];
+      const score = getSessionScore(sIdx);
+      const answers = state.sessionAnswers[sIdx];
+
+      playSound("complete");
+      renderSessionTabs();
+
+      document.getElementById("activeQuizView").style.display = "none";
+      const summaryView = document.getElementById("summaryView");
+      summaryView.classList.add("visible");
+
+      document.getElementById("summaryScoreNumber").textContent = `${score}/10`;
+
+      let headline = "Masha'Allah! Session Completed";
+      let feedback = "Every question learned brings clarity to your Islamic calendar practice. Review the explanations below!";
+      if (score === 10) {
+        headline = "Outstanding! 10/10 Perfect Mastery";
+        feedback = "You demonstrated complete mastery of this session's concepts. Ready for the next stage!";
+      } else if (score >= 8) {
+        headline = "Excellent Work! Strong Understanding";
+        feedback = "You have a solid grasp of these Islamic months and rulings. Review any missed notes below before moving on.";
+      } else if (score >= 5) {
+        headline = "Good Progress! Keep Building Knowledge";
+        feedback = "Read through the 10 explanations below to reinforce the key details, or retry this session anytime.";
+      } else {
+        headline = "Great Start on Your Learning Journey!";
+        feedback = "Learning the Hijri calendar step-by-step is rewarding. Review the explanations below and try again whenever you like!";
+      }
+
+      document.getElementById("summaryHeadline").textContent = `${session.shortTitle} — ${headline}`;
+      document.getElementById("summaryFeedback").textContent = feedback;
+
+      // Configure Next Session Button
+      const nextSessionBtn = document.getElementById("nextSessionBtn");
+      if (sIdx < QUIZ_SESSIONS.length - 1) {
+        const nextSess = QUIZ_SESSIONS[sIdx + 1];
+        nextSessionBtn.textContent = `Start Session ${nextSess.id}: ${nextSess.shortTitle} →`;
+      } else {
+        nextSessionBtn.textContent = "All 4 Sessions Complete! Return to Session 1 ↻";
+      }
+
+      // Render all 10 questions with user choice, correct answer, and explanation
+      const reviewContainer = document.getElementById("reviewItemsContainer");
+      reviewContainer.innerHTML = session.questions.map((q, idx) => {
+        const ans = answers[idx];
+        const wasCorrect = ans && ans.isCorrect;
+        const userChoiceText = ans ? q.options[ans.selectedIdx] : "Not answered";
+        const correctChoiceText = q.options[q.correctIndex];
+
+        return `
+          <div class="review-item ${wasCorrect ? "was-correct" : "was-wrong"}">
+            <div class="review-q-header">
+              <div class="review-q-title">${idx + 1}. ${q.question}</div>
+              <span class="review-tag ${wasCorrect ? "ok" : "bad"}">${wasCorrect ? "✓ Correct" : "✕ Review"}</span>
+            </div>
+            <div class="review-answers">
+              <div><strong>Your answer:</strong> <span style="color: ${wasCorrect ? "#065F46" : "#991B1B"};">${userChoiceText}</span></div>
+              ${!wasCorrect ? `<div><strong>Correct answer:</strong> <span style="color: #065F46; font-weight: 700;">${correctChoiceText}</span></div>` : ""}
+            </div>
+            <div class="review-explanation">
+              <strong>Explanation:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /**
+     * Event Listeners
+     */
+    document.getElementById("submitAnswerBtn").addEventListener("click", handleCheckAnswer);
+    document.getElementById("nextQuestionBtn").addEventListener("click", handleNextQuestion);
+
+    document.getElementById("retrySessionBtn").addEventListener("click", () => {
+      state.sessionAnswers[state.currentSessionIdx] = [];
+      state.currentQuestionIdx = 0;
+      state.selectedOptionIdx = null;
+      state.isAnswered = false;
+      renderSessionTabs();
+      renderCurrentQuestion();
+    });
+
+    document.getElementById("nextSessionBtn").addEventListener("click", () => {
+      const nextIdx = (state.currentSessionIdx + 1) % QUIZ_SESSIONS.length;
+      switchSession(nextIdx);
+    });
+
+    // Quick Reference Drawer Toggles
+    const refDrawer = document.getElementById("refDrawer");
+    const toggleRefBtn = document.getElementById("toggleRefBtn");
+    toggleRefBtn.addEventListener("click", () => {
+      const isOpen = refDrawer.classList.toggle("open");
+      toggleRefBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.getElementById("closeRefBtn").addEventListener("click", () => {
+      refDrawer.classList.remove("open");
+      toggleRefBtn.setAttribute("aria-expanded", "false");
+    });
+
+    // Sound Toggle
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById("soundIcon").textContent = state.soundEnabled ? "🔊" : "🔇";
+    });
+
+    // Initialize Application
+    window.addEventListener("DOMContentLoaded", () => {
+      renderMonthsReference();
+      renderSessionTabs();
+      renderCurrentQuestion();
+    });
+  </script>
 </body>
 </html>
