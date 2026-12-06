@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Easy Islamic Quiz</title>
+  <title>Easy Islamic Quiz – Next Steps for New Muslims</title>
   <style>
     :root {
       --primary: #2563eb;
@@ -14,6 +14,8 @@
       --error: #ef4444;
       --knowledge-bg: #eff6ff;
       --knowledge-border: #3b82f6;
+      --card-bg: #ffffff;
+      --muted: #64748b;
     }
 
     * {
@@ -34,36 +36,37 @@
     }
 
     .container {
-      background: #ffffff;
+      background: var(--card-bg);
       width: 100%;
-      max-width: 650px;
+      max-width: 680px;
       border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      padding: 28px 26px;
       position: relative;
     }
 
-    h2 {
+    h1 {
       text-align: center;
       color: var(--primary);
-      margin-bottom: 8px;
-      font-size: 1.8rem;
+      margin-bottom: 6px;
+      font-size: 1.7rem;
     }
 
-    p.subtitle {
+    .subtitle {
       text-align: center;
-      color: #64748b;
+      color: var(--muted);
       font-size: 0.95rem;
-      margin-bottom: 25px;
+      margin-bottom: 18px;
+      line-height: 1.5;
     }
 
-    /* Progress Architecture */
+    /* Progress */
     .progress-container {
       background-color: #e2e8f0;
       border-radius: 9999px;
       height: 8px;
       width: 100%;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       overflow: hidden;
     }
 
@@ -76,108 +79,160 @@
 
     .progress-text {
       font-size: 0.85rem;
-      color: #64748b;
+      color: var(--muted);
       text-align: right;
-      margin-bottom: 25px;
+      margin-bottom: 18px;
       font-weight: 600;
     }
 
-    /* Quiz Slides Engine */
-    .quiz-container {
-      min-height: 260px;
-      margin-bottom: 25px;
+    /* Screens */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* Session cards */
+    .session-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 18px;
     }
 
-    .slide {
-      display: none;
+    @media (min-width: 540px) {
+      .session-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
-    .slide.active-slide {
-      display: block;
-      animation: fadeIn 0.4s ease-in-out;
+    .session-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .session-card:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .session-card .num {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .session-card h3 {
+      color: var(--primary);
+      font-size: 1.02rem;
+      margin-bottom: 5px;
+    }
+
+    .session-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Question area */
+    .session-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
     }
 
     .question {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       color: #0f172a;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .answers-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
-    label {
-      display: flex;
-      align-items: center;
-      padding: 14px 18px;
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
       background-color: #f8fafc;
       border: 2px solid #e2e8f0;
       border-radius: 10px;
       cursor: pointer;
       font-weight: 500;
+      font-size: 0.97rem;
       transition: all 0.2s ease;
+      color: var(--text-main);
     }
 
-    label:hover {
+    .option-btn:hover:not(:disabled) {
       background-color: #f1f5f9;
       border-color: #cbd5e1;
     }
 
-    input[type="radio"] {
-      margin-right: 14px;
-      width: 20px;
-      height: 20px;
-      accent-color: var(--primary);
-      cursor: pointer;
+    .option-btn.correct {
+      background-color: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
     }
 
-    /* Knowledge Panels */
+    .option-btn.incorrect {
+      background-color: #fee2e2;
+      border-color: var(--error);
+      color: #991b1b;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Knowledge panel */
     .knowledge-panel {
-      margin-top: 20px;
-      padding: 16px;
+      margin-top: 18px;
+      padding: 15px 16px;
       background-color: var(--knowledge-bg);
       border-left: 4px solid var(--knowledge-border);
       border-radius: 4px 10px 10px 4px;
-      font-size: 0.95rem;
-      line-height: 1.6;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #1e3a5f;
       display: none;
-      animation: slideDown 0.3s ease-out;
     }
 
-    .knowledge-title {
-      font-weight: 700;
+    .knowledge-panel h4 {
+      margin-bottom: 6px;
       color: var(--primary);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 0.95rem;
     }
 
-    /* Controller Panel Layout */
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      margin-top: 20px;
-    }
-
+    /* Buttons */
     .btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 10px;
       font-size: 1rem;
       font-weight: 600;
-      color: #ffffff;
-      background-color: var(--primary);
-      border: none;
-      border-radius: 8px;
-      padding: 12px 24px;
       cursor: pointer;
-      transition: background-color 0.2s ease;
-      flex: 1;
-      text-align: center;
+      transition: background 0.2s;
+      width: 100%;
+      margin-top: 14px;
     }
 
     .btn:hover {
@@ -185,291 +240,585 @@
     }
 
     .btn-secondary {
-      background-color: #64748b;
+      background-color: #e2e8f0;
+      color: var(--text-main);
     }
 
     .btn-secondary:hover {
-      background-color: #475569;
+      background-color: #cbd5e1;
     }
 
-    .btn-success {
-      background-color: var(--success);
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
     }
 
-    .btn-success:hover {
-      background-color: #059669;
+    .btn-row .btn {
+      margin-top: 0;
     }
 
-    /* Results Dashboard Elements */
-    .results-card {
+    /* Results */
+    .results {
       text-align: center;
-      display: none;
-      animation: fadeIn 0.5s ease-in-out;
     }
 
-    .score-display {
-      font-size: 3rem;
-      font-weight: 800;
+    .results h2 {
       color: var(--primary);
-      margin: 20px 0;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .score-big {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--success);
+      margin: 14px 0;
     }
 
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
+    .results p {
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
-
-<div class="container">
-  <!-- Interactive Quiz Layout Block -->
-  <div id="quiz-flow">
-    <h2>Easy Islamic Quiz</h2>
-    <p class="subtitle">Test and grow your knowledge of beneficial history and terminology</p>
-    
-    <div class="progress-container">
-      <div id="myBar" class="progress-bar"></div>
-    </div>
-    <div id="progressText" class="progress-text">Question 1 of 10</div>
-
-    <div class="quiz-container">
-      <div id="quiz"></div>
+  <div class="container">
+    <!-- Welcome / Session Select -->
+    <div class="screen active" id="welcomeScreen">
+      <h1>Easy Islamic Quiz</h1>
+      <p class="subtitle">
+        A gentle next step after the Basics / GORAP introduction.<br>
+        Five short sessions of 10 easy questions each — perfect for new Muslims.
+      </p>
+      <div class="session-grid" id="sessionGrid"></div>
     </div>
 
-    <div class="controls">
-      <button id="previous" class="btn btn-secondary">Previous</button>
-      <button id="next" class="btn">Next Question</button>
-      <button id="submit" class="btn btn-success" style="display: none;">Submit Quiz</button>
+    <!-- Question Screen -->
+    <div class="screen" id="questionScreen">
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-text"><span id="progressText">1 / 10</span></div>
+
+      <div class="session-label" id="sessionLabel"></div>
+      <div class="question" id="questionText"></div>
+      <div class="answers-list" id="answersList"></div>
+
+      <div class="knowledge-panel" id="knowledgePanel">
+        <h4>Did you know?</h4>
+        <div id="factText"></div>
+      </div>
+
+      <button class="btn" id="nextBtn" style="display:none;">Next Question</button>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="screen results" id="resultsScreen">
+      <h2 id="resultTitle">Well done!</h2>
+      <div class="score-big"><span id="scoreValue">0</span>/10</div>
+      <p id="resultFeedback">You have completed this session. Keep going — every step increases your light.</p>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="backBtn">All Sessions</button>
+        <button class="btn" id="retakeBtn">Retake Session</button>
+      </div>
     </div>
   </div>
 
-  <!-- End of Game Dynamic Summary Results Dashboard -->
-  <div id="results-flow" class="results-card">
-    <h2>Quiz Complete!</h2>
-    <p class="subtitle">Alhamdulillah, here is your structural performance record:</p>
-    <div class="score-display"><span id="scoreNum">0</span> / <span id="totalNum">0</span></div>
-    <p id="feedbackText" style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px;"></p>
-    <button onclick="window.location.reload();" class="btn">Try Again</button>
-  </div>
-</div>
-
-<script>
-const myQuestions = [
-  {
-    question: "1. How many verses are there in the Holy Quran, with the Bismillah counted for all chapters?",
-    answers: { a: "6348", b: "6666", c: "6236" },
-    correctAnswer: "a",
-    fact: "While there are 6,236 standalone numbered verses in the Quran, adding the unnumbered Bismillahs at the beginning of 112 Surahs (excluding Surah Al-Fatihah where it is numbered, and Surah At-Tawbah which lacks it) brings the total structural verse count to 6,348."
-  },
-  {
-    question: "2. Which Surah is famously referred to as the 'Heart of the Quran'?",
-    answers: { a: "Surah Al-Fatihah", b: "Surah Ya-Seen", c: "Surah Al-Mulk" },
-    correctAnswer: "b",
-    fact: "Prophet Muhammad (PBUH) stated in a famous Hadith recorded by Tirmidhi that everything has a heart, and the heart of the Quran is Surah Ya-Seen. It encapsulates profound lessons regarding life, death, and resurrection."
-  },
-  {
-    question: "3. Who was the first wife of the Prophet Muhammad (PBUH)?",
-    answers: { a: "Khadija bint Khuwaylid (RA)", b: "Aisha bint Abi Bakr (RA)", c: "Juwairiyah bint al-Harith (RA)" },
-    correctAnswer: "a",
-    fact: "Khadija (RA) was the very first person to accept Islam. She provided pivotal emotional, structural, and financial support to the Prophet (PBUH) during the earliest, most difficult years of the revelation."
-  },
-  {
-    question: "4. Which Surah is recommended as Sunnah to read daily as part of morning/Friday structures?",
-    answers: { a: "Surah Ar-Rahman", b: "Surah As-Sajdah", c: "Surah Al-Alaq (Iqra)" },
-    correctAnswer: "b",
-    fact: "It is authenticated Sunnah that the Prophet (PBUH) frequently recited Surah As-Sajdah (Chapter 32) along with Surah Al-Insan during the Fajr prayer congregation on Fridays."
-  },
-  {
-    question: "5. From an Islamic jurisprudence (Shariah) standpoint, which animal is completely prohibited from being kept, raised, or commercialized?",
-    answers: { a: "A lion cub", b: "A piglet", c: "A hen" },
-    correctAnswer: "b",
-    fact: "Swine (pigs) are explicitly classified as Najis al-Ayn (inherently impure) in Islamic law. Therefore, keeping, breeding, commercial trading, or providing shelter to them is strictly prohibited under Shariah guidelines."
-  },
-  {
-    question: "6. Which Surah is universally known as the 'Mother of the Quran' (Umm al-Quran)?",
-    answers: { a: "Surah Al-Fatihah", b: "Surah Ya-Seen", c: "Surah Al-Mulk" },
-    correctAnswer: "a",
-    fact: "Surah Al-Fatihah is called 'Umm al-Quran' because it beautifully summarizes the entire foundational essence of the Quran: praising Allah, affirming monotheism, and seeking guidance on the straight path."
-  },
-  {
-    question: "7. The structural location of the famous Verse of Light (Ayat an-Nur) is:",
-    answers: { a: "The 35th Verse of the 24th Chapter (Surah An-Nur)", b: "The 24th Verse of the 35th Chapter", c: "The 24th Verse of Surah An-Nur" },
-    correctAnswer: "a",
-    fact: "Ayat an-Nur is found precisely at Chapter 24 (Surah An-Nur), Verse 35. It provides an exceptionally beautiful, allegorical description of the light of Allah shining within the heart of a believer."
-  },
-  {
-    question: "8. The legendary Verse of the Throne (Ayat al-Kursi) is positioned at:",
-    answers: { a: "The 155th Verse of the 1st Chapter", b: "The 245th Verse of Surah Al-Baqarah", c: "The 255th Verse of the 2nd Chapter (Surah Al-Baqarah)" },
-    correctAnswer: "c",
-    fact: "Ayat al-Kursi is Verse 255 of Surah Al-Baqarah. It is the most powerful single verse in the entire Quran, famously recited for comprehensive spiritual protection and declaring Allah's absolute sovereignty."
-  },
-  {
-    question: "9. The historical 'Verse of the Perfection of Religion' (Ayat Ikmal ad-Din) is found at:",
-    answers: { a: "The 5th Verse of Surah Al-Ma'idah", b: "The 3rd Verse of Surah Al-Ma'idah", c: "The 4th Verse of Surah Al-Ma'idah" },
-    correctAnswer: "b",
-    fact: "Surah Al-Ma'idah (Chapter 5), Verse 3 was revealed on Mount Arafat during the Farewell Pilgrimage of the Prophet (PBUH), declaring: 'This day I have perfected for you your religion and completed My favor upon you...'"
-  },
-  {
-    question: "10. According to the Sunnah, approximately how many verses should ideally be recited during the Salat al-Fajr congregation?",
-    answers: { a: "60 to 100 verses", b: "100 to 120 verses", c: "10 to 30 verses" },
-    correctAnswer: "a",
-    fact: "Authentic compilations note that the Prophet (PBUH) normally preferred a lengthy and contemplative recitation during the two mandatory units of Fajr prayer, typically spanning between 60 to 100 verses total across both units."
-  }
-];
-
-const quizContainer = document.getElementById('quiz');
-const previousButton = document.getElementById("previous");
-const nextButton = document.getElementById("next");
-const submitButton = document.getElementById("submit");
-const progressBar = document.getElementById("myBar");
-const progressText = document.getElementById("progressText");
-
-let currentSlide = 0;
-// Track answers internally to enable real-time educational knowledge triggers
-let userSelections = {}; 
-
-function buildQuiz() {
-  const output = [];
-
-  myQuestions.forEach((currentQuestion, questionNumber) => {
-    const answers = [];
-    for (letter in currentQuestion.answers) {
-      answers.push(
-        `<label id="label-${questionNumber}-${letter}">
-          <input type="radio" name="question${questionNumber}" value="${letter}" onclick="handleOptionSelection(${questionNumber}, '${letter}')">
-          <strong>${letter.toUpperCase()}:</strong> &nbsp;${currentQuestion.answers[letter]}
-        </label>`
-      );
+  <script>
+  // ============================================================
+  // 5 EASY SESSIONS (10 questions each)
+  // Next step after GORAP / Basics for new Muslims
+  // ============================================================
+  const sessions = [
+    {
+      id: 1,
+      title: "Quran Essentials",
+      description: "Famous surahs, special verses, and simple facts every new Muslim loves to know.",
+      questions: [
+        {
+          question: "Which Surah is famously called the ‘Heart of the Quran’?",
+          options: ["Surah Al-Fatihah", "Surah Ya-Seen", "Surah Al-Mulk", "Surah Ar-Rahman"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said that everything has a heart, and the heart of the Quran is Surah Ya-Seen (reported in Tirmidhi). It contains powerful reminders about life, death, and the resurrection."
+        },
+        {
+          question: "Which Surah is known as ‘Umm al-Quran’ (the Mother of the Quran)?",
+          options: ["Surah Al-Baqarah", "Surah Al-Fatihah", "Surah Ya-Seen", "Surah Al-Ikhlas"],
+          correctIndex: 1,
+          fact: "Surah Al-Fatihah is called Umm al-Quran because it beautifully summarises the core message of the entire Quran: praising Allah, affirming Tawḥīd, and asking for guidance on the straight path."
+        },
+        {
+          question: "Where is Ayat al-Kursi (the Verse of the Throne) found?",
+          options: ["Surah Al-Baqarah, verse 255", "Surah Al-Imran, verse 255", "Surah An-Nur, verse 35", "Surah Al-Hashr, verse 22"],
+          correctIndex: 0,
+          fact: "Ayat al-Kursi is verse 255 of Surah Al-Baqarah. It is one of the most powerful verses in the Quran and is commonly recited for protection and as a reminder of Allah’s absolute greatness."
+        },
+        {
+          question: "The famous ‘Verse of Light’ (Ayat an-Nur) is located in:",
+          options: ["Surah An-Nur, verse 35", "Surah Al-Baqarah, verse 255", "Surah Ya-Seen, verse 12", "Surah Al-Hadid, verse 3"],
+          correctIndex: 0,
+          fact: "Ayat an-Nur is found in Surah An-Nur (24:35). It gives a beautiful description of the light of Allah guiding the hearts of the believers."
+        },
+        {
+          question: "Which verse declares that the religion has been perfected?",
+          options: ["Surah Al-Ma’idah 5:3", "Surah Al-Baqarah 2:286", "Surah Al-Ikhlas 112:1", "Surah An-Nasr 110:1"],
+          correctIndex: 0,
+          fact: "Surah Al-Ma’idah 5:3 was revealed during the Farewell Pilgrimage. It contains the words: “This day I have perfected for you your religion and completed My favour upon you and have approved for you Islam as religion.”"
+        },
+        {
+          question: "Approximately how many numbered verses are in the Quran (without counting extra Bismillahs)?",
+          options: ["6,236", "6,666", "7,000", "5,000"],
+          correctIndex: 0,
+          fact: "The standard count of numbered verses is 6,236. When the unnumbered Bismillahs at the start of most surahs are added, the structural total becomes 6,348."
+        },
+        {
+          question: "Which short Surah is especially recommended to recite before sleeping for protection?",
+          options: ["Surah Al-Fatihah only", "The three Quls (Al-Ikhlas, Al-Falaq, An-Nas)", "Only Surah Al-Mulk", "Only Surah Ya-Seen"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ used to recite Surah Al-Ikhlas, Al-Falaq and An-Nas (the three Quls), blow into his hands, and wipe over his body before sleeping. This is a beautiful and easy Sunnah for protection."
+        },
+        {
+          question: "What is the first word of the first revelation that came to the Prophet ﷺ?",
+          options: ["Read / Recite (Iqra’)", "Pray", "Believe", "Write"],
+          correctIndex: 0,
+          fact: "The first revelation was the opening verses of Surah Al-Alaq: “Iqra’ bismi rabbika alladhi khalaq…” – “Read in the name of your Lord who created.” Knowledge and reading begin with the name of Allah."
+        },
+        {
+          question: "Which Surah is recommended to be recited every Friday?",
+          options: ["Surah Al-Kahf", "Surah Ya-Seen", "Surah Ar-Rahman", "Surah Al-Mulk"],
+          correctIndex: 0,
+          fact: "There is a well-known encouragement to recite Surah Al-Kahf on Fridays. It contains powerful stories that strengthen faith and protect from the trial of the Dajjal."
+        },
+        {
+          question: "What is the shortest Surah in the Quran?",
+          options: ["Surah Al-Kawthar", "Surah Al-Asr", "Surah Al-Ikhlas", "Surah An-Nasr"],
+          correctIndex: 0,
+          fact: "Surah Al-Kawthar (chapter 108) is the shortest surah, consisting of only three short verses. Despite its length, it carries deep meaning about Allah’s abundance and the importance of prayer and sacrifice."
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: "The Prophet ﷺ",
+      description: "Gentle introduction to the life, character and family of the final Messenger.",
+      questions: [
+        {
+          question: "Who was the first person to accept Islam?",
+          options: ["Abu Bakr (RA)", "Khadijah (RA)", "Ali (RA)", "Zayd ibn Harithah (RA)"],
+          correctIndex: 1,
+          fact: "Khadijah bint Khuwaylid (RA), the beloved wife of the Prophet ﷺ, was the very first person to believe in him and accept Islam. She supported him with love, wisdom and her wealth in the hardest early years."
+        },
+        {
+          question: "What was the age of the Prophet ﷺ when he received the first revelation?",
+          options: ["25 years old", "40 years old", "35 years old", "50 years old"],
+          correctIndex: 1,
+          fact: "The Prophet Muhammad ﷺ was forty years old when the angel Jibrīl brought him the first revelation in the cave of Hira."
+        },
+        {
+          question: "What was the name of the Prophet’s ﷺ father?",
+          options: ["Abdullah", "Abdul Muttalib", "Abu Talib", "Hamza"],
+          correctIndex: 0,
+          fact: "His father was Abdullah ibn Abdul Muttalib. Abdullah passed away before the Prophet ﷺ was born, so the Prophet grew up as an orphan under the care of his grandfather and later his uncle Abu Talib."
+        },
+        {
+          question: "What is one of the most famous descriptions of the Prophet’s ﷺ character in the Quran?",
+          options: ["He was a stern warrior only", "He had an excellent standard of character", "He was only a messenger for the Arabs", "He rarely smiled"],
+          correctIndex: 1,
+          fact: "Allah says in Surah Al-Qalam (68:4): “And indeed, you are of a great moral character.” Aisha (RA) also said that his character was the Quran — he lived what he taught."
+        },
+        {
+          question: "How many years did the Prophet ﷺ live in Makkah after the first revelation before migrating to Madinah?",
+          options: ["5 years", "10 years", "13 years", "20 years"],
+          correctIndex: 2,
+          fact: "The Prophet ﷺ preached in Makkah for approximately 13 years under great hardship before Allah permitted the Hijrah (migration) to Madinah."
+        },
+        {
+          question: "What is the name of the Prophet’s ﷺ final sermon, delivered during the Farewell Pilgrimage?",
+          options: ["The Sermon of the Cave", "The Farewell Sermon (Khutbat al-Wada’)", "The Sermon of Victory", "The First Sermon"],
+          correctIndex: 1,
+          fact: "During the Farewell Pilgrimage, the Prophet ﷺ delivered a powerful sermon reminding the people of the sanctity of life, the rights of women, the equality of all humans, and the importance of holding to the Quran and his Sunnah."
+        },
+        {
+          question: "Which companion was known as ‘As-Siddiq’ (the Truthful) and became the first Caliph?",
+          options: ["Umar ibn al-Khattab (RA)", "Abu Bakr as-Siddiq (RA)", "Uthman ibn Affan (RA)", "Ali ibn Abi Talib (RA)"],
+          correctIndex: 1,
+          fact: "Abu Bakr (RA) was given the title As-Siddiq because he immediately believed the Prophet ﷺ, especially on the night of the Isra and Mi’raj. He was the Prophet’s closest friend and the first Caliph after his death."
+        },
+        {
+          question: "What did the Prophet ﷺ say about smiling?",
+          options: ["Smiling is a waste of time", "Smiling in the face of your brother is charity (sadaqah)", "Only smile at family members", "Smiling is not from the Sunnah"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said: “Your smiling in the face of your brother is charity.” He was known for his warm smile and gentle manner with people of all ages and backgrounds."
+        },
+        {
+          question: "Who was the Prophet’s ﷺ wet-nurse who cared for him in the desert?",
+          options: ["Amina", "Halimah as-Sa’diyyah", "Barakah (Umm Ayman)", "Fatimah"],
+          correctIndex: 1,
+          fact: "According to the custom of the time, the infant Prophet ﷺ was sent to the desert with Halimah as-Sa’diyyah of the Banu Sa’d tribe. She and her family experienced many blessings while he lived with them."
+        },
+        {
+          question: "What should a Muslim do when the Prophet’s ﷺ name is mentioned?",
+          options: ["Stay silent", "Send blessings upon him (ṣalāh and salām)", "Stand up every time", "Only say ‘peace be upon him’ in Arabic"],
+          correctIndex: 1,
+          fact: "Allah commands in the Quran: “Indeed, Allah and His angels send blessings upon the Prophet. O you who believe, send blessings upon him and salute him with a worthy salutation.” [33:56]. Saying ‘ṣallallāhu ʿalayhi wa sallam’ is an act of love and obedience."
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: "Simple Daily Faith",
+      description: "Easy everyday practices that strengthen a new Muslim’s connection with Allah.",
+      questions: [
+        {
+          question: "What is the best and most frequently recommended form of remembrance (dhikr)?",
+          options: ["Only long formal duʿās", "Saying Subḥānallāh, Alḥamdulillāh, Allāhu Akbar and the kalimah often", "Remaining completely silent", "Only reciting poetry"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ taught many short, powerful adhkār. The four phrases — Subḥānallāh, Alḥamdulillāh, Lā ilāha illā Allāh and Allāhu Akbar — are light on the tongue, heavy on the scales, and beloved to Allah."
+        },
+        {
+          question: "What should a Muslim say before beginning any important action?",
+          options: ["Nothing special", "Bismillāh (In the name of Allah)", "Only the full Shahādah", "A long prayer"],
+          correctIndex: 1,
+          fact: "Starting with ‘Bismillāh’ is a beautiful Sunnah. It invites Allah’s blessing and reminds us that we depend on Him for every action, big or small."
+        },
+        {
+          question: "What is a simple action the Prophet ﷺ called half of faith?",
+          options: ["Fasting every day", "Cleanliness / Purification (Ṭahārah)", "Giving all one’s wealth", "Travelling for knowledge"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said: “Cleanliness is half of faith.” Keeping the body, clothes, and place of prayer clean is both a physical and spiritual act that prepares us for worship."
+        },
+        {
+          question: "What is the reward of saying ‘Alḥamdulillāh’ sincerely?",
+          options: ["It has no special reward", "It fills the scales of good deeds", "It only helps in this world", "It is only for after meals"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said that ‘Alḥamdulillāh’ fills the scales. Gratitude is one of the most beloved acts to Allah and brings more blessings."
+        },
+        {
+          question: "When is the best time for the morning adhkār?",
+          options: ["Only after sunrise", "Between Fajr and sunrise (or shortly after)", "Only at midday", "Only before sleeping"],
+          correctIndex: 1,
+          fact: "The morning and evening adhkār are highly recommended. The morning ones are ideally said after Fajr prayer until sunrise, and the evening ones before sunset. They provide protection and barakah for the day and night."
+        },
+        {
+          question: "What did the Prophet ﷺ say about removing something harmful from the road?",
+          options: ["It is a minor matter", "It is a branch of faith (īmān)", "It is only for city workers", "It has no connection to faith"],
+          correctIndex: 1,
+          fact: "In the famous ḥadīth about the branches of faith, the Prophet ﷺ said that the lowest of them is removing something harmful from the road. Even small acts of kindness are part of complete faith."
+        },
+        {
+          question: "What is a simple way to earn continuous reward (ṣadaqah jāriyah) even after death?",
+          options: ["Only building large mosques", "Teaching useful knowledge, leaving a righteous child, or ongoing charity", "Nothing continues after death", "Only performing Hajj"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said that when a person dies, their deeds end except for three: ongoing charity, beneficial knowledge, or a righteous child who prays for them. Small continuous good deeds can keep rewarding us forever."
+        },
+        {
+          question: "What should you say when you hear the adhān (call to prayer)?",
+          options: ["Ignore it", "Repeat the words of the mu’adhdhin (with a small difference at ‘Hayya ʿala…’)", "Only say Allāhu Akbar", "Start praying immediately without responding"],
+          correctIndex: 1,
+          fact: "It is Sunnah to repeat the words of the adhān quietly after the mu’adhdhin. When he says ‘Hayya ʿalaṣ-ṣalāh’ and ‘Hayya ʿalal-falāḥ’, we say ‘Lā ḥawla wa lā quwwata illā billāh’."
+        },
+        {
+          question: "What is the virtue of praying the two rakʿahs of Fajr before the obligatory prayer?",
+          options: ["They are optional and have little value", "They are better than the world and everything in it", "They are only for the very advanced", "They replace the obligatory prayer"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said that the two sunnah rakʿahs of Fajr are better than the world and all that it contains. They are a small but extremely valuable habit for every Muslim."
+        },
+        {
+          question: "What is one of the easiest ways to have your sins forgiven?",
+          options: ["Only by fasting every day", "Making wudu carefully and praying two rakʿahs with focus", "Never speaking to anyone", "Giving away all money"],
+          correctIndex: 1,
+          fact: "There are many authentic ḥadīths that say if a person performs wudu thoroughly and prays two rakʿahs with full presence of heart, their past sins are forgiven. Allah makes the path of forgiveness easy for those who turn to Him."
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: "Good Character",
+      description: "The beautiful manners and akhlāq that make a Muslim’s faith shine.",
+      questions: [
+        {
+          question: "What did the Prophet ﷺ say is the heaviest thing on the scales of a believer on the Day of Judgment?",
+          options: ["Long prayers only", "Good character", "Wealth given in charity only", "Knowledge alone"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said: “Nothing is heavier on the scales of the believer on the Day of Judgment than good character.” Excellent manners are a major part of complete faith."
+        },
+        {
+          question: "How should a Muslim treat their parents, especially as they grow older?",
+          options: ["Only when they are easy to deal with", "With excellence, kindness, and never even saying ‘uff’ to them", "Only if they are Muslim", "After taking care of everyone else first"],
+          correctIndex: 1,
+          fact: "Allah places kindness to parents right after the command to worship Him alone. Even the small expression of irritation (‘uff’) is forbidden. Serving parents is one of the greatest deeds."
+        },
+        {
+          question: "What is the Islamic view of honesty in speech and dealings?",
+          options: ["Honesty is only needed with other Muslims", "Truthfulness leads to righteousness and Paradise; lying leads to sin and the Fire", "A little lying is sometimes good", "Honesty is not related to faith"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said that truthfulness leads to righteousness and righteousness leads to Paradise, while lying leads to wickedness and the Fire. A true Muslim is known for honesty."
+        },
+        {
+          question: "How should a Muslim respond when someone is rude or harsh to them?",
+          options: ["Always reply with equal harshness", "Respond with patience and better character when possible", "Never speak to that person again", "Hold a grudge forever"],
+          correctIndex: 1,
+          fact: "The Quran teaches: “Repel evil with that which is better.” The Prophet ﷺ was often insulted yet responded with patience, dignity, and sometimes even kindness. This is a high but beautiful standard."
+        },
+        {
+          question: "What is the reward of controlling one’s anger?",
+          options: ["There is no special reward", "The strong person is the one who controls himself when angry", "Anger should always be expressed", "Only weak people control anger"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said: “The strong person is not the one who can wrestle someone down. The strong person is the one who controls himself when he is angry.” Controlling anger is a sign of real strength and faith."
+        },
+        {
+          question: "What did the Prophet ﷺ say about smiling at others?",
+          options: ["It is unnecessary", "Smiling in the face of your brother is an act of charity", "Only smile at close family", "Smiling reduces dignity"],
+          correctIndex: 1,
+          fact: "A simple smile is considered ṣadaqah. The Prophet ﷺ was often smiling and cheerful with people. It is one of the easiest ways to spread goodness and earn reward."
+        },
+        {
+          question: "How should a Muslim treat neighbours?",
+          options: ["Only if they are Muslim", "With kindness and care; the angel Jibrīl kept emphasising the neighbour’s rights", "Neighbours have no special rights", "Only if they give gifts first"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said that Jibrīl kept advising him about the neighbour so much that he thought the neighbour might be made an heir. Kindness to neighbours is a clear part of faith."
+        },
+        {
+          question: "What is the Islamic attitude toward backbiting (ghībah)?",
+          options: ["It is allowed if the person deserves it", "It is a major sin — mentioning something about your brother that he would dislike", "It is only a small mistake", "It is fine among close friends"],
+          correctIndex: 1,
+          fact: "The Quran compares backbiting to eating the flesh of your dead brother. The Prophet ﷺ defined it clearly: saying something about your brother that he would dislike, even if it is true. Guarding the tongue is essential."
+        },
+        {
+          question: "What quality did the Prophet ﷺ link closely with complete faith?",
+          options: ["Being the richest person", "Loving for others what you love for yourself", "Never making mistakes", "Having the most knowledge"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said: “None of you truly believes until he loves for his brother what he loves for himself.” This simple principle transforms relationships and communities."
+        },
+        {
+          question: "What is one of the best ways to show gratitude to Allah?",
+          options: ["Only by praying extra", "Using your health, time, and blessings in ways that please Him, and saying Alḥamdulillāh", "By never asking Him for anything", "By comparing yourself to others who have less"],
+          correctIndex: 1,
+          fact: "Gratitude is both on the tongue and in action. Using Allah’s gifts in obedience and frequently saying ‘Alḥamdulillāh’ are among the best ways to preserve and increase blessings."
+        }
+      ]
+    },
+    {
+      id: 5,
+      title: "The Hereafter & Hope",
+      description: "Gentle reminders about the next life, Allah’s mercy, and living with purpose.",
+      questions: [
+        {
+          question: "What is the first thing a person will be asked about on the Day of Judgment regarding their worship?",
+          options: ["Their fasting", "Their prayer (Ṣalāh)", "Their charity", "Their Hajj"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said that the first matter a person will be brought to account for on the Day of Judgment is the prayer. If it is sound, the rest of the deeds will be sound. This shows how central ṣalāh is."
+        },
+        {
+          question: "What does Islam teach about Allah’s mercy?",
+          options: ["Allah’s mercy is limited", "Allah’s mercy is greater than His wrath and encompasses all things", "Only perfect people receive mercy", "Mercy is only for the Prophets"],
+          correctIndex: 1,
+          fact: "Allah says that His mercy encompasses all things. The Prophet ﷺ told us that Allah has divided mercy into one hundred parts and sent down only one part to the world — the remaining ninety-nine are reserved for the Day of Judgment."
+        },
+        {
+          question: "What is the simplest description of Paradise (Jannah)?",
+          options: ["A temporary resting place", "A place of eternal peace, joy, and closeness to Allah that no eye has seen, no ear has heard, and no heart has imagined", "Only for prophets and messengers", "A place similar to this world"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said that Allah has prepared for His righteous servants what no eye has seen, no ear has heard, and no human heart has ever imagined. The greatest joy of Paradise is seeing Allah."
+        },
+        {
+          question: "What should a believer feel when thinking about the Day of Judgment?",
+          options: ["Only extreme despair", "A healthy balance of fear of Allah’s justice and great hope in His mercy", "No feelings at all", "Only complete certainty of Paradise without effort"],
+          correctIndex: 1,
+          fact: "The believers live between hope (rajā’) and fear (khawf). They do not despair of Allah’s mercy, nor do they feel safe from His justice. This balance keeps the heart soft and active in good deeds."
+        },
+        {
+          question: "What is one of the greatest reasons people will enter Paradise?",
+          options: ["Their wealth", "Their Taqwa (God-consciousness) and good deeds done with sincerity", "Their family status", "Their physical appearance"],
+          correctIndex: 1,
+          fact: "Allah says He will admit those who believe and do righteous deeds into gardens. Entry into Paradise is by Allah’s mercy, and the means to that mercy are faith and good deeds done for His sake."
+        },
+        {
+          question: "What happens to a Muslim’s good deeds if they follow them with evil?",
+          options: ["Nothing changes", "Good deeds can be harmed or even wiped out by major sins if one does not repent", "Only the evil is recorded", "Good deeds always stay perfect"],
+          correctIndex: 1,
+          fact: "Sins can affect good deeds. This is why repentance (tawbah) is so important and why the Prophet ﷺ taught us to follow a bad deed with a good one so that it erases it. Allah loves those who repent."
+        },
+        {
+          question: "What is the best provision a person can take for the Hereafter?",
+          options: ["Gold and silver", "Taqwa (God-consciousness / piety)", "Many children only", "Famous reputation"],
+          correctIndex: 1,
+          fact: "Allah says in the Quran: “And take provision, but indeed, the best provision is Taqwa.” [2:197]. Piety and consciousness of Allah are the best travelling supplies for the journey after death."
+        },
+        {
+          question: "What did the Prophet ﷺ say about those who show mercy to others?",
+          options: ["Mercy is a weakness", "Those who show mercy will be shown mercy by the Most Merciful", "Only show mercy to family", "Mercy has no connection to the Hereafter"],
+          correctIndex: 1,
+          fact: "The Prophet ﷺ said: “The merciful are shown mercy by the Most Merciful. Be merciful to those on the earth and the One above the heavens will have mercy upon you.” Mercy is a path to Allah’s mercy."
+        },
+        {
+          question: "Is it allowed to despair of Allah’s mercy?",
+          options: ["Yes, if the sins are many", "No — despairing of Allah’s mercy is itself a serious mistake; the door of repentance remains open until death", "Only scholars can hope for mercy", "Hope is only for the young"],
+          correctIndex: 1,
+          fact: "Allah says: “Do not despair of the mercy of Allah. Indeed, Allah forgives all sins.” [39:53]. As long as a person is alive, the door of sincere repentance is open. Never give up hope in Allah."
+        },
+        {
+          question: "What is the ultimate goal of a Muslim’s life?",
+          options: ["To become the richest person", "To know Allah, worship Him alone, and attain His pleasure and Paradise", "To live as long as possible", "To be praised by people"],
+          correctIndex: 1,
+          fact: "Allah created us to worship Him [51:56]. The purpose of life is to recognise our Creator, live according to His guidance, and return to Him with a sound heart. Everything else is secondary."
+        }
+      ]
     }
+  ];
 
-    output.push(
-      `<div class="slide" id="slide-${questionNumber}">
-        <div class="question">${currentQuestion.question}</div>
-        <div class="answers-list">${answers.join("")}</div>
-        <div class="knowledge-panel" id="fact-${questionNumber}">
-          <div class="knowledge-title">💡 Beneficial Knowledge:</div>
-          <div>${currentQuestion.fact}</div>
-        </div>
-      </div>`
-    );
-  });
+  // ============================================================
+  // State & DOM
+  // ============================================================
+  let currentSession = null;
+  let currentIndex = 0;
+  let score = 0;
+  let answered = false;
 
-  quizContainer.innerHTML = output.join('');
-}
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const questionScreen = document.getElementById('questionScreen');
+  const resultsScreen = document.getElementById('resultsScreen');
+  const sessionGrid = document.getElementById('sessionGrid');
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
+  const sessionLabel = document.getElementById('sessionLabel');
+  const questionText = document.getElementById('questionText');
+  const answersList = document.getElementById('answersList');
+  const knowledgePanel = document.getElementById('knowledgePanel');
+  const factText = document.getElementById('factText');
+  const nextBtn = document.getElementById('nextBtn');
+  const scoreValue = document.getElementById('scoreValue');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultFeedback = document.getElementById('resultFeedback');
+  const backBtn = document.getElementById('backBtn');
+  const retakeBtn = document.getElementById('retakeBtn');
 
-function handleOptionSelection(qNum, selectedLetter) {
-  userSelections[qNum] = selectedLetter;
-  const currentQuestion = myQuestions[qNum];
-  const factPanel = document.getElementById(`fact-${qNum}`);
-  
-  // Reset all label styles inside the current card group
-  for (let letter in currentQuestion.answers) {
-    const lbl = document.getElementById(`label-${qNum}-${letter}`);
-    lbl.style.borderColor = "#e2e8f0";
-    lbl.style.backgroundColor = "#f8fafc";
-    lbl.style.color = "var(--text-main)";
+  function renderSessions() {
+    sessionGrid.innerHTML = '';
+    sessions.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'session-card';
+      card.innerHTML = `
+        <span class="num">Session ${s.id}</span>
+        <h3>${s.title}</h3>
+        <p>${s.description}</p>
+      `;
+      card.addEventListener('click', () => startSession(s.id));
+      sessionGrid.appendChild(card);
+    });
   }
 
-  const selectedLabel = document.getElementById(`label-${qNum}-${selectedLetter}`);
+  function startSession(id) {
+    currentSession = sessions.find(s => s.id === id);
+    currentIndex = 0;
+    score = 0;
+    answered = false;
 
-  // Highlight answer selected immediately for instant learning feedback
-  if (selectedLetter === currentQuestion.correctAnswer) {
-    selectedLabel.style.borderColor = "var(--success)";
-    selectedLabel.style.backgroundColor = "#ecfdf5";
-    selectedLabel.style.color = "#065f46";
-  } else {
-    selectedLabel.style.borderColor = "var(--error)";
-    selectedLabel.style.backgroundColor = "#fef2f2";
-    selectedLabel.style.color = "#991b1b";
-    
-    // Highlight correct fallback option implicitly
-    const correctLabel = document.getElementById(`label-${qNum}-${currentQuestion.correctAnswer}`);
-    correctLabel.style.borderColor = "var(--success)";
+    welcomeScreen.classList.remove('active');
+    resultsScreen.classList.remove('active');
+    questionScreen.classList.add('active');
+
+    sessionLabel.textContent = `Session ${currentSession.id}: ${currentSession.title}`;
+    loadQuestion();
   }
 
-  // Slide open the knowledge frame dynamically
-  factPanel.style.display = "block";
-}
+  function loadQuestion() {
+    answered = false;
+    nextBtn.style.display = 'none';
+    knowledgePanel.style.display = 'none';
 
-function showSlide(n) {
-  const slides = document.querySelectorAll(".slide");
-  slides[currentSlide].classList.remove('active-slide');
-  slides[n].classList.add('active-slide');
-  currentSlide = n;
-  
-  // Track navigation rendering properties cleanly
-  if (currentSlide === 0) {
-    previousButton.style.visibility = 'hidden';
-  } else {
-    previousButton.style.visibility = 'visible';
+    const q = currentSession.questions[currentIndex];
+    questionText.textContent = q.question;
+    progressText.textContent = `${currentIndex + 1} / 10`;
+    progressBar.style.width = `${(currentIndex / 10) * 100}%`;
+
+    answersList.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => selectAnswer(idx));
+      answersList.appendChild(btn);
+    });
   }
 
-  if (currentSlide === slides.length - 1) {
-    nextButton.style.display = 'none';
-    submitButton.style.display = 'inline-block';
-  } else {
-    nextButton.style.display = 'inline-block';
-    submitButton.style.display = 'none';
+  function selectAnswer(selected) {
+    if (answered) return;
+    answered = true;
+
+    const q = currentSession.questions[currentIndex];
+    const buttons = answersList.querySelectorAll('.option-btn');
+
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === q.correctIndex) btn.classList.add('correct');
+      else if (idx === selected) btn.classList.add('incorrect');
+    });
+
+    if (selected === q.correctIndex) score++;
+
+    factText.textContent = q.fact;
+    knowledgePanel.style.display = 'block';
+    nextBtn.style.display = 'block';
+    nextBtn.textContent = currentIndex === 9 ? 'See Results' : 'Next Question';
   }
 
-  updateProgressBar();
-}
-
-function updateProgressBar() {
-  const total = myQuestions.length;
-  const currentVal = currentSlide + 1;
-  const calculatedPercent = (currentVal / total) * 100;
-  
-  progressBar.style.width = `${calculatedPercent}%`;
-  progressText.textContent = `Question ${currentVal} of ${total}`;
-}
-
-function showResults() {
-  let numCorrect = 0;
-
-  myQuestions.forEach((currentQuestion, questionNumber) => {
-    if (userSelections[questionNumber] === currentQuestion.correctAnswer) {
-      numCorrect++;
+  function handleNext() {
+    currentIndex++;
+    if (currentIndex < 10) {
+      loadQuestion();
+    } else {
+      showResults();
     }
-  });
-
-  // Shift viewport over to results panel container
-  document.getElementById("quiz-flow").style.display = "none";
-  const resultsFlow = document.getElementById("results-flow");
-  resultsFlow.style.display = "block";
-
-  document.getElementById("scoreNum").textContent = numCorrect;
-  document.getElementById("totalNum").textContent = myQuestions.length;
-
-  // Grade classification evaluation block
-  let feedback = "";
-  const performanceRatio = numCorrect / myQuestions.length;
-
-  if (performanceRatio === 1) {
-    feedback = "Masha Allah! Perfect score. You possess excellent knowledge regarding foundational Islamic facts and historical timeline records.";
-  } else if (performanceRatio >= 0.7) {
-    feedback = "Barak Allahu Feekum! A highly impressive score. You have an exceptionally strong grasp over basic Islamic topics.";
-  } else {
-    feedback = "Alhamdulillah! An excellent effort. Go back over the questions you missed and read the beneficial knowledge blocks to help reinforce the terms.";
   }
 
-  document.getElementById("feedbackText").textContent = feedback;
-}
+  function showResults() {
+    questionScreen.classList.remove('active');
+    resultsScreen.classList.add('active');
+    progressBar.style.width = '100%';
 
-// Global Event Initialization Triggers
-buildQuiz();
-showSlide(0);
+    scoreValue.textContent = score;
+    const pct = score * 10;
 
-nextButton.addEventListener("click", () => showSlide(currentSlide + 1));
-previousButton.addEventListener("click", () => showSlide(currentSlide - 1));
-submitButton.addEventListener('click', showResults);
-</script>
+    if (pct === 100) {
+      resultTitle.textContent = 'Excellent!';
+      resultFeedback.textContent = 'Perfect score mashaAllah! May Allah increase you in beneficial knowledge and make it firm in your heart.';
+    } else if (pct >= 70) {
+      resultTitle.textContent = 'Very good!';
+      resultFeedback.textContent = 'Strong start. Review the explanations for any you missed and keep building.';
+    } else if (pct >= 40) {
+      resultTitle.textContent = 'Good effort';
+      resultFeedback.textContent = 'You are learning. Read the “Did you know?” notes again and try this session once more.';
+    } else {
+      resultTitle.textContent = 'Keep going';
+      resultFeedback.textContent = 'Every question you attempt is progress. Go through the explanations slowly and retake when ready.';
+    }
+  }
 
+  function retake() {
+    currentIndex = 0;
+    score = 0;
+    answered = false;
+    resultsScreen.classList.remove('active');
+    questionScreen.classList.add('active');
+    loadQuestion();
+  }
+
+  function backToSessions() {
+    resultsScreen.classList.remove('active');
+    questionScreen.classList.remove('active');
+    welcomeScreen.classList.add('active');
+    progressBar.style.width = '0%';
+    currentSession = null;
+  }
+
+  nextBtn.addEventListener('click', handleNext);
+  retakeBtn.addEventListener('click', retake);
+  backBtn.addEventListener('click', backToSessions);
+
+  renderSessions();
+  </script>
 </body>
 </html>
