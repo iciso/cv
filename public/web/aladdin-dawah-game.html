@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aladdin: Online Dawah Dialogue Simulator</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-chat: #0b1120;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --amber: #f59e0b;
+      --purple: #8b5cf6;
+      --rose: #f43f5e;
+      --sky: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 860px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      height: 94vh;
+      max-height: 900px;
+    }
+
+    /* Top Status Bar */
+    .top-bar {
+      background: #162032;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .brand span {
+      font-size: 0.74rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .stat-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .switch-btn {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .switch-btn:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* Visitor Info Header */
+    .visitor-bar {
+      background: rgba(15, 23, 42, 0.75);
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .visitor-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .visitor-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .round-pill {
+      color: var(--text-muted);
+      font-weight: 600;
+      background: var(--bg-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    /* Chat Window */
+    .chat-window {
+      flex: 1;
+      background: var(--bg-chat);
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 84%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      line-height: 1.52;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-troll {
+      align-self: flex-start;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-sender {
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .msg-troll .msg-sender {
+      color: #fb7185;
+    }
+
+    .msg-aladdin {
+      align-self: flex-end;
+      background: #064e3b;
+      border: 1px solid #047857;
+      border-bottom-right-radius: 4px;
+      color: #ecfdf5;
+    }
+
+    .msg-aladdin .msg-sender {
+      color: #6ee7b7;
+      text-align: right;
+    }
+
+    .msg-system {
+      align-self: center;
+      max-width: 94%;
+      background: rgba(30, 41, 59, 0.9);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 11px 15px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .msg-system.good {
+      border-left-color: var(--emerald);
+    }
+
+    .msg-system.bad {
+      border-left-color: var(--rose);
+    }
+
+    .typing-indicator {
+      align-self: flex-start;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 4px 10px;
+      display: none;
+    }
+
+    /* Advisor Bar (Jasmine & Jinn) */
+    .advisor-panel {
+      background: #162032;
+      border-top: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .advisor-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .advisor-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .helper-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-jasmine {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-jasmine:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-jinn {
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-jinn:hover:not(:disabled) {
+      background: rgba(139, 92, 246, 0.25);
+    }
+
+    .helper-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .advisor-box {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .jasmine-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+    }
+
+    .jinn-box {
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #ddd6fe;
+    }
+
+    /* Reply Options Area */
+    .options-panel {
+      background: var(--bg-panel);
+      padding: 12px 20px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .options-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+      transform: translateX(3px);
+    }
+
+    .option-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .next-btn {
+      background: var(--emerald);
+      color: #022c22;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .next-btn:hover {
+      background: var(--emerald-dark);
+      color: white;
+    }
+
+    /* Overlay Screens (Lobby & End) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      margin: auto;
+    }
+
+    .modal-card h2 {
+      font-size: 1.5rem;
+      color: var(--emerald);
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .cast-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cast-strip span {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .troll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin: 16px 0 8px;
+      text-align: left;
+    }
+
+    .troll-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .troll-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
+    }
+
+    .troll-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .troll-card-avatar {
+      font-size: 1.6rem;
+      width: 42px;
+      height: 42px;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .troll-card h3 {
+      font-size: 1rem;
+      color: #f8fafc;
+    }
+
+    .troll-card .worldview-tag {
+      font-size: 0.75rem;
+      color: #fb7185;
+      font-weight: 600;
+    }
+
+    .troll-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .troll-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      padding-top: 8px;
+      border-top: 1px solid rgba(51, 65, 85, 0.6);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .completed-pill {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+
+    .primary-cta {
+      background: var(--emerald);
+      color: #022c22;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+    }
+
+    .primary-cta:hover {
+      background: var(--emerald-dark);
+      color: white;
+    }
+
+    .secondary-cta {
+      background: transparent;
+      color: #cbd5e1;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+      transition: all 0.2s;
+    }
+
+    .secondary-cta:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .score-summary {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .score-summary div span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .score-summary div strong {
+      font-size: 1.4rem;
+      color: var(--emerald);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lobby / Scenario Selection Screen -->
+  <div class="overlay" id="lobbyScreen">
+    <div class="modal-card">
+      <div style="font-size: 2.1rem; margin-bottom: 6px;">🕌 💬</div>
+      <h2>Aladdin: Online Dawah Simulator</h2>
+      <p>
+        Choose a chat visitor below to practice calm, wisdom-centered Dawah (<em>Quran 16:125</em>).
+        Spot hidden logical &amp; emotional traps with <strong>Jasmine</strong>, and summon rational/scriptural proofs with <strong>The Jinn</strong>.
+      </p>
+
+      <div class="cast-strip">
+        <span>👳‍♂️ <strong>Aladdin:</strong> Online Daee (You)</span>
+        <span>👸 <strong>Jasmine:</strong> Trap Detector &amp; Advisor</span>
+        <span>🧞‍♂️ <strong>The Jinn:</strong> Proof Lifeline (3 per chat)</span>
+      </div>
+
+      <div class="troll-grid" id="trollGrid">
+        <!-- Scenario cards injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over / Victory Screen -->
+  <div class="overlay" id="endScreen" style="display: none;">
+    <div class="modal-card" style="max-width: 520px;">
+      <div id="endEmoji" style="font-size: 2.5rem; margin-bottom: 8px;">🏆</div>
+      <h2 id="endTitle">Dialogue Complete!</h2>
+      <p id="endMessage"></p>
+
+      <div class="score-summary">
+        <div>
+          <span>Wisdom Score</span>
+          <strong id="finalScore">0</strong>
+        </div>
+        <div>
+          <span>Composure Left</span>
+          <strong id="finalHearts">0 / 3</strong>
+        </div>
+      </div>
+
+      <button class="primary-cta" onclick="restartCurrentScenario()">Replay This Visitor (Practice Mastery)</button>
+      <button class="secondary-cta" onclick="openLobby()">Choose Another Visitor / Faith</button>
+    </div>
+  </div>
+
+  <!-- Main Chat Application -->
+  <div class="app-container">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>BCDC Dawah Trainer</h1>
+        <span id="activeModuleBadge">Module 1 of 4</span>
+      </div>
+      <div class="stats">
+        <div class="stat-badge" title="Composure (Lives)">
+          <span id="heartsDisplay">❤️❤️❤️</span>
+        </div>
+        <div class="stat-badge" title="Dawah Wisdom Score">
+          <span>✨ Wisdom: <strong id="scoreDisplay">0</strong></span>
+        </div>
+        <button class="switch-btn" onclick="openLobby()" title="Switch Visitor">⇄ Visitors</button>
+      </div>
+    </div>
+
+    <div class="visitor-bar">
+      <div class="visitor-info">
+        <div class="visitor-avatar" id="trollAvatar">😈</div>
+        <div>
+          <strong id="trollName">SkepticSam99</strong>
+          <div style="font-size: 0.75rem; color: #94a3b8;" id="trollWorldview">Worldview: Materialist Atheist</div>
+        </div>
+      </div>
+      <div class="round-pill" id="roundDisplay">Round 1 / 6</div>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+      <div class="typing-indicator" id="typingIndicator">Visitor is typing...</div>
+    </div>
+
+    <div class="advisor-panel">
+      <div class="advisor-controls">
+        <span style="font-size: 0.78rem; color: #94a3b8; font-weight: 600;">Dawah Team Support:</span>
+        <div class="advisor-btns">
+          <button class="helper-btn btn-jasmine" id="jasmineBtn" onclick="toggleJasmine()">
+            👸 Ask Jasmine (Trap Detector)
+          </button>
+          <button class="helper-btn btn-jinn" id="jinnBtn" onclick="summonJinn()">
+            🧞‍♂️ Summon Jinn Proof (<span id="jinnCount">3</span> left)
+          </button>
+        </div>
+      </div>
+      <div class="advisor-box jasmine-box" id="jasmineBox"></div>
+      <div class="advisor-box jinn-box" id="jinnBox"></div>
+    </div>
+
+    <div class="options-panel" id="optionsPanel">
+      <div class="options-label">Choose Aladdin's Reply:</div>
+      <div id="optionsContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // SCALABLE DIALOGUE DATABASE (4 WORLDVIEWS)
+    // ==========================================
+    const dawahScenarios = [
+      {
+        trollId: "skeptic_sam",
+        name: "SkepticSam99",
+        worldview: "Materialist Atheist",
+        difficulty: "Level 1 • Foundations & Logic",
+        avatar: "🔬",
+        summary: "Challenges the unseen Creator, problem of evil, destiny vs. free will, and the purpose of worship.",
+        intro: "SkepticSam99 joined the chat: 'Let's see if you actually have logical answers or just blind dogma.'",
+        rounds: [
+          {
+            id: 1,
+            trollMessage: "Be honest: if God really existed, I'd be able to see Him or measure Him in a lab. Believing in an unseen Creator is just like believing in unicorns!",
+            trapType: "Scientism / Category Error Trap",
+            jasmineTip: "Jasmine whispers: 'Don't get offended by the unicorn comparison! Point out that science only measures physical things inside the universe—not the Creator who made the universe, just like a painter isn't inside the painting.'",
+            jinnProof: "Jinn whispers (Rational & Quranic Proof): 'Can you measure your own consciousness, logic, or love in a beaker? No—yet we know they exist by their effects. Quran 52:35 asks: Were they created by nothing, or were they the creators of themselves?'",
+            options: [
+              {
+                text: "Comparing Allah to a unicorn is deeply disrespectful! Have some manners before chatting here.",
+                scoreDelta: -15,
+                heartDelta: -1,
+                tag: "Emotional Bait Taken",
+                feedback: "Why this falls short: You took the emotional bait. Trolls use mockery to make a Daee lose composure. Always look past the sarcasm to address the underlying assumption."
+              },
+              {
+                text: "You just have to open your heart and have blind faith. Not everything needs logic.",
+                scoreDelta: -5,
+                heartDelta: 0,
+                tag: "Weak Premise",
+                feedback: "Why this falls short: Islam repeatedly commands deep reflection and reason (Aql), not blind faith. Telling a skeptic to abandon logic confirms their false stereotype of religion."
+              },
+              {
+                text: "Science is great for measuring physical matter inside the universe, just like a ruler measures a painting. We don't expect to find the painter trapped inside the paint—we recognize the painter through the design of the artwork.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Wise Reframing",
+                feedback: "Why it's the best approach: You exposed the category error calmly using a relatable analogy, showing that an uncreated Creator cannot be a physical object inside His own creation."
+              }
+            ]
+          },
+          {
+            id: 2,
+            trollMessage: "Okay, fine, maybe there's a First Cause. But look at all the war, disease, and innocent suffering in the world! Either your God isn't powerful enough to stop it, or He isn't good.",
+            trapType: "The Problem of Evil (False Dilemma)",
+            jasmineTip: "Jasmine whispers: 'Acknowledge that human suffering is genuinely painful—never sound cold. Then explain that Islam views this world as a temporary moral test with free will, not eternal Paradise.'",
+            jinnProof: "Jinn whispers (Quranic Anchor): 'Quran 67:2 — [He] who created death and life to test you as to which of you is best in deed. And without absolute justice in an Afterlife, evil would truly have the final word.'",
+            options: [
+              {
+                text: "Suffering is painful, and Islam doesn't minimize it. However, this world isn't meant to be Paradise—it's a temporary test of free will. True, ultimate justice happens in the Hereafter where every single tear is compensated.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Empathetic Reframing",
+                feedback: "Why it's the best approach: You validated human pain with empathy first, corrected the false assumption that Earth is meant to be heaven, and anchored justice in the Hereafter."
+              },
+              {
+                text: "People suffer because they sin and disobey God, so they bring it all on themselves.",
+                scoreDelta: -15,
+                heartDelta: -1,
+                tag: "Harsh & Inaccurate",
+                feedback: "Why this falls short: Even Prophets and innocent children experience hardship in Islam. Blaming all suffering on personal sin is both callous and Islamically false."
+              },
+              {
+                text: "Why do you even care about evil if you're an atheist? Without God, morality is just chemicals anyway!",
+                scoreDelta: 5,
+                heartDelta: 0,
+                tag: "Counter-Attack (Missed Empathy)",
+                feedback: "Why this is incomplete: While objective morality is a strong philosophical point, throwing it back aggressively makes you sound indifferent to real human suffering."
+              }
+            ]
+          },
+          {
+            id: 3,
+            trollMessage: "Wait—if God already knows everything I'm going to do before I'm even born, then I don't actually have free will! I'm just a robot following a script.",
+            trapType: "Foreknowledge vs. Coercion Fallacy",
+            jasmineTip: "Jasmine whispers: 'He is confusing God's knowledge with God forcing him. Use an everyday example: knowing what a student will choose doesn't mean the teacher forced their hand!'",
+            jinnProof: "Jinn whispers (Clarifying Principle): 'Knowledge is descriptive, not coercive. A weather forecaster predicts rain accurately without causing the clouds to rain. Allah's timeless knowledge sees our free choices without forcing them.'",
+            options: [
+              {
+                text: "Stop overthinking Qadr (Destiny). Even scholars say you shouldn't ask too many questions about it.",
+                scoreDelta: -10,
+                heartDelta: -1,
+                tag: "Shutting Down Dialogue",
+                feedback: "Why this falls short: Never shut down a sincere intellectual hurdle. When a visitor hits a conceptual knot, offer a simple analogy to untangle it."
+              },
+              {
+                text: "Knowing what someone will choose isn't the same as forcing them. If a teacher knows a student won't study and will fail, the teacher's knowledge didn't force the student to skip studying. God sees outside time, while we choose freely.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Clear Analogy",
+                feedback: "Why it's the best approach: The teacher/student analogy cleanly separates foreknowledge from compulsion, resolving the confusion without heavy jargon."
+              },
+              {
+                text: "Actually, we have 100% free will and God doesn't know what we'll choose until we do it.",
+                scoreDelta: -15,
+                heartDelta: -1,
+                tag: "Theological Error",
+                feedback: "Why this falls short: Never compromise Allah's complete, timeless knowledge in order to defend human free will. Both are true simultaneously."
+              }
+            ]
+          },
+          {
+            id: 4,
+            trollMessage: "Hold on—there are thousands of religions out there, and everyone claims theirs is the truth. Isn't it arrogant to say Islam is the only right path?",
+            trapType: "Relativism & Exclusivity Trap",
+            jasmineTip: "Jasmine whispers: 'Remind him that truth by definition is exclusive—even in math or science! Two contradictory claims about God cannot both be true at the same time.'",
+            jinnProof: "Jinn whispers (Criterion of Truth): 'Quran 3:19 & 2:256 — Truth stands clear from error. Every worldview makes exclusive truth claims—even saying \"no religion is uniquely true\" is an exclusive claim!'",
+            options: [
+              {
+                text: "Truth isn't arrogant—it's just reality. In math, saying 2+2=4 excludes 5, not out of pride, but because contradictions can't both be true. Islam invites everyone to test its evidence for Pure Monotheism.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Logical & Inviting",
+                feedback: "Why it's the best approach: Using mathematics removes personal ego from the discussion and invites the visitor to examine objective evidence."
+              },
+              {
+                text: "Yes, Islam is the only truth and everyone else is completely misguided.",
+                scoreDelta: -10,
+                heartDelta: -1,
+                tag: "Abrasive Tone",
+                feedback: "Why this falls short: True statements delivered bluntly push hearts away. Always explain the rational basis behind truth claims with humility."
+              },
+              {
+                text: "Well, as long as you're a good person, all religions basically lead to the same place.",
+                scoreDelta: -15,
+                heartDelta: -1,
+                tag: "Compromising Core Creed",
+                feedback: "Why this falls short: Never dilute Tawheed (Oneness of God) just to sound agreeable. Gentleness in manner never means compromising core truth."
+              }
+            ]
+          },
+          {
+            id: 5,
+            trollMessage: "Even if a Creator exists, why would He need to send prophets or books? Couldn't humans just figure out right and wrong on their own?",
+            trapType: "Deism / 'No Need for Revelation' Trap",
+            jasmineTip: "Jasmine whispers: 'Point out that human opinions on morality constantly clash across cultures and eras. Revelation gives us an objective compass—and tells us how the Creator actually wants to be thanked.'",
+            jinnProof: "Jinn whispers (Rational Necessity): 'If someone gifts you a complex device, you read the manual from the maker rather than guessing. Quran 16:89 describes the Book as clarification for all things and guidance and mercy.'",
+            options: [
+              {
+                text: "Without revelation, human morality shifts like sand—what one society calls good, another calls evil. Just as a manufacturer provides a manual so we don't break a valuable machine, our Creator sent Prophets to guide us safely.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Practical Wisdom",
+                feedback: "Why it's the best approach: You showed both why human guesswork falls short on objective ethics and why guidance is an act of mercy from the Maker."
+              },
+              {
+                text: "Human reason is completely useless without scripture.",
+                scoreDelta: -10,
+                heartDelta: -1,
+                tag: "Extreme Claim",
+                feedback: "Why this falls short: Reason can recognize basic truths (like murder or theft being wrong), so calling reason 'completely useless' contradicts Islamic theology."
+              },
+              {
+                text: "Because God likes testing people with lots of rules.",
+                scoreDelta: -5,
+                heartDelta: 0,
+                tag: "Uninspiring Framing",
+                feedback: "Why this falls short: Framing revelation as arbitrary rules misses the beauty of divine mercy and human flourishing."
+              }
+            ]
+          },
+          {
+            id: 6,
+            trollMessage: "Hmm... I actually hadn't thought about the painter analogy or the manufacturer's manual. Still, why would the Creator of billions of galaxies care whether I pray five times a day?",
+            trapType: "Cosmic Insignificance / Purpose Question",
+            jasmineTip: "Jasmine whispers: 'Notice his tone softened! He's genuinely curious now. Explain that Allah doesn't *need* our prayers—prayer is a lifeline for *our* soul and gratitude.'",
+            jinnProof: "Jinn whispers (Quranic Wisdom): 'Quran 35:15 — \"O mankind, you are those in need of Allah, while Allah is the Free of need, the Praiseworthy.\" Prayer nourishes the human soul, not God.'",
+            options: [
+              {
+                text: "Because God commands it, and if you don't obey, you'll face severe punishment.",
+                scoreDelta: -10,
+                heartDelta: -1,
+                tag: "Fear-First Approach",
+                feedback: "Why this falls short: He asked *why* God cares—leading with threats right when his heart opened up slams the door shut."
+              },
+              {
+                text: "Allah doesn't need our prayers at all—the entire universe belongs to Him. Rather, WE need prayer. Just like charging a phone reconnects it to its power source, Salah reconnects our soul to peace, gratitude, and purpose.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Heart-Centered Dawah",
+                feedback: "Why it's the best approach: You closed on an uplifting, authentic note showing that worship is a gift that nourishes the human soul, not a burden on God."
+              },
+              {
+                text: "Praying five times a day is actually great physical exercise and good for your posture.",
+                scoreDelta: 5,
+                heartDelta: 0,
+                tag: "Secondary Benefit Only",
+                feedback: "Why this is incomplete: Health benefits are a nice bonus, but reducing a sacred connection with the Creator to exercise misses the spiritual core."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        trollId: "christian_caleb",
+        name: "PastorCaleb_Debates",
+        worldview: "Trinitarian Christian Polemicist",
+        difficulty: "Level 2 • Comparative Scripture & Tawheed",
+        avatar: "✝️",
+        summary: "Uses common missionary arguments on the Trinity, crucifixion/atonement, and the preservation of scripture.",
+        intro: "PastorCaleb_Debates entered the room: 'Peace! I respect Muslims, but without Jesus dying for your sins, how can a holy God forgive you?'",
+        rounds: [
+          {
+            id: 1,
+            trollMessage: "God is perfectly just, so sin demands a blood sacrifice! If Allah just forgives people without someone paying the penalty, doesn't that make Allah unjust?",
+            trapType: "False Necessity of Blood Atonement",
+            jasmineTip: "Jasmine whispers: 'Don't attack his scripture! Ask a gentle, logical question: If someone owes you $100 and you forgive the debt out of mercy, are you being unjust? True forgiveness means waiving a penalty, not punishing an innocent third party.'",
+            jinnProof: "Jinn whispers (Quranic & Logical Proof): 'Quran 39:53 — \"Do not despair of the mercy of Allah. Indeed, Allah forgives all sins.\" And Deuteronomy 24:16 / Ezekiel 18:20 state that a son shall not bear the guilt of the father.'",
+            options: [
+              {
+                text: "That makes zero sense—punishing an innocent man for someone else's crime is the exact opposite of justice!",
+                scoreDelta: -5,
+                heartDelta: 0,
+                tag: "Blunt / Confrontational",
+                feedback: "Why this falls short: Even if the logic is sound, blunt phrasing puts a Christian visitor on the defensive instead of inviting reflection."
+              },
+              {
+                text: "Think of it like a debt: if someone owes you money and you freely forgive the debt out of mercy, nobody calls you unjust—that's the definition of forgiveness! In Islam, Allah's Justice and Mercy work together: sincere repentance wipes the slate clean without needing an innocent person to suffer.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Clear & Respectful",
+                feedback: "Why it's the best approach: The debt analogy gently dismantles the false dilemma between justice and mercy while highlighting Allah's attribute of Al-Ghaffar (The All-Forgiving)."
+              },
+              {
+                text: "We believe in Jesus too, so we basically believe the same thing anyway.",
+                scoreDelta: -15,
+                heartDelta: -1,
+                tag: "Blurring Crucial Differences",
+                feedback: "Why this falls short: While we love and honor Prophet Isa (peace be upon him), equating Islamic Tawheed with vicarious atonement confuses the visitor."
+              }
+            ]
+          },
+          {
+            id: 2,
+            trollMessage: "Wait—if you love Jesus, why do you deny he is the Son of God? Didn't Jesus say 'I and the Father are one' in the Gospel of John?",
+            trapType: "Proof-Texting Out of Context",
+            jasmineTip: "Jasmine whispers: 'Stay calm and look at the context in John! Just a few chapters later (John 17:21), Jesus prays that his disciples may also be \"one\" with them—showing it means unity of purpose, not physical divinity.'",
+            jinnProof: "Jinn whispers (Scriptural Context): 'In John 17:21-22, Jesus prays for his followers: \"that they may all be one, just as you, Father, are in me, and I in you.\" And in John 14:28, Jesus clearly says: \"The Father is greater than I.\"'",
+            options: [
+              {
+                text: "Your Bible has been completely corrupted anyway, so quoting John proves nothing!",
+                scoreDelta: -15,
+                heartDelta: -1,
+                tag: "Conversation Killer",
+                feedback: "Why this falls short: Dismissing someone's sacred text outright ends productive dialogue immediately. Address the meaning of the quote they brought first."
+              },
+              {
+                text: "Muslims deeply revere Jesus as one of God's greatest Messengers. Notice that in John 17:21, Jesus uses the exact same phrase—praying that all his disciples 'may be one' just as he and the Father are one. That clearly means unity of purpose and obedience, not being the same literal God.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Contextual Wisdom",
+                feedback: "Why it's the best approach: You affirmed love for Jesus, used the internal context of John 17 to clarify the metaphor, and kept the tone warm and scholarly."
+              },
+              {
+                text: "God cannot have a son because He doesn't have a wife.",
+                scoreDelta: 5,
+                heartDelta: 0,
+                tag: "Partial Point Only",
+                feedback: "Why this is incomplete: Christians already agree 'Son of God' isn't physical reproduction—so you must address the spiritual/metaphorical usage in their own text."
+              }
+            ]
+          },
+          {
+            id: 3,
+            trollMessage: "Okay, I appreciate how respectfully you explained that. But tell me: why would I need Prophet Muhammad when I already have Jesus's teachings?",
+            trapType: "Completeness of Prophethood Question",
+            jasmineTip: "Jasmine whispers: 'Connect Jesus and Muhammad (peace be upon them both) as brothers in one unified mission! Jesus himself said he had many things to tell them that they couldn't bear yet, pointing to the final Messenger.'",
+            jinnProof: "Jinn whispers (Quranic Continuity): 'Quran 61:6 — Jesus son of Mary said: \"O Children of Israel, indeed I am the messenger of Allah to you confirming what came before me of the Torah and bringing good tidings of a messenger to come after me, whose name is Ahmad.\"'",
+            options: [
+              {
+                text: "Jesus was sent specifically to guide the Children of Israel for that era, whereas Muhammad (peace be upon him) was sent as the final Messenger for all of humanity—confirming Jesus's pure message of worshipping One God and preserving it unchanged forever.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Unifying Message",
+                feedback: "Why it's the best approach: You honored Jesus's mission while explaining why a universal, preserved final revelation (the Quran) completes the prophetic chain."
+              },
+              {
+                text: "Because Jesus's teachings were replaced and no longer matter.",
+                scoreDelta: -15,
+                heartDelta: -1,
+                tag: "Disrespectful Framing",
+                feedback: "Why this falls short: Islam confirms and honors the true message of all previous Prophets; saying Jesus's teachings 'no longer matter' alienates sincere Christians."
+              },
+              {
+                text: "Because the Quran is in Arabic and hasn't been translated.",
+                scoreDelta: -5,
+                heartDelta: 0,
+                tag: "Misses the Core Point",
+                feedback: "Why this falls short: Preservation of the Arabic text is important, but it doesn't answer why a final Messenger was sent after Jesus."
+              }
+            ]
+          },
+          {
+            id: 4,
+            trollMessage: "Wait—you say the Quran is preserved unchanged. How can you actually be sure Muhammad didn't just write it himself or borrow ideas from earlier scriptures?",
+            trapType: "Authorship & Preservation Challenge",
+            jasmineTip: "Jasmine whispers: 'Highlight two simple facts: Prophet Muhammad (peace be upon him) was unlettered (could not read or write), and the Quran contains literary perfection, historical details, and challenges that no human could produce.'",
+            jinnProof: "Jinn whispers (Quranic Challenge): 'Quran 29:48 — \"And you did not recite before it any scripture, nor did you inscribe one with your right hand. Otherwise the falsifiers would have had [cause for] doubt.\" Plus millions have memorized it cover-to-cover.'",
+            options: [
+              {
+                text: "First, Prophet Muhammad (peace be upon him) could neither read nor write, and lived in Mecca where no Arabic Bible even existed. Second, the Quran openly corrects historical errors in earlier texts—like calling Egypt's ruler at Joseph's time 'King' instead of 'Pharaoh'—and has been memorized letter-for-letter by millions.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Evidence-Based",
+                feedback: "Why it's the best approach: Combining the Prophet's unlettered nature, historical precision, and living mass-memorization gives concrete, verifiable reasons for divine authorship."
+              },
+              {
+                text: "Muslims just know it's from God because we feel it when we recite it.",
+                scoreDelta: 0,
+                heartDelta: 0,
+                tag: "Subjective Only",
+                feedback: "Why this is incomplete: Personal spiritual experience is meaningful to a believer, but an outside inquirer needs objective historical and textual evidence."
+              },
+              {
+                text: "How do you know Paul didn't invent Christianity?",
+                scoreDelta: -10,
+                heartDelta: -1,
+                tag: "Deflecting the Question",
+                feedback: "Why this falls short: Answering a question about the Quran by attacking Paul avoids giving the visitor the solid evidence they asked for."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        trollId: "media_maya",
+        name: "HeadlineMaya",
+        worldview: "Skeptical & Media-Influenced",
+        difficulty: "Level 3 • Social Misconceptions & Ethics",
+        avatar: "📰",
+        summary: "Raises sharp questions about women's rights in Islam, hijab, and media stereotypes about violence.",
+        intro: "HeadlineMaya joined the chat: 'I'll be honest—everything I see on the news makes Islam look oppressive to women and intolerant.'",
+        rounds: [
+          {
+            id: 1,
+            trollMessage: "Let's not sugarcoat it: why does Islam force women to cover up in hijab while men can wear whatever they want? Isn't that oppressing women?",
+            trapType: "Double-Standard & Framing Trap",
+            jasmineTip: "Jasmine whispers: 'Correct two myths gently: First, modesty (Hijab) applies to BOTH men and women in Islam (men must lower their gaze and cover modestly too). Second, true empowerment means a woman's dignity isn't judged by displaying her body.'",
+            jinnProof: "Jinn whispers (Quranic Balance): 'Quran 24:30-31 commands believing MEN first to lower their gaze and guard their modesty, before addressing believing women. And in Islam, compulsion in religion is forbidden (2:256).'",
+            options: [
+              {
+                text: "Actually, Western culture oppresses women by turning their bodies into billboards to sell products!",
+                scoreDelta: -5,
+                heartDelta: 0,
+                tag: "Defensive Counter-Attack",
+                feedback: "Why this falls short: Attacking her culture immediately puts her on the defensive. Explain the beauty and symmetry of Islamic modesty first."
+              },
+              {
+                text: "That's a common misconception! In the Quran, modesty is commanded for men first—to lower their gaze and dress modestly—and then for women. For a Muslim woman, hijab isn't oppression; it's liberation from being judged by appearance, so she is valued for her mind and character.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Clarifying & Empowering",
+                feedback: "Why it's the best approach: You highlighted mutual responsibility (men first!) and reframed modesty as dignity and empowerment rather than restriction."
+              },
+              {
+                text: "Women have to wear it because men can't control themselves otherwise.",
+                scoreDelta: -15,
+                heartDelta: -1,
+                tag: "Harmful Stereotype",
+                feedback: "Why this falls short: Blaming women for men's self-control contradicts Islam, where men are strictly accountable for lowering their gaze regardless of what anyone wears."
+              }
+            ]
+          },
+          {
+            id: 2,
+            trollMessage: "Okay, I didn't know the Quran tells men to lower their gaze first. What about the news headlines claiming Islam spread by the sword and teaches violence?",
+            trapType: "Cherry-Picked Verse / Media Bias Trap",
+            jasmineTip: "Jasmine whispers: 'Explain historical context! Islam allows self-defense when attacked (just like any nation), while strictly forbidding harming civilians, trees, or forcing conversions.'",
+            jinnProof: "Jinn whispers (Historical & Quranic Proof): 'Quran 2:190 — \"Fight in the way of Allah those who fight you, but do not transgress. Indeed, Allah does not like transgressors.\" Also, Indonesia has the world's largest Muslim population, yet no Muslim army ever invaded it!'",
+            options: [
+              {
+                text: "In Islam, fighting is strictly permitted only in self-defense against aggression—never to force anyone to convert, because Quran 2:256 states 'There is no compulsion in religion.' In fact, the largest Muslim country today, Indonesia, embraced Islam peacefully through trade and character.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Context & Historical Fact",
+                feedback: "Why it's the best approach: Pairing the clear Quranic rule against compulsion with the real-world historical example of Indonesia dismantles the 'spread by the sword' myth effortlessly."
+              },
+              {
+                text: "The media always lies about Muslims, you shouldn't believe anything you watch.",
+                scoreDelta: -5,
+                heartDelta: 0,
+                tag: "Dismissive",
+                feedback: "Why this falls short: Simply blaming 'the media' doesn't give her positive evidence of what Islam actually teaches about peace and justice."
+              },
+              {
+                text: "Well, other religions have had violent histories too.",
+                scoreDelta: 0,
+                heartDelta: 0,
+                tag: "Whataboutism",
+                feedback: "Why this is weak: Pointing fingers at others doesn't clarify Islamic ethics. Always stand confidently on Islam's own clear principles."
+              }
+            ]
+          },
+          {
+            id: 3,
+            trollMessage: "That example about Indonesia is actually really interesting. One last thing: in Islam, can women own property, work, or choose who they marry?",
+            trapType: "Historical Ignorance / Rights Inquiry",
+            jasmineTip: "Jasmine whispers: 'Share the empowering historical facts! Over 1,400 years ago, Islam granted women independent property rights, inheritance, education, and full consent in marriage—centuries before modern Europe.'",
+            jinnProof: "Jinn whispers (Prophetic Example): 'The very first Muslim, Khadijah (may Allah be pleased with her), was a respected, independent businesswoman in Mecca, and the Prophet (peace be upon him) annulled marriages forced without a woman's consent.'",
+            options: [
+              {
+                text: "Yes! Over 1,400 years ago, Islam gave women the independent right to own property, earn and keep their own wealth, seek education, and reject any marriage proposal they don't consent to. Even the Prophet's own wife Khadijah was a prominent businesswoman.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Historical & Authentic",
+                feedback: "Why it's the best approach: Concrete historical facts and the example of Khadijah (may Allah be pleased with her) replace media stereotypes with authentic Islamic reality."
+              },
+              {
+                text: "Women can work, though their main place is really just staying home.",
+                scoreDelta: -10,
+                heartDelta: -1,
+                tag: "Cultural Bias",
+                feedback: "Why this falls short: Mixing personal cultural preferences with Islamic law obscures the full legal and financial rights Allah granted women."
+              },
+              {
+                text: "Yes, Islam gives women every right.",
+                scoreDelta: 5,
+                heartDelta: 0,
+                tag: "Too Brief",
+                feedback: "Why this is incomplete: A simple 'yes' misses a golden opportunity to share inspiring historical details that truly open minds."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        trollId: "agnostic_alex",
+        name: "ChillAlex_42",
+        worldview: "Agnostic / Spiritual-but-Not-Religious",
+        difficulty: "Level 4 • Meaning, Gratitude & Surrender",
+        avatar: "🌌",
+        summary: "Believes in 'some higher energy' and being a good person, but doubts organized religion or accountability.",
+        intro: "ChillAlex_42 joined the chat: 'Hey! I feel like there's some higher power out there, I just don't get why we need organized religion.'",
+        rounds: [
+          {
+            id: 1,
+            trollMessage: "Look, I'm spiritual—I meditate in nature, I don't hurt anyone, and I'm a decent person. Why isn't just 'being good' enough without following a religion?",
+            trapType: "Self-Defined Morality Trap",
+            jasmineTip: "Jasmine whispers: 'Validate his desire to be a good, peaceful person! Then ask: If someone feeds the hungry and helps neighbors, yet completely ignores the very One who gave them life, eyesight, and breath—is that true gratitude?'",
+            jinnProof: "Jinn whispers (Gratitude & Rights): 'Goodness has two dimensions: fulfilling the rights of people, and fulfilling the rights of our Creator. If a child is kind to neighbors but never speaks to or thanks their loving parents, something essential is missing.'",
+            options: [
+              {
+                text: "Being kind to people is wonderful, and Islam deeply values it. Yet goodness has two parts: being good to creation, and being grateful to the Creator who gave us every breath and heartbeat. Religion is simply how we thank and connect with God the way He loves.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Affirming & Deep",
+                feedback: "Why it's the best approach: You affirmed his good intentions while gently showing that gratitude to the Giver of life is the foundation of true goodness."
+              },
+              {
+                text: "Good deeds without faith are completely worthless and won't save you.",
+                scoreDelta: -15,
+                heartDelta: -1,
+                tag: "Harsh & Alienating",
+                feedback: "Why this falls short: Speaking harshly to a gentle, open-minded seeker pushes them away from exploring Islam further."
+              },
+              {
+                text: "Because without rules, society would fall apart into chaos.",
+                scoreDelta: 0,
+                heartDelta: 0,
+                tag: "Sociological Only",
+                feedback: "Why this is incomplete: Social order is a valid benefit, but spiritual seekers care most about personal meaning and relationship with the Divine."
+              }
+            ]
+          },
+          {
+            id: 2,
+            trollMessage: "I like the idea of gratitude. Still, whenever people organize religion, it seems to create division and ego. Why not just keep spirituality purely personal?",
+            trapType: "Anti-Community / Individualism Trap",
+            jasmineTip: "Jasmine whispers: 'Show how authentic Islamic community dissolves ego rather than feeding it—like standing shoulder-to-shoulder in prayer where a king and a laborer stand as equals.'",
+            jinnProof: "Jinn whispers (Unity & Humility): 'In Salah and Hajj, millions of every race and wealth level wear simple garments and bow together to One Creator—erasing racial and class pride.'",
+            options: [
+              {
+                text: "Human ego can corrupt anything, even 'personal spirituality.' True Islamic practice actually crushes ego: five times a day, rich and poor stand shoulder-to-shoulder, bowing their foreheads to the ground together in equality before One Creator.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Vivid & Inspiring",
+                feedback: "Why it's the best approach: Painting the picture of shoulder-to-shoulder equality in prayer directly answers his fear of religious ego."
+              },
+              {
+                text: "You can't practice Islam alone—community is mandatory.",
+                scoreDelta: -5,
+                heartDelta: 0,
+                tag: "Too Rigid",
+                feedback: "Why this falls short: Leading with obligation rather than spiritual beauty feels heavy to an agnostic seeker."
+              },
+              {
+                text: "True Islam has zero divisions anywhere in the world.",
+                scoreDelta: -10,
+                heartDelta: -1,
+                tag: "Unrealistic Claim",
+                feedback: "Why this falls short: Claiming Muslims never have disagreements sounds naive; distinguish between pure Islamic teachings and human flaws."
+              }
+            ]
+          },
+          {
+            id: 3,
+            trollMessage: "Standing shoulder-to-shoulder as equals actually sounds pretty humbling. If someone wanted to explore Islam slowly without pressure, where would they even start?",
+            trapType: "Sincere Opening (Not a Trap!)",
+            jasmineTip: "Jasmine whispers: 'Alhamdulillah! His heart is open. Keep it simple, warm, and pressure-free: invite him to read a translation of the Quran with an open heart and ask the Creator directly for guidance.'",
+            jinnProof: "Jinn whispers (Prophetic Guidance): 'The best invitation is simple: reflect on the Quran (starting with Surah Al-Fatiha) and make a sincere, direct prayer to the Creator: \"O Maker of the heavens and earth, guide me to the truth.\"'",
+            options: [
+              {
+                text: "No pressure at all! A great first step is simply reading a clear English translation of the Quran—starting with its short opening chapter, Al-Fatiha—and asking the Creator directly in your own words to guide you to what is true.",
+                scoreDelta: 25,
+                heartDelta: 0,
+                tag: "Best Approach • Gentle Invitation",
+                feedback: "Why it's the best approach: Mashallah! You respected his pace, pointed him straight to the Quran, and encouraged direct connection with Allah."
+              },
+              {
+                text: "You should take your Shahada right now before it's too late!",
+                scoreDelta: -10,
+                heartDelta: -1,
+                tag: "Rushing the Seeker",
+                feedback: "Why this falls short: When someone explicitly asks to explore slowly without pressure, pushing for an immediate conversion creates anxiety."
+              },
+              {
+                text: "Here's a list of 20 thick books on Islamic jurisprudence to read first.",
+                scoreDelta: -5,
+                heartDelta: 0,
+                tag: "Overwhelming",
+                feedback: "Why this falls short: Keep the doorway simple and focused on the Creator and the Quran before diving into advanced legal details."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // GAME STATE
+    // ==========================================
+    let currentScenarioIndex = 0;
+    let currentScenario = dawahScenarios[0];
+    let currentRoundIndex = 0;
+    let score = 0;
+    let hearts = 3;
+    let jinnUsesLeft = 3;
+    let roundAnswered = false;
+    let completedScenarios = {}; // { trollId: bestScore }
+
+    // DOM References
+    const lobbyScreen = document.getElementById("lobbyScreen");
+    const endScreen = document.getElementById("endScreen");
+    const trollGrid = document.getElementById("trollGrid");
+    const chatWindow = document.getElementById("chatWindow");
+    const typingIndicator = document.getElementById("typingIndicator");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const heartsDisplay = document.getElementById("heartsDisplay");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const roundDisplay = document.getElementById("roundDisplay");
+    const activeModuleBadge = document.getElementById("activeModuleBadge");
+    const trollAvatar = document.getElementById("trollAvatar");
+    const trollName = document.getElementById("trollName");
+    const trollWorldview = document.getElementById("trollWorldview");
+    const jasmineBox = document.getElementById("jasmineBox");
+    const jinnBox = document.getElementById("jinnBox");
+    const jasmineBtn = document.getElementById("jasmineBtn");
+    const jinnBtn = document.getElementById("jinnBtn");
+    const jinnCount = document.getElementById("jinnCount");
+
+    function renderLobby() {
+      trollGrid.innerHTML = "";
+      dawahScenarios.forEach((sc, index) => {
+        const maxPts = sc.rounds.length * 25;
+        const best = completedScenarios[sc.trollId];
+        const card = document.createElement("div");
+        card.className = "troll-card";
+        card.onclick = () => selectScenario(index);
+
+        card.innerHTML = `
+          <div>
+            <div class="troll-card-header">
+              <div class="troll-card-avatar">${sc.avatar}</div>
+              <div>
+                <h3>${sc.name}</h3>
+                <div class="worldview-tag">${sc.worldview}</div>
+              </div>
+            </div>
+            <p style="margin-top: 10px;">${sc.summary}</p>
+          </div>
+          <div class="troll-card-footer">
+            <span>${sc.difficulty} (${sc.rounds.length} Rounds)</span>
+            ${
+              best !== undefined
+                ? `<span class="completed-pill">Best: ${best}/${maxPts}</span>`
+                : `<span>Start →</span>`
+            }
+          </div>
+        `;
+        trollGrid.appendChild(card);
+      });
+    }
+
+    function openLobby() {
+      endScreen.style.display = "none";
+      renderLobby();
+      lobbyScreen.style.display = "flex";
+    }
+
+    function selectScenario(index) {
+      currentScenarioIndex = index;
+      currentScenario = dawahScenarios[index];
+      lobbyScreen.style.display = "none";
+      endScreen.style.display = "none";
+      resetState();
+      addSystemMessage(currentScenario.intro, "");
+      loadRound();
+    }
+
+    function restartCurrentScenario() {
+      selectScenario(currentScenarioIndex);
+    }
+
+    function resetState() {
+      currentRoundIndex = 0;
+      score = 0;
+      hearts = 3;
+      jinnUsesLeft = 3;
+      roundAnswered = false;
+
+      // Update visitor header details
+      activeModuleBadge.textContent = `Visitor ${currentScenarioIndex + 1} of ${dawahScenarios.length}`;
+      trollAvatar.textContent = currentScenario.avatar;
+      trollName.textContent = currentScenario.name;
+      trollWorldview.textContent = `Worldview: ${currentScenario.worldview}`;
+      typingIndicator.textContent = `${currentScenario.name} is typing...`;
+
+      // Clear previous messages
+      const msgs = chatWindow.querySelectorAll(".msg");
+      msgs.forEach(m => m.remove());
+
+      updateHUD();
+    }
+
+    function updateHUD() {
+      heartsDisplay.textContent = hearts > 0 ? "❤️".repeat(hearts) + "🖤".repeat(3 - hearts) : "🖤🖤🖤";
+      scoreDisplay.textContent = score;
+      roundDisplay.textContent = `Round ${Math.min(currentRoundIndex + 1, currentScenario.rounds.length)} / ${currentScenario.rounds.length}`;
+      jinnCount.textContent = jinnUsesLeft;
+      jinnBtn.disabled = jinnUsesLeft <= 0 || roundAnswered;
+      jasmineBtn.disabled = roundAnswered;
+    }
+
+    function loadRound() {
+      roundAnswered = false;
+      jasmineBox.style.display = "none";
+      jinnBox.style.display = "none";
+      optionsContainer.innerHTML = "";
+      updateHUD();
+
+      const round = currentScenario.rounds[currentRoundIndex];
+
+      typingIndicator.style.display = "block";
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+
+      setTimeout(() => {
+        typingIndicator.style.display = "none";
+        addChatMessage(currentScenario.name, round.trollMessage, "troll");
+        renderOptions(round);
+      }, 600);
+    }
+
+    function renderOptions(round) {
+      optionsContainer.innerHTML = "";
+      round.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${idx + 1}. "${opt.text}"`;
+        btn.onclick = () => selectOption(opt);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(option) {
+      if (roundAnswered) return;
+      roundAnswered = true;
+
+      const allBtns = optionsContainer.querySelectorAll("button");
+      allBtns.forEach(b => (b.disabled = true));
+      jasmineBtn.disabled = true;
+      jinnBtn.disabled = true;
+
+      addChatMessage("Aladdin (You)", option.text, "aladdin");
+
+      score = Math.max(0, score + option.scoreDelta);
+      hearts = Math.max(0, Math.min(3, hearts + option.heartDelta));
+      updateHUD();
+
+      const statusClass = option.scoreDelta >= 20 ? "good" : option.scoreDelta < 0 ? "bad" : "";
+      const deltaText = option.scoreDelta >= 0 ? `+${option.scoreDelta} Wisdom` : `${option.scoreDelta} Wisdom`;
+      addSystemMessage(`<strong>[${option.tag} • ${deltaText}]</strong><br>${option.feedback}`, statusClass);
+
+      setTimeout(() => {
+        if (hearts <= 0) {
+          endGame(false);
+        } else if (currentRoundIndex + 1 >= currentScenario.rounds.length) {
+          endGame(true);
+        } else {
+          const nextBtn = document.createElement("button");
+          nextBtn.className = "next-btn";
+          nextBtn.textContent = "Continue Dialogue →";
+          nextBtn.onclick = () => {
+            currentRoundIndex++;
+            loadRound();
+          };
+          optionsContainer.innerHTML = "";
+          optionsContainer.appendChild(nextBtn);
+        }
+      }, 450);
+    }
+
+    function toggleJasmine() {
+      const round = currentScenario.rounds[currentRoundIndex];
+      if (jasmineBox.style.display === "block") {
+        jasmineBox.style.display = "none";
+      } else {
+        jasmineBox.innerHTML = `<strong>🔍 Trap Detected: ${round.trapType}</strong><br>${round.jasmineTip}`;
+        jasmineBox.style.display = "block";
+      }
+    }
+
+    function summonJinn() {
+      if (jinnUsesLeft <= 0 || roundAnswered) return;
+      const round = currentScenario.rounds[currentRoundIndex];
+      if (jinnBox.style.display === "block") return;
+
+      jinnUsesLeft--;
+      updateHUD();
+      jinnBox.innerHTML = `<strong>🧞‍♂️ Jinn's Knowledge Card:</strong><br>${round.jinnProof}`;
+      jinnBox.style.display = "block";
+    }
+
+    function addChatMessage(sender, text, type) {
+      const div = document.createElement("div");
+      div.className = `msg msg-${type}`;
+      div.innerHTML = `<span class="msg-sender">${sender}</span>${text}`;
+      chatWindow.insertBefore(div, typingIndicator);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function addSystemMessage(html, statusClass) {
+      const div = document.createElement("div");
+      div.className = `msg msg-system ${statusClass}`;
+      div.innerHTML = html;
+      chatWindow.insertBefore(div, typingIndicator);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function endGame(survived) {
+      const maxScore = currentScenario.rounds.length * 25;
+      if (survived) {
+        const prevBest = completedScenarios[currentScenario.trollId] ?? 0;
+        completedScenarios[currentScenario.trollId] = Math.max(prevBest, score);
+      }
+
+      endScreen.style.display = "flex";
+      document.getElementById("finalScore").textContent = `${score} / ${maxScore}`;
+      document.getElementById("finalHearts").textContent = `${hearts} / 3`;
+
+      if (!survived) {
+        document.getElementById("endEmoji").textContent = "💔";
+        document.getElementById("endTitle").textContent = "Chat Ended — Composure Lost";
+        document.getElementById("endMessage").textContent =
+          `${currentScenario.name} baited you into losing patience and closed the chat window. Remember Quran 16:125: invite to the way of your Lord with wisdom and good instruction. Try again!`;
+      } else if (score >= maxScore * 0.8) {
+        document.getElementById("endEmoji").textContent = "🏆";
+        document.getElementById("endTitle").textContent = "Mashallah! Masterful Dawah";
+        document.getElementById("endMessage").textContent =
+          `${currentScenario.name} paused to reflect deeply on your analogies and calm demeanor. You avoided every trap and left the door to Islam wide open!`;
+      } else {
+        document.getElementById("endEmoji").textContent = "🌟";
+        document.getElementById("endTitle").textContent = "Good Effort, Novice Daee!";
+        document.getElementById("endMessage").textContent =
+          "You completed the dialogue with composure intact! Replay this visitor or try another worldview to sharpen your responses.";
+      }
+    }
+
+    // Initialize Lobby on Load
+    renderLobby();
+  </script>
+</body>
+</html>
