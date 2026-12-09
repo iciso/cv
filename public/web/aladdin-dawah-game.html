@@ -87,7 +87,7 @@
     .stats {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 0.88rem;
       font-weight: 600;
     }
@@ -386,11 +386,11 @@
       color: white;
     }
 
-    /* Overlay Screens (Lobby & End) */
+    /* Overlay Screens (Welcome Splash, Lobby & End) */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(11, 17, 32, 0.95);
+      background: rgba(11, 17, 32, 0.96);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -421,16 +421,72 @@
       color: #cbd5e1;
       font-size: 0.92rem;
       line-height: 1.55;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* Splash Screen Specific Styles */
+    .role-banner {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #ecfdf5;
+    }
+
+    .role-banner strong {
+      color: #34d399;
+      font-size: 0.96rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .steps-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .step-item {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .step-num {
+      background: var(--emerald);
+      color: #022c22;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      margin-top: 1px;
     }
 
     .cast-strip {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
-      font-size: 0.8rem;
+      margin-bottom: 16px;
+      font-size: 0.79rem;
       color: var(--text-muted);
     }
 
@@ -445,7 +501,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 12px;
-      margin: 16px 0 8px;
+      margin: 14px 0 16px;
       text-align: left;
     }
 
@@ -548,8 +604,8 @@
       font-weight: 600;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 20px;
-      font-size: 0.9rem;
+      padding: 10px 20px;
+      font-size: 0.88rem;
       cursor: pointer;
       width: 100%;
       margin-top: 8px;
@@ -585,29 +641,71 @@
 </head>
 <body>
 
-  <!-- Lobby / Scenario Selection Screen -->
-  <div class="overlay" id="lobbyScreen">
+  <!-- STEP 1: Clear Welcome & How-to-Play Splash Screen -->
+  <div class="overlay" id="welcomeSplash">
+    <div class="modal-card" style="max-width: 610px;">
+      <div style="font-size: 2rem; margin-bottom: 6px;">🕌 💬</div>
+      <h2>Welcome to the BCDC Online Dawah Simulator</h2>
+      <p style="margin-bottom: 10px;">
+        A safe, interactive training room where you practice answering tough questions about Islam with wisdom and calm character (<em>Quran 16:125</em>).
+      </p>
+
+      <div class="role-banner">
+        <strong>🎯 Who Plays Which Role?</strong>
+        • <strong>YOU play "Aladdin" (The Muslim Daee):</strong> You are the online chat host answering questions.<br>
+        • <strong>THE COMPUTER plays the Non-Muslim Visitor:</strong> You do <em>not</em> play the Non-Muslim. The simulator automatically sends realistic questions, doubts, and debate traps from different worldviews for you to respond to.
+      </div>
+
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Pick a Practice Partner:</strong> Choose one of 4 simulated non-Muslim chat guests (an Atheist, a Christian, a Media-Influenced Skeptic, or an Agnostic).
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Read Their Question &amp; Consult Your Team:</strong> Before replying, you can tap <strong>👸 Ask Jasmine</strong> (to spot hidden traps) or <strong>🧞‍♂️ Summon Jinn</strong> (for Quranic &amp; rational proofs).
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Choose the Wisest Reply:</strong> Pick one of 3 response options. Calm, empathetic answers earn <strong>Wisdom Points</strong>, while angry or harsh replies cost <strong>Composure Hearts (❤️❤️❤️)</strong>. After every turn, Jasmine explains <em>why</em> your choice worked or fell short.
+          </div>
+        </div>
+      </div>
+
+      <button class="primary-cta" onclick="enterLobbyFromSplash()">I Understand — Choose a Chat Guest →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Lobby / Scenario Selection Screen -->
+  <div class="overlay" id="lobbyScreen" style="display: none;">
     <div class="modal-card">
-      <div style="font-size: 2.1rem; margin-bottom: 6px;">🕌 💬</div>
-      <h2>Aladdin: Online Dawah Simulator</h2>
+      <div style="font-size: 1.9rem; margin-bottom: 6px;">💬</div>
+      <h2>Choose a Simulated Chat Guest</h2>
       <p>
-        Choose a chat visitor below to practice calm, wisdom-centered Dawah (<em>Quran 16:125</em>).
-        Spot hidden logical &amp; emotional traps with <strong>Jasmine</strong>, and summon rational/scriptural proofs with <strong>The Jinn</strong>.
+        You are <strong>Aladdin (Online Daee)</strong>. Select which non-Muslim guest's questions you want to practice answering today:
       </p>
 
       <div class="cast-strip">
-        <span>👳‍♂️ <strong>Aladdin:</strong> Online Daee (You)</span>
-        <span>👸 <strong>Jasmine:</strong> Trap Detector &amp; Advisor</span>
-        <span>🧞‍♂️ <strong>The Jinn:</strong> Proof Lifeline (3 per chat)</span>
+        <span>👳‍♂️ <strong>You:</strong> Muslim Daee</span>
+        <span>🤖 <strong>Computer:</strong> Non-Muslim Guest</span>
+        <span>👸 <strong>Jasmine:</strong> Trap Advisor</span>
+        <span>🧞‍♂️ <strong>Jinn:</strong> Proof Cards (3x)</span>
       </div>
 
       <div class="troll-grid" id="trollGrid">
         <!-- Scenario cards injected via JS -->
       </div>
+
+      <button class="secondary-cta" onclick="openHowToPlay()">ℹ️ Review How to Play &amp; Roles</button>
     </div>
   </div>
 
-  <!-- Game Over / Victory Screen -->
+  <!-- STEP 3: Game Over / Victory Screen -->
   <div class="overlay" id="endScreen" style="display: none;">
     <div class="modal-card" style="max-width: 520px;">
       <div id="endEmoji" style="font-size: 2.5rem; margin-bottom: 8px;">🏆</div>
@@ -625,8 +723,8 @@
         </div>
       </div>
 
-      <button class="primary-cta" onclick="restartCurrentScenario()">Replay This Visitor (Practice Mastery)</button>
-      <button class="secondary-cta" onclick="openLobby()">Choose Another Visitor / Faith</button>
+      <button class="primary-cta" onclick="restartCurrentScenario()">Replay This Guest (Practice Mastery)</button>
+      <button class="secondary-cta" onclick="openLobby()">Choose Another Chat Guest</button>
     </div>
   </div>
 
@@ -635,40 +733,41 @@
     <div class="top-bar">
       <div class="brand">
         <h1>BCDC Dawah Trainer</h1>
-        <span id="activeModuleBadge">Module 1 of 4</span>
+        <span id="activeModuleBadge">Guest 1 of 4</span>
       </div>
       <div class="stats">
-        <div class="stat-badge" title="Composure (Lives)">
+        <div class="stat-badge" title="Your Composure (Hearts)">
           <span id="heartsDisplay">❤️❤️❤️</span>
         </div>
-        <div class="stat-badge" title="Dawah Wisdom Score">
+        <div class="stat-badge" title="Your Dawah Wisdom Score">
           <span>✨ Wisdom: <strong id="scoreDisplay">0</strong></span>
         </div>
-        <button class="switch-btn" onclick="openLobby()" title="Switch Visitor">⇄ Visitors</button>
+        <button class="switch-btn" onclick="openHowToPlay()" title="How to Play">? Help</button>
+        <button class="switch-btn" onclick="openLobby()" title="Switch Chat Guest">⇄ Guests</button>
       </div>
     </div>
 
     <div class="visitor-bar">
       <div class="visitor-info">
-        <div class="visitor-avatar" id="trollAvatar">😈</div>
+        <div class="visitor-avatar" id="trollAvatar">🔬</div>
         <div>
-          <strong id="trollName">SkepticSam99</strong>
+          <strong id="trollName">SkepticSam99</strong> <span style="font-size: 0.72rem; color: #94a3b8;">(Simulated Guest)</span>
           <div style="font-size: 0.75rem; color: #94a3b8;" id="trollWorldview">Worldview: Materialist Atheist</div>
         </div>
       </div>
-      <div class="round-pill" id="roundDisplay">Round 1 / 6</div>
+      <div class="round-pill" id="roundDisplay">Question 1 / 6</div>
     </div>
 
     <div class="chat-window" id="chatWindow">
-      <div class="typing-indicator" id="typingIndicator">Visitor is typing...</div>
+      <div class="typing-indicator" id="typingIndicator">Guest is typing...</div>
     </div>
 
     <div class="advisor-panel">
       <div class="advisor-controls">
-        <span style="font-size: 0.78rem; color: #94a3b8; font-weight: 600;">Dawah Team Support:</span>
+        <span style="font-size: 0.78rem; color: #94a3b8; font-weight: 600;">Your Daee Support Team:</span>
         <div class="advisor-btns">
           <button class="helper-btn btn-jasmine" id="jasmineBtn" onclick="toggleJasmine()">
-            👸 Ask Jasmine (Trap Detector)
+            👸 Ask Jasmine (Spot the Trap)
           </button>
           <button class="helper-btn btn-jinn" id="jinnBtn" onclick="summonJinn()">
             🧞‍♂️ Summon Jinn Proof (<span id="jinnCount">3</span> left)
@@ -680,7 +779,7 @@
     </div>
 
     <div class="options-panel" id="optionsPanel">
-      <div class="options-label">Choose Aladdin's Reply:</div>
+      <div class="options-label">Your Role (Aladdin) — Choose Your Reply to the Guest:</div>
       <div id="optionsContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
   </div>
@@ -696,8 +795,8 @@
         worldview: "Materialist Atheist",
         difficulty: "Level 1 • Foundations & Logic",
         avatar: "🔬",
-        summary: "Challenges the unseen Creator, problem of evil, destiny vs. free will, and the purpose of worship.",
-        intro: "SkepticSam99 joined the chat: 'Let's see if you actually have logical answers or just blind dogma.'",
+        summary: "Asks: 'Why can't we measure God in a lab? Why is there suffering? Do we have free will?'",
+        intro: "Simulated Guest SkepticSam99 joined the chat: 'Let's see if you actually have logical answers or just blind dogma.'",
         rounds: [
           {
             id: 1,
@@ -711,7 +810,7 @@
                 scoreDelta: -15,
                 heartDelta: -1,
                 tag: "Emotional Bait Taken",
-                feedback: "Why this falls short: You took the emotional bait. Trolls use mockery to make a Daee lose composure. Always look past the sarcasm to address the underlying assumption."
+                feedback: "Why this falls short: You took the emotional bait. Provocative guests use mockery to make a Daee lose composure. Always look past the sarcasm to address the underlying assumption."
               },
               {
                 text: "You just have to open your heart and have blind faith. Not everything needs logic.",
@@ -884,11 +983,11 @@
       {
         trollId: "christian_caleb",
         name: "PastorCaleb_Debates",
-        worldview: "Trinitarian Christian Polemicist",
+        worldview: "Trinitarian Christian",
         difficulty: "Level 2 • Comparative Scripture & Tawheed",
         avatar: "✝️",
-        summary: "Uses common missionary arguments on the Trinity, crucifixion/atonement, and the preservation of scripture.",
-        intro: "PastorCaleb_Debates entered the room: 'Peace! I respect Muslims, but without Jesus dying for your sins, how can a holy God forgive you?'",
+        summary: "Asks: 'How can God forgive sin without blood sacrifice? Why deny Jesus is divine? Why Muhammad?'",
+        intro: "Simulated Guest PastorCaleb_Debates joined the chat: 'Peace! I respect Muslims, but without Jesus dying for your sins, how can a holy God forgive you?'",
         rounds: [
           {
             id: 1,
@@ -1015,11 +1114,11 @@
       {
         trollId: "media_maya",
         name: "HeadlineMaya",
-        worldview: "Skeptical & Media-Influenced",
+        worldview: "Media-Influenced Skeptic",
         difficulty: "Level 3 • Social Misconceptions & Ethics",
         avatar: "📰",
-        summary: "Raises sharp questions about women's rights in Islam, hijab, and media stereotypes about violence.",
-        intro: "HeadlineMaya joined the chat: 'I'll be honest—everything I see on the news makes Islam look oppressive to women and intolerant.'",
+        summary: "Asks: 'Isn't hijab oppressive? Didn't Islam spread by the sword? Can Muslim women work or own property?'",
+        intro: "Simulated Guest HeadlineMaya joined the chat: 'I'll be honest—everything I see on the news makes Islam look oppressive to women and intolerant.'",
         rounds: [
           {
             id: 1,
@@ -1116,11 +1215,11 @@
       {
         trollId: "agnostic_alex",
         name: "ChillAlex_42",
-        worldview: "Agnostic / Spiritual-but-Not-Religious",
+        worldview: "Agnostic / Spiritual Seeker",
         difficulty: "Level 4 • Meaning, Gratitude & Surrender",
         avatar: "🌌",
-        summary: "Believes in 'some higher energy' and being a good person, but doubts organized religion or accountability.",
-        intro: "ChillAlex_42 joined the chat: 'Hey! I feel like there's some higher power out there, I just don't get why we need organized religion.'",
+        summary: "Asks: 'Why isn't just being a good person enough? Why organized religion? Where would someone start?'",
+        intro: "Simulated Guest ChillAlex_42 joined the chat: 'Hey! I feel like there's some higher power out there, I just don't get why we need organized religion.'",
         rounds: [
           {
             id: 1,
@@ -1229,6 +1328,7 @@
     let completedScenarios = {}; // { trollId: bestScore }
 
     // DOM References
+    const welcomeSplash = document.getElementById("welcomeSplash");
     const lobbyScreen = document.getElementById("lobbyScreen");
     const endScreen = document.getElementById("endScreen");
     const trollGrid = document.getElementById("trollGrid");
@@ -1248,6 +1348,17 @@
     const jinnBtn = document.getElementById("jinnBtn");
     const jinnCount = document.getElementById("jinnCount");
 
+    function openHowToPlay() {
+      lobbyScreen.style.display = "none";
+      endScreen.style.display = "none";
+      welcomeSplash.style.display = "flex";
+    }
+
+    function enterLobbyFromSplash() {
+      welcomeSplash.style.display = "none";
+      openLobby();
+    }
+
     function renderLobby() {
       trollGrid.innerHTML = "";
       dawahScenarios.forEach((sc, index) => {
@@ -1263,17 +1374,17 @@
               <div class="troll-card-avatar">${sc.avatar}</div>
               <div>
                 <h3>${sc.name}</h3>
-                <div class="worldview-tag">${sc.worldview}</div>
+                <div class="worldview-tag">Simulated Guest • ${sc.worldview}</div>
               </div>
             </div>
             <p style="margin-top: 10px;">${sc.summary}</p>
           </div>
           <div class="troll-card-footer">
-            <span>${sc.difficulty} (${sc.rounds.length} Rounds)</span>
+            <span>${sc.difficulty} (${sc.rounds.length} Questions)</span>
             ${
               best !== undefined
                 ? `<span class="completed-pill">Best: ${best}/${maxPts}</span>`
-                : `<span>Start →</span>`
+                : `<span>Reply as Daee →</span>`
             }
           </div>
         `;
@@ -1282,6 +1393,7 @@
     }
 
     function openLobby() {
+      welcomeSplash.style.display = "none";
       endScreen.style.display = "none";
       renderLobby();
       lobbyScreen.style.display = "flex";
@@ -1290,6 +1402,7 @@
     function selectScenario(index) {
       currentScenarioIndex = index;
       currentScenario = dawahScenarios[index];
+      welcomeSplash.style.display = "none";
       lobbyScreen.style.display = "none";
       endScreen.style.display = "none";
       resetState();
@@ -1309,11 +1422,11 @@
       roundAnswered = false;
 
       // Update visitor header details
-      activeModuleBadge.textContent = `Visitor ${currentScenarioIndex + 1} of ${dawahScenarios.length}`;
+      activeModuleBadge.textContent = `Guest ${currentScenarioIndex + 1} of ${dawahScenarios.length}`;
       trollAvatar.textContent = currentScenario.avatar;
       trollName.textContent = currentScenario.name;
       trollWorldview.textContent = `Worldview: ${currentScenario.worldview}`;
-      typingIndicator.textContent = `${currentScenario.name} is typing...`;
+      typingIndicator.textContent = `${currentScenario.name} is typing a question...`;
 
       // Clear previous messages
       const msgs = chatWindow.querySelectorAll(".msg");
@@ -1325,7 +1438,7 @@
     function updateHUD() {
       heartsDisplay.textContent = hearts > 0 ? "❤️".repeat(hearts) + "🖤".repeat(3 - hearts) : "🖤🖤🖤";
       scoreDisplay.textContent = score;
-      roundDisplay.textContent = `Round ${Math.min(currentRoundIndex + 1, currentScenario.rounds.length)} / ${currentScenario.rounds.length}`;
+      roundDisplay.textContent = `Question ${Math.min(currentRoundIndex + 1, currentScenario.rounds.length)} / ${currentScenario.rounds.length}`;
       jinnCount.textContent = jinnUsesLeft;
       jinnBtn.disabled = jinnUsesLeft <= 0 || roundAnswered;
       jasmineBtn.disabled = roundAnswered;
@@ -1345,7 +1458,7 @@
 
       setTimeout(() => {
         typingIndicator.style.display = "none";
-        addChatMessage(currentScenario.name, round.trollMessage, "troll");
+        addChatMessage(`${currentScenario.name} (Simulated Guest)`, round.trollMessage, "troll");
         renderOptions(round);
       }, 600);
     }
@@ -1370,7 +1483,7 @@
       jasmineBtn.disabled = true;
       jinnBtn.disabled = true;
 
-      addChatMessage("Aladdin (You)", option.text, "aladdin");
+      addChatMessage("Aladdin (You — Muslim Daee)", option.text, "aladdin");
 
       score = Math.max(0, score + option.scoreDelta);
       hearts = Math.max(0, Math.min(3, hearts + option.heartDelta));
@@ -1388,7 +1501,7 @@
         } else {
           const nextBtn = document.createElement("button");
           nextBtn.className = "next-btn";
-          nextBtn.textContent = "Continue Dialogue →";
+          nextBtn.textContent = "Next Question from Guest →";
           nextBtn.onclick = () => {
             currentRoundIndex++;
             loadRound();
@@ -1461,11 +1574,11 @@
         document.getElementById("endEmoji").textContent = "🌟";
         document.getElementById("endTitle").textContent = "Good Effort, Novice Daee!";
         document.getElementById("endMessage").textContent =
-          "You completed the dialogue with composure intact! Replay this visitor or try another worldview to sharpen your responses.";
+          "You completed the dialogue with composure intact! Replay this guest or try another worldview to sharpen your responses.";
       }
     }
 
-    // Initialize Lobby on Load
+    // Initialize Lobby data in background while Welcome Splash displays first
     renderLobby();
   </script>
 </body>
