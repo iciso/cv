@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>🕌 Dawah Quest · Meet & Chat</title>
+    <title>🕌 Dawah Quest 👩 Women's Hostel 🏩</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -23,181 +23,242 @@
             padding: 1rem;
         }
         .game-container {
-            max-width: 960px;
+            max-width: 980px;
             width: 100%;
-            background: rgba(255, 248, 235, 0.95);
+            background: rgba(255, 248, 235, 0.97);
             backdrop-filter: blur(4px);
-            border-radius: 36px;
-            padding: 1.5rem 2rem 2rem;
+            border-radius: 28px;
+            padding: 1.4rem 1.8rem 1.8rem;
             box-shadow: 0 25px 60px -10px rgba(0, 20, 30, 0.25);
-            border: 2px solid rgba(200, 170, 130, 0.3);
+            border: 2px solid rgba(200, 170, 130, 0.35);
         }
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.8rem;
             border-bottom: 3px solid #b8a080;
-            padding-bottom: 0.8rem;
-            margin-bottom: 1rem;
+            padding-bottom: 0.7rem;
+            margin-bottom: 0.9rem;
         }
         .header-left {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
+            gap: 1.2rem;
+            flex-wrap: wrap;
         }
         .header h1 {
             font-family: 'Amiri', serif;
-            font-size: 2.2rem;
+            font-size: 1.9rem;
             font-weight: 700;
             color: #2d1f0f;
         }
+        .header .subtitle {
+            font-size: 0.85rem;
+            color: #6a4f34;
+            font-weight: 700;
+            background: #ede3d6;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+        }
         .live-stats {
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
         .stat-badge {
             font-family: 'Comic Neue', cursive;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 700;
-            padding: 0.3rem 1rem;
+            padding: 0.28rem 0.9rem;
             border-radius: 60px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-            border: 1px solid rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.08);
         }
         .stat-badge.ali {
             background: #e8f5e9;
             color: #1a7a4a;
         }
-        .stat-badge.thief {
+        .stat-badge.Devil {
             background: #ffebee;
             color: #c0392b;
         }
         .header .hamburger {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             cursor: pointer;
             background: none;
             border: none;
             color: #5a3f2a;
             transition: 0.2s;
-            padding: 0 0.8rem;
+            padding: 0 0.6rem;
         }
         .header .hamburger:hover { transform: scale(1.1); color: #8a6a4a; }
 
         .board {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin: 0.5rem 0;
+            gap: 12px;
+            margin: 0.4rem 0;
         }
+
+        /* Hostel Room Cell */
         .cell {
-            background: #fcf6ed;
-            border-radius: 18px;
-            padding: 0.8rem 0.5rem;
+            background: linear-gradient(180deg, #fdf8f0 0%, #f5ebe0 100%);
+            border-radius: 12px 12px 8px 8px;
+            padding: 0;
             text-align: center;
-            border: 3px solid #dcc8b0;
-            min-height: 135px;
+            border: 2px solid #c4aa8a;
+            min-height: 148px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            transition: 0.15s;
+            transition: 0.18s;
             position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(60,40,20,0.08);
         }
-        .cell .name {
+        .cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #b8860b, #d4a84b, #b8860b);
+        }
+        .cell .room-number {
+            position: absolute;
+            top: 12px;
+            left: 8px;
+            font-size: 0.7rem;
             font-weight: 700;
-            font-size: 1.1rem;
-            color: #3d2b1a;
-            line-height: 1.2;
-            margin-bottom: 2px;
+            color: #8a6a4a;
+            background: #ede3d6;
+            padding: 1px 6px;
+            border-radius: 6px;
+        }
+        .cell .name-plate {
+            margin-top: 18px;
+            background: #3d2b1a;
+            color: #f5e6d0;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 0.25rem 0.8rem;
+            border-radius: 4px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            max-width: 92%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .cell .religion {
-            font-size: 0.8rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: #6a4f34;
             background: #ede3d6;
-            padding: 0.1rem 0.6rem;
-            border-radius: 12px;
-            display: inline-block;
-            margin: 4px 0;
-        }
-        .cell .symbol { font-size: 2rem; margin: 2px 0; }
-        .cell .imaan-meter {
-            width: 90%;
-            height: 12px;
-            background: #e0d5c8;
+            padding: 0.12rem 0.5rem;
             border-radius: 10px;
-            margin: 6px auto;
+            display: inline-block;
+            margin: 4px 0 2px;
+        }
+        .cell .symbol {
+            font-size: 1.7rem;
+            margin: 2px 0;
+            line-height: 1;
+        }
+        .cell .imaan-meter {
+            width: 88%;
+            height: 10px;
+            background: #e0d5c8;
+            border-radius: 8px;
+            margin: 4px auto 2px;
             overflow: hidden;
             border: 1px solid #c4aa8a;
         }
         .cell .imaan-meter .fill {
             height: 100%;
-            border-radius: 10px;
-            transition: width 0.5s ease;
+            border-radius: 8px;
+            transition: width 0.55s ease;
             background: linear-gradient(90deg, #c0392b, #f39c12, #27ae60);
         }
         .cell .imaan-text {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: #3d2b1a;
+            margin-bottom: 4px;
         }
         .cell .owner-tag {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: white;
-            padding: 0.1rem 0.5rem;
-            border-radius: 10px;
-            margin-top: 4px;
+            padding: 0.12rem 0.45rem;
+            border-radius: 8px;
+            margin-bottom: 6px;
         }
         .cell.highlight {
-            animation: pulse 0.6s ease 2;
+            animation: pulse 0.65s ease 2;
             border-color: #f39c12;
-            box-shadow: 0 0 15px rgba(243, 156, 18, 0.3);
+            box-shadow: 0 0 18px rgba(243, 156, 18, 0.35);
         }
         @keyframes pulse {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
+            50% { transform: scale(1.025); }
         }
 
-        /* Center Dashboard Board Placement */
+        /* Lobby (Center Dashboard) */
         .center-dashboard {
             grid-column: span 2;
             grid-row: span 2;
-            background: #ebdccb;
-            border: 3px dashed #b8a080;
-            border-radius: 24px;
-            padding: 1rem;
+            background: linear-gradient(160deg, #e8d9c4 0%, #d9c7b0 100%);
+            border: 3px dashed #a08060;
+            border-radius: 18px;
+            padding: 0.9rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
+            position: relative;
+        }
+        .lobby-label {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #8a6a4a;
+            color: #f5e6d0;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 14px;
+            border-radius: 12px;
+            letter-spacing: 0.6px;
         }
         .center-msg-box {
             background: #fcf6ed;
-            border-radius: 14px;
-            padding: 0.6rem;
+            border-radius: 12px;
+            padding: 0.55rem 0.7rem;
             border: 2px solid #c4aa8a;
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            min-height: 52px;
         }
-        .center-msg-box.ali-box { border-left: 6px solid #27ae60; }
-        .center-msg-box.thief-box { border-left: 6px solid #c0392b; }
+        .center-msg-box.ali-box { border-left: 5px solid #27ae60; }
+        .center-msg-box.Devil-box { border-left: 5px solid #c0392b; }
         .center-msg-box .title {
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: #5a3f2a;
             margin-bottom: 2px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
         .center-msg-box .text {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: #2d1f0f;
-            line-height: 1.4;
+            line-height: 1.35;
             font-weight: 700;
         }
         
@@ -206,9 +267,9 @@
             border: none;
             color: white;
             font-weight: 700;
-            font-size: 1.1rem;
-            padding: 0.6rem 1.5rem;
-            border-radius: 60px;
+            font-size: 1.05rem;
+            padding: 0.55rem 1.3rem;
+            border-radius: 50px;
             cursor: pointer;
             transition: 0.15s;
             font-family: 'Comic Neue', cursive;
@@ -221,7 +282,6 @@
         .btn-gold { background: #b8860b; }
         .btn-gold:hover { background: #9a7209; }
         
-        /* Relocated Controls to Dashboard Base */
         .dashboard-controls {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -244,44 +304,44 @@
         }
         .overlay.open { height: 100%; }
         .overlay-content {
-            max-width: 650px;
+            max-width: 620px;
             width: 90%;
-            padding: 2.5rem 2rem;
+            padding: 2.2rem 1.8rem;
             color: #f0e8dc;
-            font-size: 1.1rem;
-            line-height: 1.7;
+            font-size: 1.05rem;
+            line-height: 1.65;
             text-align: center;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.9rem;
         }
         .overlay-content h2 {
             font-family: 'Amiri', serif;
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             color: #f5d6a0;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.3rem;
         }
         .overlay-content .close-btn {
-            font-size: 3rem;
+            font-size: 2.8rem;
             cursor: pointer;
             color: #d4b68a;
             background: none;
             border: none;
             position: fixed;
-            top: 20px;
-            right: 30px;
+            top: 18px;
+            right: 26px;
         }
         .overlay-content .close-btn:hover { color: #f5d6a0; }
         
         .overlay-footer {
-            margin-top: 2rem;
+            margin-top: 1.6rem;
             border-top: 2px solid #5a4530;
-            padding-top: 1.2rem;
-            font-size: 0.9rem;
+            padding-top: 1rem;
+            font-size: 0.88rem;
             color: #c4aa8a;
             line-height: 1.5;
         }
-        .overlay-footer i { color: #d4b68a; margin: 0 0.3rem; }
+        .overlay-footer a { color: #f5d6a0; font-weight: bold; text-decoration: underline; }
 
         .modal-overlay {
             position: fixed;
@@ -289,7 +349,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.7);
+            background: rgba(0,0,0,0.72);
             display: none;
             justify-content: center;
             align-items: center;
@@ -298,37 +358,37 @@
         .modal-overlay.active { display: flex; }
         .modal-box {
             background: #fcf6ed;
-            border-radius: 30px;
-            padding: 2.5rem;
-            max-width: 550px;
-            width: 90%;
+            border-radius: 26px;
+            padding: 2.2rem;
+            max-width: 540px;
+            width: 92%;
             border: 3px solid #b8a080;
             text-align: center;
             animation: slideUp 0.3s ease;
         }
         @keyframes slideUp {
-            0% { transform: translateY(30px); opacity: 0; }
+            0% { transform: translateY(28px); opacity: 0; }
             100% { transform: translateY(0); opacity: 1; }
         }
         .modal-box h2 {
             font-family: 'Amiri', serif;
             color: #2d1f0f;
-            font-size: 2rem;
-            margin-bottom: 0.8rem;
+            font-size: 1.9rem;
+            margin-bottom: 0.6rem;
         }
-        .modal-box p { color: #3d2b1a; margin-bottom: 1.2rem; font-size: 1.1rem; }
+        .modal-box p { color: #3d2b1a; margin-bottom: 1rem; font-size: 1.05rem; }
         .modal-box .strategy-btn {
             display: block;
             width: 100%;
-            padding: 0.9rem;
-            margin: 0.6rem 0;
+            padding: 0.85rem 1rem;
+            margin: 0.5rem 0;
             border: 2px solid #b8a080;
-            border-radius: 16px;
+            border-radius: 14px;
             background: #f8f0e8;
             cursor: pointer;
             font-family: 'Comic Neue', cursive;
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 1rem;
             transition: 0.15s;
             color: #2d1f0f;
             text-align: left;
@@ -339,38 +399,46 @@
             transform: scale(1.01);
         }
         .modal-box .skip-btn {
-            margin-top: 1rem;
+            margin-top: 0.9rem;
             background: #a94a3a;
             color: white;
             border: none;
-            padding: 0.6rem 2rem;
-            border-radius: 60px;
+            padding: 0.55rem 1.8rem;
+            border-radius: 50px;
             cursor: pointer;
             font-family: 'Comic Neue', cursive;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
             transition: 0.15s;
         }
         .modal-box .skip-btn:hover { background: #8a3a2a; transform: scale(0.96); }
 
-        /* Game Over Announcement Modal Styling */
         .game-over-box {
             border: 4px solid #b8a080;
             background: #fdfaf4;
         }
         .game-over-title {
             font-family: 'Amiri', serif;
-            font-size: 2.8rem !important;
-            margin-bottom: 0.5rem;
+            font-size: 2.5rem !important;
+            margin-bottom: 0.4rem;
         }
         .game-over-title.win { color: #1a7a4a; }
         .game-over-title.lose { color: #c0392b; }
 
+        .turn-indicator {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #5a3f2a;
+            text-align: center;
+            margin-top: 4px;
+        }
+
         @media (max-width: 768px) {
-            .board { grid-template-columns: repeat(2, 1fr); }
+            .board { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .center-dashboard { grid-column: span 2; }
-            .cell { min-height: 120px; }
-            .header h1 { font-size: 1.7rem; }
+            .cell { min-height: 130px; }
+            .header h1 { font-size: 1.55rem; }
+            .cell .name-plate { font-size: 0.95rem; }
         }
     </style>
 </head>
@@ -380,15 +448,15 @@
     <div class="header">
         <div class="header-left">
             <h1>🕌 Dawah Quest</h1>
+            <span class="subtitle">Working Women's Hostel</span>
             <div class="live-stats">
-                <div class="stat-badge ali">Reverts: <span id="aliCounter">0</span></div>
-                <div class="stat-badge thief">Straying: <span id="thiefCounter">0</span></div>
+                <div class="stat-badge ali">Guided: <span id="aliCounter">0</span></div>
+                <div class="stat-badge Devil">Confused: <span id="DevilCounter">0</span></div>
             </div>
         </div>
         <button class="hamburger" onclick="toggleOverlay()" aria-label="Instructions">☰</button>
     </div>
 
-    <!-- Symmetrical 4x4 Grid Board -->
     <div class="board" id="boardContainer"></div>
 </div>
 
@@ -396,16 +464,16 @@
 <div class="overlay" id="overlay">
     <button class="close-btn" onclick="toggleOverlay()">✕</button>
     <div class="overlay-content">
-        <h2>📖 Dawah Quest</h2>
-        <p><strong>Ali</strong> interacts with netizens representing 12 different frameworks of belief, trying to share clarity and beautiful preaching.</p>
-        <p>🎯 <strong>Goal:</strong> Increase the Imaan of each individual to 100% (Reverts) by choosing the optimal Dawah approach. An automated Thief works quietly in the background trying to whisper doubts.</p>
-        <p>🔄 Click <strong>"Meet & Chat"</strong> to chat with a random netizen. Analyze the situation and choose the wisest strategy from the choices given.</p>
-        <p>✨ Accurate wisdom moves their indicator closer to full security, and the right path, while poor strategies or internal doubts decrease it.</p>
-        <p>🏆 The quest achieves victory when half or majority of individuals reach <strong>100% Imaan.</strong>.</p>
-        <button class="btn" onclick="toggleOverlay()">👍 Begin Dawah!</button>
+        <h2>📖 Dawah Quest · Hostel Edition</h2>
+        <p><strong>Aisha</strong>, a Daee trainee, lives in a working women's hostel. She meets her fellow residents one by one in the lobby, sharing clarity with wisdom and good instruction.</p>
+        <p>🎯 <strong>Goal:</strong> Raise each resident's conviction (Imaan) to 100% through wise conversation. An unseen Devil whispers doubts in the background.</p>
+        <p>🔄 Click <strong>"Meet in Lobby"</strong> to encounter a random resident who is still open to conversation. Study the situation and choose the most fitting approach.</p>
+        <p>✨ Sound strategy moves the meter toward full clarity. Weak replies or the Devil's whispers pull it the other way. Each person starts at a different level of openness, and each responds differently to doubt.</p>
+        <p>🏆 Victory comes when half or more of the residents reach <strong>100% conviction</strong> (or when the board is fully settled in your favour).</p>
+        <button class="btn" onclick="toggleOverlay()">👍 Begin Training</button>
         
         <div class="overlay-footer">
-            🏢 <a href="https://v0-bcdc.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:white; font-weight:bold; text-decoration:underline;">BCDC</a> : Conveying the Correct Creed of Faith in an Era of Division, 🌍.
+            🏢 <a href="https://v0-bcdc.vercel.app/" target="_blank" rel="noopener noreferrer">BCDC</a> — Conveying the Correct Creed of Faith in an Era of Division.
             <br>"Invite to the way of your Lord with wisdom and good instruction." — Qur'an 16:125
         </div>
     </div>
@@ -414,412 +482,418 @@
 <!-- Dawah Strategy Modal -->
 <div class="modal-overlay" id="strategyModal">
     <div class="modal-box">
-        <h2>💬 Dawah Strategy</h2>
-        <p id="modalPerson">Meeting <strong>John</strong></p>
+        <h2>💬 Lobby Conversation</h2>
+        <p id="modalPerson">Meeting <strong>Sophie</strong></p>
         <p id="modalContext">Choose the best approach:</p>
         <div id="strategyButtons"></div>
-        <button class="skip-btn" onclick="closeStrategyModal()">箱 Skip Turn</button>
+        <button class="skip-btn" onclick="closeStrategyModal()">Skip Turn</button>
     </div>
 </div>
 
-<!-- Game Over Shout-out Modal -->
+<!-- Game Over Modal -->
 <div class="modal-overlay" id="gameOverModal">
     <div class="modal-box game-over-box">
         <h2 id="gameOverTitle" class="game-over-title">🏆 Victory!</h2>
-        <p id="gameOverMsg">Every heart has established clear conviction!</p>
-        <div style="font-size: 1.3rem; font-weight: 700; margin: 1.5rem 0; color: #3d2b1a;">
+        <p id="gameOverMsg">Every heart has found clear conviction!</p>
+        <div style="font-size: 1.25rem; font-weight: 700; margin: 1.3rem 0; color: #3d2b1a;">
             Final Score:<br>
-            🟢 Reverts: <span id="finalReverts">0</span> / 12<br>
-            ⚫ Straying: <span id="finalStraying">0</span> / 12
+            🟢 Guided: <span id="finalReverts">0</span> / 12<br>
+            ⚫ Confused: <span id="finalStraying">0</span> / 12
         </div>
-        <button class="btn btn-gold" onclick="resetGameFromModal()" style="font-size: 1.2rem; padding: 0.8rem 2.5rem;">⟳ Play Again</button>
+        <button class="btn btn-gold" onclick="resetGameFromModal()" style="font-size: 1.15rem; padding: 0.75rem 2.2rem;">⟳ Train Again</button>
     </div>
 </div>
 
 <script>
-    (function() {
-        // ----- DATA: 12 Symmetrical Grid Entities -----
-        const ORIGINAL_PEOPLE = [
-            { name: "John", religion: "Christianity", symbol: "✝️", imaan: 50 },
-            { name: "David", religion: "Judaism", symbol: "✡️", imaan: 50 },
-            { name: "Arjun", religion: "Hinduism", symbol: "🕉️", imaan: 50 },
-            { name: "Gautam", religion: "Buddhism", symbol: "☸️", imaan: 50 },
-            { name: "Guru", religion: "Sikhism", symbol: "🪯", imaan: 50 },
-            { name: "Lao", religion: "Taoism", symbol: "☯️", imaan: 50 },
-            { name: "Miko", religion: "Shinto", symbol: "⛩️", imaan: 50 },
-            { name: "Zara", religion: "Zoroastrianism", symbol: "🔥", imaan: 50 },
-            { name: "Suraj", religion: "Jainism", symbol: "✋", imaan: 50 },
-            { name: "Kofi", religion: "Traditional African", symbol: "🌍", imaan: 50 },
-            { name: "Ray", religion: "Agnosticism", symbol: "❓", imaan: 50 },
-            { name: "Sam", religion: "Atheism", symbol: "⚛️", imaan: 50 }
+(function() {
+    // ----- DATA: 12 Hostel Residents -----
+    const ORIGINAL_PEOPLE = [
+        { name: "Sophie", religion: "Christianity", symbol: "✝️", room: 101 },
+        { name: "Leah", religion: "Judaism", symbol: "✡️", room: 102 },
+        { name: "Ananya", religion: "Hinduism", symbol: "🕉️", room: 103 },
+        { name: "Tara", religion: "Buddhism", symbol: "☸️", room: 104 },
+        { name: "Simran", religion: "Sikhism", symbol: "🪯", room: 105 },
+        { name: "Mei", religion: "Taoism", symbol: "☯️", room: 106 },
+        { name: "Hana", religion: "Shinto", symbol: "⛩️", room: 107 },
+        { name: "Yasmin", religion: "Zoroastrianism", symbol: "🔥", room: 108 },
+        { name: "Nisha", religion: "Jainism", symbol: "✋", room: 109 },
+        { name: "Amara", religion: "Traditional African", symbol: "🌍", room: 110 },
+        { name: "Chloe", religion: "Agnosticism", symbol: "❓", room: 111 },
+        { name: "Avery", religion: "Atheism", symbol: "⚛️", room: 112 }
+    ];
+
+    const STRATEGIES = {
+        "Christianity": {
+            context: "Sophie believes Jesus is God's son. How do you respond gently?",
+            options: [
+                { text: "Share that Jesus (peace be upon him) was a noble prophet and servant of God, not divine.", correct: true },
+                { text: "Agree that Jesus is God and accept her view fully.", correct: false },
+                { text: "Change the subject and avoid the question.", correct: false }
+            ]
+        },
+        "Judaism": {
+            context: "Leah follows the Torah but does not accept prophethood after Moses. What do you say?",
+            options: [
+                { text: "Explain that Muhammad (peace be upon him) is the final prophet foreshadowed in earlier scriptures.", correct: true },
+                { text: "Insist that only her tradition is correct.", correct: false },
+                { text: "Criticise the Torah itself.", correct: false }
+            ]
+        },
+        "Hinduism": {
+            context: "Ananya believes in many gods. How do you approach the conversation?",
+            options: [
+                { text: "Introduce Tawhid — the Oneness of God — and the unity behind all creation.", correct: true },
+                { text: "Accept every deity as equally valid.", correct: false },
+                { text: "Tell her outright that her religion is false.", correct: false }
+            ]
+        },
+        "Buddhism": {
+            context: "Tara follows the Middle Path but does not believe in a Creator. What do you share?",
+            options: [
+                { text: "Show that belief in God gives lasting purpose and that Islam completes the spiritual journey.", correct: true },
+                { text: "Say Buddhism is superior to Islam.", correct: false },
+                { text: "Dive into abstract philosophical debate.", correct: false }
+            ]
+        },
+        "Sikhism": {
+            context: "Simran believes in one God but rejects the finality of prophethood. How do you respond?",
+            options: [
+                { text: "Show that the Qur'an confirms earlier scriptures and that Muhammad (pbuh) is the Seal of the Prophets.", correct: true },
+                { text: "Dismiss Sikh teachings entirely.", correct: false },
+                { text: "Ignore her beliefs and move on.", correct: false }
+            ]
+        },
+        "Taoism": {
+            context: "Mei follows the Tao but does not see a personal God. What do you share?",
+            options: [
+                { text: "Discuss how Islam teaches that God is near and answers the sincere seeker.", correct: true },
+                { text: "Criticise her philosophy harshly.", correct: false },
+                { text: "Claim Taoism is not a real path.", correct: false }
+            ]
+        },
+        "Shinto": {
+            context: "Hana focuses on nature spirits and ancestral reverence. How do you approach?",
+            options: [
+                { text: "Point out that all creation points to one Creator, and Islam teaches gratitude to Him.", correct: true },
+                { text: "Call her beliefs childish.", correct: false },
+                { text: "Agree with everything she says without question.", correct: false }
+            ]
+        },
+        "Zoroastrianism": {
+            context: "Yasmin believes in a good god and an evil god. How do you clarify?",
+            options: [
+                { text: "Explain that God is One, All-Powerful and All-Merciful, and that evil is a test from Him.", correct: true },
+                { text: "Declare Zoroastrianism false without explanation.", correct: false },
+                { text: "Accept dualism as valid.", correct: false }
+            ]
+        },
+        "Jainism": {
+            context: "Nisha practises non-violence and ascetic discipline. What do you share?",
+            options: [
+                { text: "Show that Islam also teaches mercy and kindness, balanced with life in this world.", correct: true },
+                { text: "Criticise her practices as extreme.", correct: false },
+                { text: "Say Jainism is completely wrong.", correct: false }
+            ]
+        },
+        "Traditional African": {
+            context: "Amara follows ancestral traditions and community rites. How do you connect?",
+            options: [
+                { text: "Share that Islam honours family and community, and that prophets were sent to every nation.", correct: true },
+                { text: "Tell her her ancestors were simply wrong.", correct: false },
+                { text: "Dismiss her traditions without listening.", correct: false }
+            ]
+        },
+        "Agnosticism": {
+            context: "Chloe feels the truth about God is ultimately unknowable. How do you approach?",
+            options: [
+                { text: "Highlight the fine-tuning of the cosmos and the innate human longing for meaning beyond matter.", correct: true },
+                { text: "Agree that searching for absolute truth is pointless.", correct: false },
+                { text: "Tell her that uncertainty itself is a sin.", correct: false }
+            ]
+        },
+        "Atheism": {
+            context: "Avery rejects any Creator and attributes everything to chance. What do you address?",
+            options: [
+                { text: "Examine the problem of infinite regress and the need for a necessary First Cause.", correct: true },
+                { text: "Argue aggressively about historical details.", correct: false },
+                { text: "Concede that only material things exist.", correct: false }
+            ]
+        }
+    };
+
+    // ----- STATE -----
+    let people = [];
+    let currentPlayer = 0; // 0 = Aisha, 1 = Devil
+    let gameOver = false;
+    let gameStarted = false;
+    let turnCount = 0;
+    
+    let lastAliMsg = "Meet a resident in the lobby to begin your training.";
+    let lastDevilMsg = "The whispers have not yet begun...";
+
+    const boardEl = document.getElementById('boardContainer');
+    const modal = document.getElementById('strategyModal');
+    const modalPerson = document.getElementById('modalPerson');
+    const modalContext = document.getElementById('modalContext');
+    const strategyBtns = document.getElementById('strategyButtons');
+    
+    const gameOverModal = document.getElementById('gameOverModal');
+    const gameOverTitle = document.getElementById('gameOverTitle');
+    const gameOverMsg = document.getElementById('gameOverMsg');
+    const finalReverts = document.getElementById('finalReverts');
+    const finalStraying = document.getElementById('finalStraying');
+
+    const aliCounterEl = document.getElementById('aliCounter');
+    const DevilCounterEl = document.getElementById('DevilCounter');
+
+    // Random integer inclusive
+    function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Generate varied starting conviction (20–75, not uniform)
+    function randomStartImaan() {
+        // Slightly skewed toward mid-range openness
+        const roll = Math.random();
+        if (roll < 0.25) return randInt(20, 35);      // more closed
+        if (roll < 0.55) return randInt(36, 55);      // cautious
+        if (roll < 0.85) return randInt(56, 70);      // open
+        return randInt(71, 80);                        // quite receptive
+    }
+
+    // Person-specific vulnerability to whispers (used for Devil drop)
+    function randomDevilDrop(person) {
+        // Base drop 12–28, modulated a little by current state
+        let base = randInt(12, 28);
+        // Those already low are a bit more vulnerable
+        if (person.imaan < 40) base = Math.min(35, base + randInt(0, 6));
+        // Those high have a small chance of resisting more
+        if (person.imaan > 70 && Math.random() < 0.35) base = Math.max(8, base - randInt(4, 10));
+        return base;
+    }
+
+    function renderBoard() {
+        const layout = [
+            [0, 1, 2, 3],
+            [4, -1, -1, 5],
+            [6, -1, -1, 7],
+            [8, 9, 10, 11]
         ];
 
-        const STRATEGIES = {
-            "Christianity": {
-                context: "John believes Jesus is God's son. How do you respond?",
-                options: [
-                    { text: "Show that Jesus (peace be upon him) was a prophet and servant of God, not divine.", correct: true },
-                    { text: "Agree that Jesus is God and accept Christianity.", correct: false },
-                    { text: "Ignore his beliefs and talk about something else.", correct: false }
-                ]
-            },
-            "Judaism": {
-                context: "David follows the Torah but rejects prophethood after Moses. What do you say?",
-                options: [
-                    { text: "Explain that Muhammad (peace be upon him) is the final prophet mentioned in their scriptures.", correct: true },
-                    { text: "Say Judaism is the only true religion.", correct: false },
-                    { text: "Criticize the Torah.", correct: false }
-                ]
-            },
-            "Hinduism": {
-                context: "Arjun believes in many gods. How do you approach him?",
-                options: [
-                    { text: "Share the concept of Tawhid (Oneness of God) and show the unity behind all creation.", correct: true },
-                    { text: "Accept all gods as equally valid.", correct: false },
-                    { text: "Tell him his religion is false.", correct: false }
-                ]
-            },
-            "Buddhism": {
-                context: "Gautam follows the Middle Path but doesn't believe in God. What do you say?",
-                options: [
-                    { text: "Show that belief in God gives purpose and that Islam completes the spiritual journey.", correct: true },
-                    { text: "Say Buddhism is better than Islam.", correct: false },
-                    { text: "Argue about philosophy.", correct: false }
-                ]
-            },
-            "Sikhism": {
-                context: "Guru believes in one God but rejects the finality of prophethood. How do you respond?",
-                options: [
-                    { text: "Show that the Qur'an confirms previous scriptures and Muhammad (pbuh) is the seal of prophets.", correct: true },
-                    { text: "Say Sikhism is wrong about everything.", correct: false },
-                    { text: "Ignore his beliefs.", correct: false }
-                ]
-            },
-            "Taoism": {
-                context: "Lao follows the Tao but doesn't believe in a personal God. What do you share?",
-                options: [
-                    { text: "Discuss how Islam teaches that God is close and responsive to sincere seekers.", correct: true },
-                    { text: "Criticize his philosophy.", correct: false },
-                    { text: "Say Taoism is not a religion.", correct: false }
-                ]
-            },
-            "Shinto": {
-                context: "Miko follows Shinto, focused on nature spirits. How do you approach?",
-                options: [
-                    { text: "Show that all creation points to one Creator, and Islam teaches gratitude to Him.", correct: true },
-                    { text: "Call his beliefs childish.", correct: false },
-                    { text: "Agree with everything he says.", correct: false }
-                ]
-            },
-            "Zoroastrianism": {
-                context: "Zara believes in a good and evil god. How do you clarify?",
-                options: [
-                    { text: "Explain that God is One, All-Powerful, and All-Merciful, and evil is a test from Him.", correct: true },
-                    { text: "Say Zoroastrianism is false.", correct: false },
-                    { text: "Accept dualism.", correct: false }
-                ]
-            },
-            "Jainism": {
-                context: "Suraj practices non-violence and asceticism. What do you share?",
-                options: [
-                    { text: "Show that Islam also teaches mercy and kindness, but with balance in this world.", correct: true },
-                    { text: "Criticize his extreme practices.", correct: false },
-                    { text: "Say Jainism is wrong.", correct: false }
-                ]
-            },
-            "Traditional African": {
-                context: "Kofi follows ancestral traditions. How do you connect with him?",
-                options: [
-                    { text: "Share that Islam honors family and community, and that prophets were sent to every nation.", correct: true },
-                    { text: "Say his ancestors were wrong.", correct: false },
-                    { text: "Ignore his traditions.", correct: false }
-                ]
-            },
-            "Agnosticism": {
-                context: "Ray believes the truth about God is completely unknowable. How do you approach?",
-                options: [
-                    { text: "Highlight the precise fine-tuning of cosmic order and the innate human need for divine meaning.", correct: true },
-                    { text: "Agree that looking for absolute truth is pointless.", correct: false },
-                    { text: "Tell him his uncertainty is a sin.", correct: false }
-                ]
-            },
-            "Atheism": {
-                context: "Sam rejects the concept of a Creator entirely, attributing everything to chance. What do you address?",
-                options: [
-                    { text: "Examine the philosophical impossibility of infinite regression, showing everything requires a First Cause.", correct: true },
-                    { text: "Argue aggressively about historical facts.", correct: false },
-                    { text: "Concede that material things are all that exist.", correct: false }
-                ]
-            }
-        };
-
-        // ----- STATE -----
-        let people = [];
-        let currentPlayer = 0; // 0 = Ali, 1 = Thief
-        let gameOver = false;
-        let gameStarted = false;
-        
-        let lastAliMsg = "Click 'Meet & Chat' to start dynamic Dawah updates.";
-        let lastThiefMsg = "Waiting to cause confusion...";
-
-        const boardEl = document.getElementById('boardContainer');
-        const modal = document.getElementById('strategyModal');
-        const modalPerson = document.getElementById('modalPerson');
-        const modalContext = document.getElementById('modalContext');
-        const strategyBtns = document.getElementById('strategyButtons');
-        
-        // Shout-out Modal Elements
-        const gameOverModal = document.getElementById('gameOverModal');
-        const gameOverTitle = document.getElementById('gameOverTitle');
-        const gameOverMsg = document.getElementById('gameOverMsg');
-        const finalReverts = document.getElementById('finalReverts');
-        const finalStraying = document.getElementById('finalStraying');
-
-        // Top Badges
-        const aliCounterEl = document.getElementById('aliCounter');
-        const thiefCounterEl = document.getElementById('thiefCounter');
-
-        function renderBoard() {
-            const layout = [
-                [0, 1, 2, 3],
-                [4, -1, -1, 5],
-                [6, -1, -1, 7],
-                [8, 9, 10, 11]
-            ];
-
-            let html = '';
-            for (let r = 0; r < layout.length; r++) {
-                for (let c = 0; c < layout[r].length; c++) {
-                    const idx = layout[r][c];
-                    
-                    if (idx === -1) {
-                        if (r === 1 && c === 1) {
-                            html += `
-                            <div class="center-dashboard">
-                                <div class="center-msg-box ali-box">
-                                    <div class="title">🟢 Ali's Dawah Effort</div>
-                                    <div class="text" id="aliMsgBox">${lastAliMsg}</div>
-                                </div>
-                                <div class="center-msg-box thief-box">
-                                    <div class="title">⚫ Thief's Whispers</div>
-                                    <div class="text" id="thiefMsgBox">${lastThiefMsg}</div>
-                                </div>
-                                <div class="dashboard-controls">
-                                    <button class="btn btn-primary" id="rollBtn">💬 Meet & Chat</button>
-                                    <button class="btn btn-gold" id="resetBtn">⟳ New Game</button>
-                                </div>
-                            </div>`;
-                        }
-                        continue;
-                    }
-
-                    if (idx >= 0 && idx < people.length) {
-                        const p = people[idx];
-                        const pct = Math.round(p.imaan);
+        let html = '';
+        for (let r = 0; r < layout.length; r++) {
+            for (let c = 0; c < layout[r].length; c++) {
+                const idx = layout[r][c];
+                
+                if (idx === -1) {
+                    if (r === 1 && c === 1) {
                         html += `
-                        <div class="cell" id="person-${idx}">
-                            <div>
-                                <div class="name">${p.name}</div>
-                                <div class="religion">${p.religion}</div>
+                        <div class="center-dashboard">
+                            <div class="lobby-label">🏠 LOBBY</div>
+                            <div class="center-msg-box ali-box">
+                                <div class="title">🟢 Aisha's Effort</div>
+                                <div class="text" id="aliMsgBox">${lastAliMsg}</div>
                             </div>
-                            <div class="symbol">${p.symbol}</div>
-                            <div style="width: 100%;">
-                                <div class="imaan-meter"><div class="fill" style="width:${pct}%;"></div></div>
-                                <div class="imaan-text">${pct}%</div>
+                            <div class="center-msg-box Devil-box">
+                                <div class="title">⚫ Devil's Whispers</div>
+                                <div class="text" id="DevilMsgBox">${lastDevilMsg}</div>
                             </div>
-                            <div class="owner-tag" id="owner-${idx}" style="display:none;"></div>
+                            <div class="dashboard-controls">
+                                <button class="btn btn-primary" id="rollBtn">💬 Meet in Lobby</button>
+                                <button class="btn btn-gold" id="resetBtn">⟳ New Training</button>
+                            </div>
                         </div>`;
                     }
+                    continue;
+                }
+
+                if (idx >= 0 && idx < people.length) {
+                    const p = people[idx];
+                    const pct = Math.round(p.imaan);
+                    html += `
+                    <div class="cell" id="person-${idx}">
+                        <div class="room-number">Rm ${p.room}</div>
+                        <div class="name-plate">${p.name}</div>
+                        <div class="religion">${p.religion}</div>
+                        <div class="symbol">${p.symbol}</div>
+                        <div style="width: 100%; padding: 0 4px;">
+                            <div class="imaan-meter"><div class="fill" style="width:${pct}%;"></div></div>
+                            <div class="imaan-text">${pct}%</div>
+                        </div>
+                        <div class="owner-tag" id="owner-${idx}" style="display:none;"></div>
+                    </div>`;
                 }
             }
-            boardEl.innerHTML = html;
-            
-            // Re-bind click events
-            document.getElementById('rollBtn').addEventListener('click', meetAndChat);
-            document.getElementById('resetBtn').addEventListener('click', resetGame);
-            
-            if (gameOver) {
-                const rBtn = document.getElementById('rollBtn');
-                rBtn.disabled = true;
-                rBtn.style.opacity = '0.5';
-                rBtn.style.cursor = 'not-allowed';
-                rBtn.textContent = '🏁 Game Over';
-            }
-
-            updateStatusTags();
+        }
+        boardEl.innerHTML = html;
+        
+        document.getElementById('rollBtn').addEventListener('click', meetAndChat);
+        document.getElementById('resetBtn').addEventListener('click', resetGame);
+        
+        if (gameOver) {
+            const rBtn = document.getElementById('rollBtn');
+            rBtn.disabled = true;
+            rBtn.style.opacity = '0.5';
+            rBtn.style.cursor = 'not-allowed';
+            rBtn.textContent = '🏁 Training Complete';
         }
 
-        function updateStatusTags() {
-            const trueReverts = people.filter(p => p.imaan >= 100).length;
-            const trueStraying = people.filter(p => p.imaan <= 0).length;
-            
-            aliCounterEl.textContent = trueReverts;
-            thiefCounterEl.textContent = trueStraying;
+        updateStatusTags();
+    }
 
-            people.forEach((p, idx) => {
-                const ownerEl = document.getElementById(`owner-${idx}`);
-                if (ownerEl) {
-                    if (p.imaan >= 100) {
-                        ownerEl.style.display = 'block';
-                        ownerEl.textContent = '🟢 Revert';
-                        ownerEl.style.background = '#1a7a4a';
-                    } else if (p.imaan <= 0) {
-                        ownerEl.style.display = 'block';
-                        ownerEl.textContent = '⚫ Straying';
-                        ownerEl.style.background = '#8a3a2a';
-                    } else {
-                        ownerEl.style.display = 'none';
-                    }
-                }
-            });
-        }
+    function updateStatusTags() {
+        const trueReverts = people.filter(p => p.imaan >= 100).length;
+        const trueStraying = people.filter(p => p.imaan <= 0).length;
+        
+        aliCounterEl.textContent = trueReverts;
+        DevilCounterEl.textContent = trueStraying;
 
-        function checkWinCondition() {
-            if (!gameStarted) return false;
-
-            const trueReverts = people.filter(p => p.imaan >= 100).length;
-            const trueStraying = people.filter(p => p.imaan <= 0).length;
-
-            // End game conditions
-            if (trueReverts === 12) {
-                triggerGameOver(true, "Triumph! Every single heart has established clear conviction! 🌟");
-                return true;
-            }
-            if (trueStraying === 12) {
-                triggerGameOver(false, "Loss! Doubts have clouded the board entirely.");
-                return true;
-            }
-            if ((trueReverts + trueStraying) === 12) {
-                if (trueReverts >= trueStraying) {
-                    triggerGameOver(true, "Victory! Ali Baba secured half or the majority of the netizens on the right path!");
+        people.forEach((p, idx) => {
+            const ownerEl = document.getElementById(`owner-${idx}`);
+            if (ownerEl) {
+                if (p.imaan >= 100) {
+                    ownerEl.style.display = 'block';
+                    ownerEl.textContent = '🟢 Guided';
+                    ownerEl.style.background = '#1a7a4a';
+                } else if (p.imaan <= 0) {
+                    ownerEl.style.display = 'block';
+                    ownerEl.textContent = '⚫ Confused';
+                    ownerEl.style.background = '#8a3a2a';
                 } else {
-                    triggerGameOver(false, "Defeat! The Thief led the majority of the netizens astray.");
+                    ownerEl.style.display = 'none';
                 }
-                return true;
             }
-            
-            return false;
-        }
+        });
+    }
 
-        function triggerGameOver(isWin, message) {
-            gameOver = true;
-            if (isWin) {
-                lastAliMsg = `🎉 ${message}`;
-                gameOverTitle.textContent = "🏆 Victory!";
-                gameOverTitle.className = "game-over-title win";
+    function checkWinCondition() {
+        if (!gameStarted) return false;
+
+        const trueReverts = people.filter(p => p.imaan >= 100).length;
+        const trueStraying = people.filter(p => p.imaan <= 0).length;
+
+        if (trueReverts === 12) {
+            triggerGameOver(true, "Triumph! Every resident has found clear conviction. 🌟");
+            return true;
+        }
+        if (trueStraying === 12) {
+            triggerGameOver(false, "The whispers prevailed. Every heart remains clouded.");
+            return true;
+        }
+        if ((trueReverts + trueStraying) === 12) {
+            if (trueReverts >= trueStraying) {
+                triggerGameOver(true, "Victory! Aisha guided half or more of the residents to clarity.");
             } else {
-                lastThiefMsg = `💔 ${message}`;
-                gameOverTitle.textContent = "💥 Game Over";
-                gameOverTitle.className = "game-over-title lose";
+                triggerGameOver(false, "Defeat. The Devil led the majority into confusion.");
             }
-            gameOverMsg.textContent = message;
-            
-            finalReverts.textContent = people.filter(p => p.imaan >= 100).length;
-            finalStraying.textContent = people.filter(p => p.imaan <= 0).length;
-            
-            renderBoard();
-            
-            // Bring up the big shout out overlay
-            setTimeout(() => {
-                gameOverModal.classList.add('active');
-            }, 800);
-        }
-
-        function openStrategyModal(personIdx) {
-            if (gameOver) return;
-            
-            const p = people[personIdx];
-            const strat = STRATEGIES[p.religion];
-            if (!strat) {
-                lastAliMsg = `⚠️ Encountered processing glitch targeting ${p.religion}.`;
-                currentPlayer = 1;
-                renderBoard();
-                return;
-            }
-
-            modalPerson.innerHTML = `Speaking with <strong>${p.name}</strong> (${p.symbol} ${p.religion})`;
-            modalContext.textContent = strat.context;
-
-            strategyBtns.innerHTML = '';
-            strat.options.forEach((opt, idx) => {
-                const btn = document.createElement('button');
-                btn.className = 'strategy-btn';
-                btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt.text}`;
-                btn.dataset.correct = opt.correct ? 'true' : 'false';
-                btn.addEventListener('click', function() {
-                    handleStrategyChoice(personIdx, this.dataset.correct === 'true');
-                });
-                strategyBtns.appendChild(btn);
-            });
-            modal.classList.add('active');
-        }
-
-        window.closeStrategyModal = function() {
-            modal.classList.remove('active');
-            if (!gameOver) {
-                currentPlayer = 1;
-                renderBoard();
-                setTimeout(executeThiefTurn, 1000);
-            }
-        };
-
-        function handleStrategyChoice(personIdx, isCorrect) {
-            modal.classList.remove('active');
-            
-            // Direct array mutation fixing the state mismatch bug
-            const change = isCorrect ? 25 : -25;
-            people[personIdx].imaan = Math.min(100, Math.max(0, people[personIdx].imaan + change));
-
-            if (!gameStarted) gameStarted = true;
-
-            const name = people[personIdx].name;
-            const currentImaan = people[personIdx].imaan;
-
-            if (isCorrect) {
-                lastAliMsg = `✅ Success! Wise point advanced ${name}'s conviction to ${currentImaan}%.`;
-            } else {
-                lastAliMsg = `❌ Slip! Weak methodology dropped ${name}'s stance to ${currentImaan}%.`;
-            }
-
-            renderBoard();
-            
-            const cell = document.getElementById(`person-${personIdx}`);
-            if (cell) {
-                cell.classList.add('highlight');
-                setTimeout(() => cell.classList.remove('highlight'), 1000);
-            }
-            
-            if (checkWinCondition()) return;
-
-            currentPlayer = 1;
-            setTimeout(() => {
-                if (!gameOver) executeThiefTurn();
-            }, 1200);
+            return true;
         }
         
-        function meetAndChat() {
-            if (gameOver) return;
+        return false;
+    }
 
-            if (currentPlayer === 0) {
-                // Get people who haven't hit final ceilings or floors yet
-                let activeCandidates = [];
-                people.forEach((p, idx) => {
-                    if (p.imaan > 0 && p.imaan < 100) {
-                        activeCandidates.push(idx);
-                    }
-                });
+    function triggerGameOver(isWin, message) {
+        gameOver = true;
+        if (isWin) {
+            lastAliMsg = `🎉 ${message}`;
+            gameOverTitle.textContent = "🏆 Victory!";
+            gameOverTitle.className = "game-over-title win";
+        } else {
+            lastDevilMsg = `💔 ${message}`;
+            gameOverTitle.textContent = "💥 Training Ended";
+            gameOverTitle.className = "game-over-title lose";
+        }
+        gameOverMsg.textContent = message;
+        
+        finalReverts.textContent = people.filter(p => p.imaan >= 100).length;
+        finalStraying.textContent = people.filter(p => p.imaan <= 0).length;
+        
+        renderBoard();
+        
+        setTimeout(() => {
+            gameOverModal.classList.add('active');
+        }, 750);
+    }
 
-                // Fallback to all profiles if board is saturated
-                if (activeCandidates.length === 0) {
-                    activeCandidates = people.map((_, idx) => idx);
-                }
-
-                const pickIdx = activeCandidates[Math.floor(Math.random() * activeCandidates.length)];
-                openStrategyModal(pickIdx);
-            }
+    function openStrategyModal(personIdx) {
+        if (gameOver) return;
+        
+        const p = people[personIdx];
+        const strat = STRATEGIES[p.religion];
+        if (!strat) {
+            lastAliMsg = `⚠️ Brief pause while speaking with ${p.name}.`;
+            currentPlayer = 1;
+            renderBoard();
+            return;
         }
 
-        function executeThiefTurn() {
+        modalPerson.innerHTML = `Speaking with <strong>${p.name}</strong> (Rm ${p.room} · ${p.symbol} ${p.religion})`;
+        modalContext.textContent = strat.context;
+
+        strategyBtns.innerHTML = '';
+        // Shuffle options so the correct answer is not always first
+        const shuffled = [...strat.options].sort(() => Math.random() - 0.5);
+        shuffled.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'strategy-btn';
+            btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt.text}`;
+            btn.dataset.correct = opt.correct ? 'true' : 'false';
+            btn.addEventListener('click', function() {
+                handleStrategyChoice(personIdx, this.dataset.correct === 'true');
+            });
+            strategyBtns.appendChild(btn);
+        });
+        modal.classList.add('active');
+    }
+
+    window.closeStrategyModal = function() {
+        modal.classList.remove('active');
+        if (!gameOver) {
+            currentPlayer = 1;
+            renderBoard();
+            setTimeout(executeDevilTurn, 900);
+        }
+    };
+
+    function handleStrategyChoice(personIdx, isCorrect) {
+        modal.classList.remove('active');
+        
+        // Variable gain on correct answer (18–28) for more natural feel
+        const gain = isCorrect ? randInt(18, 28) : -randInt(18, 28);
+        people[personIdx].imaan = Math.min(100, Math.max(0, people[personIdx].imaan + gain));
+
+        if (!gameStarted) gameStarted = true;
+        turnCount++;
+
+        const name = people[personIdx].name;
+        const currentImaan = Math.round(people[personIdx].imaan);
+
+        if (isCorrect) {
+            lastAliMsg = `✅ Wise words. ${name}'s clarity rose to ${currentImaan}%.`;
+        } else {
+            lastAliMsg = `❌ That approach missed the mark. ${name} is now at ${currentImaan}%.`;
+        }
+
+        renderBoard();
+        
+        const cell = document.getElementById(`person-${personIdx}`);
+        if (cell) {
+            cell.classList.add('highlight');
+            setTimeout(() => cell.classList.remove('highlight'), 1000);
+        }
+        
+        if (checkWinCondition()) return;
+
+        currentPlayer = 1;
+        setTimeout(() => {
+            if (!gameOver) executeDevilTurn();
+        }, 1100);
+    }
+    
+    function meetAndChat() {
+        if (gameOver) return;
+
+        if (currentPlayer === 0) {
             let activeCandidates = [];
             people.forEach((p, idx) => {
                 if (p.imaan > 0 && p.imaan < 100) {
@@ -828,68 +902,89 @@
             });
 
             if (activeCandidates.length === 0) {
-                currentPlayer = 0;
-                checkWinCondition();
-                renderBoard();
-                return;
+                activeCandidates = people.map((_, idx) => idx);
             }
 
-            const targetIdx = activeCandidates[Math.floor(Math.random() * activeCandidates.length)];
-            
-            // Mutating target scale properly
-            people[targetIdx].imaan = Math.max(0, people[targetIdx].imaan - 25);
-            
-            const name = people[targetIdx].name;
-            const currentImaan = people[targetIdx].imaan;
-
-            lastThiefMsg = `😈 Warning! Whispered complications reduced ${name}'s clarity down to ${currentImaan}%.`;
-
-            renderBoard();
-
-            const cell = document.getElementById(`person-${targetIdx}`);
-            if (cell) {
-                cell.classList.add('highlight');
-                setTimeout(() => cell.classList.remove('highlight'), 1000);
-            }
-
-            if (checkWinCondition()) return;
-
-            currentPlayer = 0;
+            const pickIdx = activeCandidates[Math.floor(Math.random() * activeCandidates.length)];
+            openStrategyModal(pickIdx);
         }
+    }
 
-        function resetGame() {
-            people = ORIGINAL_PEOPLE.map(p => ({ ...p, imaan: 50 }));
-            currentPlayer = 0;
-            gameOver = false;
-            gameStarted = false;
-            lastAliMsg = "Click 'Meet & Chat' to start dynamic Dawah updates.";
-            lastThiefMsg = "Waiting to cause confusion...";
-            modal.classList.remove('active');
-            gameOverModal.classList.remove('active');
-            renderBoard();
-        }
-
-        window.resetGameFromModal = function() {
-            resetGame();
-        };
-
-        window.toggleOverlay = function() {
-            document.getElementById('overlay').classList.toggle('open');
-        };
-
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) closeStrategyModal();
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && !gameOver && currentPlayer === 0 && !modal.classList.contains('active')) {
-                meetAndChat();
+    function executeDevilTurn() {
+        let activeCandidates = [];
+        people.forEach((p, idx) => {
+            if (p.imaan > 0 && p.imaan < 100) {
+                activeCandidates.push(idx);
             }
         });
 
-        // ----- INIT -----
+        if (activeCandidates.length === 0) {
+            currentPlayer = 0;
+            checkWinCondition();
+            renderBoard();
+            return;
+        }
+
+        const targetIdx = activeCandidates[Math.floor(Math.random() * activeCandidates.length)];
+        const drop = randomDevilDrop(people[targetIdx]);
+        
+        people[targetIdx].imaan = Math.max(0, people[targetIdx].imaan - drop);
+        
+        const name = people[targetIdx].name;
+        const currentImaan = Math.round(people[targetIdx].imaan);
+
+        lastDevilMsg = `😈 Doubt settled on ${name}. Clarity fell to ${currentImaan}%.`;
+
+        renderBoard();
+
+        const cell = document.getElementById(`person-${targetIdx}`);
+        if (cell) {
+            cell.classList.add('highlight');
+            setTimeout(() => cell.classList.remove('highlight'), 1000);
+        }
+
+        if (checkWinCondition()) return;
+
+        currentPlayer = 0;
+    }
+
+    function resetGame() {
+        people = ORIGINAL_PEOPLE.map(p => ({
+            ...p,
+            imaan: randomStartImaan()
+        }));
+        currentPlayer = 0;
+        gameOver = false;
+        gameStarted = false;
+        turnCount = 0;
+        lastAliMsg = "Meet a resident in the lobby to begin your training.";
+        lastDevilMsg = "The whispers have not yet begun...";
+        modal.classList.remove('active');
+        gameOverModal.classList.remove('active');
+        renderBoard();
+    }
+
+    window.resetGameFromModal = function() {
         resetGame();
-    })();
+    };
+
+    window.toggleOverlay = function() {
+        document.getElementById('overlay').classList.toggle('open');
+    };
+
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeStrategyModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !gameOver && currentPlayer === 0 && !modal.classList.contains('active')) {
+            meetAndChat();
+        }
+    });
+
+    // ----- INIT -----
+    resetGame();
+})();
 </script>
 </body>
 </html>
