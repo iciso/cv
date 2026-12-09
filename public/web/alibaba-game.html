@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>🕌 Dawah Quest 👩 Women's Hostel 🏩</title>
+     <title>🕌 Dawah Quest 👩 Women's Hostel 🏩</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -288,6 +288,7 @@
             gap: 8px;
         }
 
+        /* Full instructions overlay (hamburger) */
         .overlay {
             position: fixed;
             top: 0;
@@ -343,6 +344,7 @@
         }
         .overlay-footer a { color: #f5d6a0; font-weight: bold; text-decoration: underline; }
 
+        /* Shared modal base */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -425,12 +427,120 @@
         .game-over-title.win { color: #1a7a4a; }
         .game-over-title.lose { color: #c0392b; }
 
-        .turn-indicator {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #5a3f2a;
+        /* ===== INTRO SPLASH ===== */
+        .splash-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 12, 8, 0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 1rem;
+            opacity: 1;
+            transition: opacity 0.35s ease;
+        }
+        .splash-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .splash-card {
+            background: linear-gradient(165deg, #fdf8f0 0%, #f5ebe0 100%);
+            border-radius: 28px;
+            border: 3px solid #b8a080;
+            max-width: 520px;
+            width: 100%;
+            padding: 2.4rem 2rem 2rem;
             text-align: center;
-            margin-top: 4px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+            animation: splashIn 0.45s ease;
+        }
+        @keyframes splashIn {
+            from { transform: translateY(24px) scale(0.97); opacity: 0; }
+            to   { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .splash-card .splash-icon {
+            font-size: 3.2rem;
+            margin-bottom: 0.4rem;
+        }
+        .splash-card h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2.1rem;
+            color: #2d1f0f;
+            margin-bottom: 0.15rem;
+        }
+        .splash-card .splash-sub {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #8a6a4a;
+            margin-bottom: 1.4rem;
+        }
+        .splash-card .role-box {
+            background: #e8f5e9;
+            border: 2px solid #a5d6a7;
+            border-radius: 16px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 1.3rem;
+            text-align: left;
+        }
+        .splash-card .role-box strong {
+            color: #1a7a4a;
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 1.05rem;
+        }
+        .splash-card .role-box p {
+            color: #2d1f0f;
+            font-size: 0.98rem;
+            line-height: 1.45;
+            margin: 0;
+        }
+        .splash-steps {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+        .splash-steps h3 {
+            font-size: 0.9rem;
+            color: #5a3f2a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+        }
+        .splash-steps ol {
+            padding-left: 1.3rem;
+            color: #2d1f0f;
+            font-size: 0.98rem;
+            line-height: 1.55;
+        }
+        .splash-steps li {
+            margin-bottom: 0.45rem;
+        }
+        .splash-steps li strong {
+            color: #1a7a4a;
+        }
+        .splash-card .start-btn {
+            background: #1a7a4a;
+            color: white;
+            border: none;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.85rem 2.6rem;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(26, 122, 74, 0.3);
+            transition: 0.15s;
+        }
+        .splash-card .start-btn:hover {
+            background: #0f5a32;
+            transform: scale(1.03);
+        }
+        .splash-note {
+            margin-top: 1.1rem;
+            font-size: 0.82rem;
+            color: #8a6a4a;
+            line-height: 1.4;
         }
 
         @media (max-width: 768px) {
@@ -439,10 +549,40 @@
             .cell { min-height: 130px; }
             .header h1 { font-size: 1.55rem; }
             .cell .name-plate { font-size: 0.95rem; }
+            .splash-card { padding: 1.8rem 1.4rem 1.6rem; }
+            .splash-card h1 { font-size: 1.8rem; }
         }
     </style>
 </head>
 <body>
+
+<!-- ===== INTRO SPLASH (shows first) ===== -->
+<div class="splash-overlay" id="splashOverlay">
+    <div class="splash-card">
+        <div class="splash-icon">🕌</div>
+        <h1>Dawah Quest</h1>
+        <div class="splash-sub">Working Women's Hostel · Training Simulation</div>
+
+        <div class="role-box">
+            <strong>Your Role</strong>
+            <p>You are <strong>Aisha</strong>, a Daee trainee living in this hostel. Your task is to meet fellow residents with wisdom and clear instruction, helping them move toward certainty in faith.</p>
+        </div>
+
+        <div class="splash-steps">
+            <h3>How to play</h3>
+            <ol>
+                <li>Click <strong>Meet in Lobby</strong> to encounter one resident.</li>
+                <li>Read her situation carefully, then choose the wisest reply.</li>
+                <li>A good approach raises her conviction; a weak one lowers it.</li>
+                <li>After your turn, the <strong>Devil</strong> may whisper doubts and reduce clarity.</li>
+                <li>Guide half or more of the residents to <strong>100%</strong> to succeed.</li>
+            </ol>
+        </div>
+
+        <button class="start-btn" id="startTrainingBtn">Begin Training</button>
+        <p class="splash-note">You can re-open the full guide anytime with the ☰ button.</p>
+    </div>
+</div>
 
 <div class="game-container">
     <div class="header">
@@ -460,7 +600,7 @@
     <div class="board" id="boardContainer"></div>
 </div>
 
-<!-- Overlay Instructions -->
+<!-- Full Instructions Overlay (hamburger) -->
 <div class="overlay" id="overlay">
     <button class="close-btn" onclick="toggleOverlay()">✕</button>
     <div class="overlay-content">
@@ -470,7 +610,7 @@
         <p>🔄 Click <strong>"Meet in Lobby"</strong> to encounter a random resident who is still open to conversation. Study the situation and choose the most fitting approach.</p>
         <p>✨ Sound strategy moves the meter toward full clarity. Weak replies or the Devil's whispers pull it the other way. Each person starts at a different level of openness, and each responds differently to doubt.</p>
         <p>🏆 Victory comes when half or more of the residents reach <strong>100% conviction</strong> (or when the board is fully settled in your favour).</p>
-        <button class="btn" onclick="toggleOverlay()">👍 Begin Training</button>
+        <button class="btn" onclick="toggleOverlay()">👍 Continue Training</button>
         
         <div class="overlay-footer">
             🏢 <a href="https://v0-bcdc.vercel.app/" target="_blank" rel="noopener noreferrer">BCDC</a> — Conveying the Correct Creed of Faith in an Era of Division.
@@ -522,103 +662,320 @@
         { name: "Avery", religion: "Atheism", symbol: "⚛️", room: 112 }
     ];
 
+    // Multiple conversation variants per worldview so meetings stay fresh
     const STRATEGIES = {
-        "Christianity": {
-            context: "Sophie believes Jesus is God's son. How do you respond gently?",
-            options: [
-                { text: "Share that Jesus (peace be upon him) was a noble prophet and servant of God, not divine.", correct: true },
-                { text: "Agree that Jesus is God and accept her view fully.", correct: false },
-                { text: "Change the subject and avoid the question.", correct: false }
-            ]
-        },
-        "Judaism": {
-            context: "Leah follows the Torah but does not accept prophethood after Moses. What do you say?",
-            options: [
-                { text: "Explain that Muhammad (peace be upon him) is the final prophet foreshadowed in earlier scriptures.", correct: true },
-                { text: "Insist that only her tradition is correct.", correct: false },
-                { text: "Criticise the Torah itself.", correct: false }
-            ]
-        },
-        "Hinduism": {
-            context: "Ananya believes in many gods. How do you approach the conversation?",
-            options: [
-                { text: "Introduce Tawhid — the Oneness of God — and the unity behind all creation.", correct: true },
-                { text: "Accept every deity as equally valid.", correct: false },
-                { text: "Tell her outright that her religion is false.", correct: false }
-            ]
-        },
-        "Buddhism": {
-            context: "Tara follows the Middle Path but does not believe in a Creator. What do you share?",
-            options: [
-                { text: "Show that belief in God gives lasting purpose and that Islam completes the spiritual journey.", correct: true },
-                { text: "Say Buddhism is superior to Islam.", correct: false },
-                { text: "Dive into abstract philosophical debate.", correct: false }
-            ]
-        },
-        "Sikhism": {
-            context: "Simran believes in one God but rejects the finality of prophethood. How do you respond?",
-            options: [
-                { text: "Show that the Qur'an confirms earlier scriptures and that Muhammad (pbuh) is the Seal of the Prophets.", correct: true },
-                { text: "Dismiss Sikh teachings entirely.", correct: false },
-                { text: "Ignore her beliefs and move on.", correct: false }
-            ]
-        },
-        "Taoism": {
-            context: "Mei follows the Tao but does not see a personal God. What do you share?",
-            options: [
-                { text: "Discuss how Islam teaches that God is near and answers the sincere seeker.", correct: true },
-                { text: "Criticise her philosophy harshly.", correct: false },
-                { text: "Claim Taoism is not a real path.", correct: false }
-            ]
-        },
-        "Shinto": {
-            context: "Hana focuses on nature spirits and ancestral reverence. How do you approach?",
-            options: [
-                { text: "Point out that all creation points to one Creator, and Islam teaches gratitude to Him.", correct: true },
-                { text: "Call her beliefs childish.", correct: false },
-                { text: "Agree with everything she says without question.", correct: false }
-            ]
-        },
-        "Zoroastrianism": {
-            context: "Yasmin believes in a good god and an evil god. How do you clarify?",
-            options: [
-                { text: "Explain that God is One, All-Powerful and All-Merciful, and that evil is a test from Him.", correct: true },
-                { text: "Declare Zoroastrianism false without explanation.", correct: false },
-                { text: "Accept dualism as valid.", correct: false }
-            ]
-        },
-        "Jainism": {
-            context: "Nisha practises non-violence and ascetic discipline. What do you share?",
-            options: [
-                { text: "Show that Islam also teaches mercy and kindness, balanced with life in this world.", correct: true },
-                { text: "Criticise her practices as extreme.", correct: false },
-                { text: "Say Jainism is completely wrong.", correct: false }
-            ]
-        },
-        "Traditional African": {
-            context: "Amara follows ancestral traditions and community rites. How do you connect?",
-            options: [
-                { text: "Share that Islam honours family and community, and that prophets were sent to every nation.", correct: true },
-                { text: "Tell her her ancestors were simply wrong.", correct: false },
-                { text: "Dismiss her traditions without listening.", correct: false }
-            ]
-        },
-        "Agnosticism": {
-            context: "Chloe feels the truth about God is ultimately unknowable. How do you approach?",
-            options: [
-                { text: "Highlight the fine-tuning of the cosmos and the innate human longing for meaning beyond matter.", correct: true },
-                { text: "Agree that searching for absolute truth is pointless.", correct: false },
-                { text: "Tell her that uncertainty itself is a sin.", correct: false }
-            ]
-        },
-        "Atheism": {
-            context: "Avery rejects any Creator and attributes everything to chance. What do you address?",
-            options: [
-                { text: "Examine the problem of infinite regress and the need for a necessary First Cause.", correct: true },
-                { text: "Argue aggressively about historical details.", correct: false },
-                { text: "Concede that only material things exist.", correct: false }
-            ]
-        }
+        "Christianity": [
+            {
+                context: "Sophie believes Jesus is God's son. How do you respond gently?",
+                options: [
+                    { text: "Share that Jesus (peace be upon him) was a noble prophet and servant of God, not divine.", correct: true },
+                    { text: "Agree that Jesus is God and accept her view fully.", correct: false },
+                    { text: "Change the subject and avoid the question.", correct: false }
+                ]
+            },
+            {
+                context: "Sophie asks why Muslims do not accept the Trinity. What is the clearest reply?",
+                options: [
+                    { text: "Explain that God is One, without partners or equals, and that the Trinity conflicts with pure monotheism.", correct: true },
+                    { text: "Say the Trinity is too complicated so it must be true.", correct: false },
+                    { text: "Attack the Church history instead of answering the question.", correct: false }
+                ]
+            },
+            {
+                context: "Sophie says salvation only comes through the cross. How do you address this?",
+                options: [
+                    { text: "Share that God is Most Merciful and accepts sincere repentance; no one else needs to bear our sins.", correct: true },
+                    { text: "Insist that Christians are completely lost without discussion.", correct: false },
+                    { text: "Agree that the cross is the only path and leave it there.", correct: false }
+                ]
+            }
+        ],
+        "Judaism": [
+            {
+                context: "Leah follows the Torah but does not accept prophethood after Moses. What do you say?",
+                options: [
+                    { text: "Explain that Muhammad (peace be upon him) is the final prophet foreshadowed in earlier scriptures.", correct: true },
+                    { text: "Insist that only her tradition is correct.", correct: false },
+                    { text: "Criticise the Torah itself.", correct: false }
+                ]
+            },
+            {
+                context: "Leah wonders why a new revelation was needed after the Torah. How do you reply?",
+                options: [
+                    { text: "Explain that previous messages were for specific peoples and times; the final message is for all humanity.", correct: true },
+                    { text: "Claim the Torah has no value today.", correct: false },
+                    { text: "Avoid the topic and talk about culture instead.", correct: false }
+                ]
+            },
+            {
+                context: "Leah asks whether Islam respects the Children of Israel. What do you share?",
+                options: [
+                    { text: "Affirm that many prophets were sent to them and that the Qur'an honours their rightful place in history.", correct: true },
+                    { text: "Say they lost all favour and deserve no respect.", correct: false },
+                    { text: "Change the subject to politics.", correct: false }
+                ]
+            }
+        ],
+        "Hinduism": [
+            {
+                context: "Ananya believes in many gods. How do you approach the conversation?",
+                options: [
+                    { text: "Introduce Tawhid — the Oneness of God — and the unity behind all creation.", correct: true },
+                    { text: "Accept every deity as equally valid.", correct: false },
+                    { text: "Tell her outright that her religion is false.", correct: false }
+                ]
+            },
+            {
+                context: "Ananya asks if Islam allows any form of idol worship. What do you answer?",
+                options: [
+                    { text: "Clarify that worship is due to the Creator alone; images and statues cannot benefit or harm.", correct: true },
+                    { text: "Say a little idol worship is harmless if the intention is pure.", correct: false },
+                    { text: "Mock her practices without explaining why.", correct: false }
+                ]
+            },
+            {
+                context: "Ananya feels the divine is present in everything. How do you guide the discussion?",
+                options: [
+                    { text: "Distinguish between recognising God's signs in creation and directing worship to creation itself.", correct: true },
+                    { text: "Agree that everything is equally divine.", correct: false },
+                    { text: "Dismiss her feeling as nonsense.", correct: false }
+                ]
+            }
+        ],
+        "Buddhism": [
+            {
+                context: "Tara follows the Middle Path but does not believe in a Creator. What do you share?",
+                options: [
+                    { text: "Show that belief in God gives lasting purpose and that Islam completes the spiritual journey.", correct: true },
+                    { text: "Say Buddhism is superior to Islam.", correct: false },
+                    { text: "Dive into abstract philosophical debate.", correct: false }
+                ]
+            },
+            {
+                context: "Tara says suffering ends only by extinguishing desire. How do you respond?",
+                options: [
+                    { text: "Share that Islam teaches balance: purifying the heart while still engaging the world with gratitude to God.", correct: true },
+                    { text: "Insist that desire itself is evil and must be crushed.", correct: false },
+                    { text: "Ignore her point and list Islamic rituals.", correct: false }
+                ]
+            },
+            {
+                context: "Tara asks what happens after death if there is no permanent soul. What do you offer?",
+                options: [
+                    { text: "Explain accountability before God, resurrection, and the hope of mercy for those who strive sincerely.", correct: true },
+                    { text: "Say nothing matters after death so the question is useless.", correct: false },
+                    { text: "Attack Buddhist cosmology without offering an alternative.", correct: false }
+                ]
+            }
+        ],
+        "Sikhism": [
+            {
+                context: "Simran believes in one God but rejects the finality of prophethood. How do you respond?",
+                options: [
+                    { text: "Show that the Qur'an confirms earlier scriptures and that Muhammad (pbuh) is the Seal of the Prophets.", correct: true },
+                    { text: "Dismiss Sikh teachings entirely.", correct: false },
+                    { text: "Ignore her beliefs and move on.", correct: false }
+                ]
+            },
+            {
+                context: "Simran asks why a final messenger was necessary. What do you explain?",
+                options: [
+                    { text: "Explain that previous messages were altered or limited; the final revelation preserves the pure message for all time.", correct: true },
+                    { text: "Claim all previous scriptures are worthless.", correct: false },
+                    { text: "Say the question itself shows she is closed-minded.", correct: false }
+                ]
+            },
+            {
+                context: "Simran values service (seva) highly. How do you connect with this?",
+                options: [
+                    { text: "Affirm that Islam also places great weight on serving others and that true service is linked to serving the One God.", correct: true },
+                    { text: "Say service without the right creed has no value at all.", correct: false },
+                    { text: "Change the topic to something unrelated.", correct: false }
+                ]
+            }
+        ],
+        "Taoism": [
+            {
+                context: "Mei follows the Tao but does not see a personal God. What do you share?",
+                options: [
+                    { text: "Discuss how Islam teaches that God is near and answers the sincere seeker.", correct: true },
+                    { text: "Criticise her philosophy harshly.", correct: false },
+                    { text: "Claim Taoism is not a real path.", correct: false }
+                ]
+            },
+            {
+                context: "Mei speaks of flowing with the natural order. How do you respond?",
+                options: [
+                    { text: "Share that living in harmony with the way God designed creation is praiseworthy, while recognising the Designer.", correct: true },
+                    { text: "Reject any idea of natural order as un-Islamic.", correct: false },
+                    { text: "Agree that the flow itself is the ultimate reality.", correct: false }
+                ]
+            },
+            {
+                context: "Mei asks whether a personal relationship with God is possible. What do you say?",
+                options: [
+                    { text: "Explain that God is closer than one's own self and invites intimate, sincere conversation through prayer.", correct: true },
+                    { text: "Say God is too distant for any relationship.", correct: false },
+                    { text: "Avoid the question and talk about philosophy only.", correct: false }
+                ]
+            }
+        ],
+        "Shinto": [
+            {
+                context: "Hana focuses on nature spirits and ancestral reverence. How do you approach?",
+                options: [
+                    { text: "Point out that all creation points to one Creator, and Islam teaches gratitude to Him.", correct: true },
+                    { text: "Call her beliefs childish.", correct: false },
+                    { text: "Agree with everything she says without question.", correct: false }
+                ]
+            },
+            {
+                context: "Hana feels peace when honouring her ancestors. How do you guide her?",
+                options: [
+                    { text: "Affirm that honouring parents and ancestors is good, while directing worship only to the Creator.", correct: true },
+                    { text: "Tell her ancestral remembrance is completely forbidden.", correct: false },
+                    { text: "Encourage her to treat ancestors as divine.", correct: false }
+                ]
+            },
+            {
+                context: "Hana asks if nature itself can be sacred. What do you reply?",
+                options: [
+                    { text: "Explain that nature is a sign of God and should be respected, yet worship belongs to the One who created it.", correct: true },
+                    { text: "Say nature has no special value.", correct: false },
+                    { text: "Agree that spirits inhabit every tree and rock.", correct: false }
+                ]
+            }
+        ],
+        "Zoroastrianism": [
+            {
+                context: "Yasmin believes in a good god and an evil god. How do you clarify?",
+                options: [
+                    { text: "Explain that God is One, All-Powerful and All-Merciful, and that evil is a test from Him.", correct: true },
+                    { text: "Declare Zoroastrianism false without explanation.", correct: false },
+                    { text: "Accept dualism as valid.", correct: false }
+                ]
+            },
+            {
+                context: "Yasmin asks why a good God would allow evil. What do you share?",
+                options: [
+                    { text: "Explain that this life is a test; hardship can purify, elevate, or reveal what is in the heart.", correct: true },
+                    { text: "Say God is not fully in control of evil.", correct: false },
+                    { text: "Dismiss the question as unimportant.", correct: false }
+                ]
+            },
+            {
+                context: "Yasmin values the battle between light and darkness. How do you connect?",
+                options: [
+                    { text: "Share that the real struggle is within the soul — choosing obedience to the One God over lower desires.", correct: true },
+                    { text: "Agree that two equal forces permanently compete.", correct: false },
+                    { text: "Ignore her framework entirely.", correct: false }
+                ]
+            }
+        ],
+        "Jainism": [
+            {
+                context: "Nisha practises non-violence and ascetic discipline. What do you share?",
+                options: [
+                    { text: "Show that Islam also teaches mercy and kindness, balanced with life in this world.", correct: true },
+                    { text: "Criticise her practices as extreme.", correct: false },
+                    { text: "Say Jainism is completely wrong.", correct: false }
+                ]
+            },
+            {
+                context: "Nisha asks if Islam permits any harm to living beings. How do you answer?",
+                options: [
+                    { text: "Explain that unnecessary harm is forbidden, yet lawful need (food, self-defence) is permitted with gratitude.", correct: true },
+                    { text: "Claim all animal life may be treated without limit.", correct: false },
+                    { text: "Avoid the ethical question.", correct: false }
+                ]
+            },
+            {
+                context: "Nisha values self-discipline highly. How do you relate?",
+                options: [
+                    { text: "Affirm that purifying the self is central in Islam, guided by revelation rather than extreme self-denial alone.", correct: true },
+                    { text: "Say discipline has no place in a balanced life.", correct: false },
+                    { text: "Push her toward even harsher practices.", correct: false }
+                ]
+            }
+        ],
+        "Traditional African": [
+            {
+                context: "Amara follows ancestral traditions and community rites. How do you connect?",
+                options: [
+                    { text: "Share that Islam honours family and community, and that prophets were sent to every nation.", correct: true },
+                    { text: "Tell her her ancestors were simply wrong.", correct: false },
+                    { text: "Dismiss her traditions without listening.", correct: false }
+                ]
+            },
+            {
+                context: "Amara asks whether her people's history has any place in God's plan. What do you say?",
+                options: [
+                    { text: "Affirm that God sent guidance to every nation; the final message invites all peoples without erasing their dignity.", correct: true },
+                    { text: "Claim only one ethnicity was ever guided.", correct: false },
+                    { text: "Change the subject to modern politics.", correct: false }
+                ]
+            },
+            {
+                context: "Amara feels the presence of ancestral spirits. How do you respond gently?",
+                options: [
+                    { text: "Distinguish between honouring the dead and seeking help from them; help is sought from God alone.", correct: true },
+                    { text: "Agree that spirits should be worshipped.", correct: false },
+                    { text: "Ridicule the idea without offering clarity.", correct: false }
+                ]
+            }
+        ],
+        "Agnosticism": [
+            {
+                context: "Chloe feels the truth about God is ultimately unknowable. How do you approach?",
+                options: [
+                    { text: "Highlight the fine-tuning of the cosmos and the innate human longing for meaning beyond matter.", correct: true },
+                    { text: "Agree that searching for absolute truth is pointless.", correct: false },
+                    { text: "Tell her that uncertainty itself is a sin.", correct: false }
+                ]
+            },
+            {
+                context: "Chloe says she needs proof before believing anything. What do you offer?",
+                options: [
+                    { text: "Point to the order of the universe, human conscience, and the coherence of revelation as signs inviting reflection.", correct: true },
+                    { text: "Demand she believe without any reasoning.", correct: false },
+                    { text: "Say faith requires abandoning all thought.", correct: false }
+                ]
+            },
+            {
+                context: "Chloe wonders why a loving God would remain hidden. How do you reply?",
+                options: [
+                    { text: "Explain that God makes Himself known through creation, revelation, and the heart that seeks sincerely.", correct: true },
+                    { text: "Claim God is indifferent to human seeking.", correct: false },
+                    { text: "Avoid the emotional weight of her question.", correct: false }
+                ]
+            }
+        ],
+        "Atheism": [
+            {
+                context: "Avery rejects any Creator and attributes everything to chance. What do you address?",
+                options: [
+                    { text: "Examine the problem of infinite regress and the need for a necessary First Cause.", correct: true },
+                    { text: "Argue aggressively about historical details.", correct: false },
+                    { text: "Concede that only material things exist.", correct: false }
+                ]
+            },
+            {
+                context: "Avery says morality is just a social construct. How do you respond?",
+                options: [
+                    { text: "Ask how objective right and wrong can exist without a higher source, and point to the moral law written in human nature.", correct: true },
+                    { text: "Agree that morality has no real foundation.", correct: false },
+                    { text: "Attack her character instead of the idea.", correct: false }
+                ]
+            },
+            {
+                context: "Avery claims science has made God unnecessary. What do you share?",
+                options: [
+                    { text: "Clarify that science describes how the universe works; it does not answer why there is a universe or who authored its laws.", correct: true },
+                    { text: "Reject science as the enemy of faith.", correct: false },
+                    { text: "Concede that science has settled the question of God.", correct: false }
+                ]
+            }
+        ]
     };
 
     // ----- STATE -----
@@ -645,29 +1002,26 @@
 
     const aliCounterEl = document.getElementById('aliCounter');
     const DevilCounterEl = document.getElementById('DevilCounter');
+    const splashOverlay = document.getElementById('splashOverlay');
 
     // Random integer inclusive
     function randInt(min, max) {
         return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
-    // Generate varied starting conviction (20–75, not uniform)
+    // Generate varied starting conviction (20–80, not uniform)
     function randomStartImaan() {
-        // Slightly skewed toward mid-range openness
         const roll = Math.random();
-        if (roll < 0.25) return randInt(20, 35);      // more closed
-        if (roll < 0.55) return randInt(36, 55);      // cautious
-        if (roll < 0.85) return randInt(56, 70);      // open
-        return randInt(71, 80);                        // quite receptive
+        if (roll < 0.25) return randInt(20, 35);
+        if (roll < 0.55) return randInt(36, 55);
+        if (roll < 0.85) return randInt(56, 70);
+        return randInt(71, 80);
     }
 
-    // Person-specific vulnerability to whispers (used for Devil drop)
+    // Person-specific vulnerability to whispers
     function randomDevilDrop(person) {
-        // Base drop 12–28, modulated a little by current state
         let base = randInt(12, 28);
-        // Those already low are a bit more vulnerable
         if (person.imaan < 40) base = Math.min(35, base + randInt(0, 6));
-        // Those high have a small chance of resisting more
         if (person.imaan > 70 && Math.random() < 0.35) base = Math.max(8, base - randInt(4, 10));
         return base;
     }
@@ -819,13 +1173,16 @@
         if (gameOver) return;
         
         const p = people[personIdx];
-        const strat = STRATEGIES[p.religion];
-        if (!strat) {
+        const variants = STRATEGIES[p.religion];
+        if (!variants || !variants.length) {
             lastAliMsg = `⚠️ Brief pause while speaking with ${p.name}.`;
             currentPlayer = 1;
             renderBoard();
             return;
         }
+
+        // Pick a random conversation variant so repeat meetings stay fresh
+        const strat = variants[Math.floor(Math.random() * variants.length)];
 
         modalPerson.innerHTML = `Speaking with <strong>${p.name}</strong> (Rm ${p.room} · ${p.symbol} ${p.religion})`;
         modalContext.textContent = strat.context;
@@ -858,7 +1215,6 @@
     function handleStrategyChoice(personIdx, isCorrect) {
         modal.classList.remove('active');
         
-        // Variable gain on correct answer (18–28) for more natural feel
         const gain = isCorrect ? randInt(18, 28) : -randInt(18, 28);
         people[personIdx].imaan = Math.min(100, Math.max(0, people[personIdx].imaan + gain));
 
@@ -972,18 +1328,36 @@
         document.getElementById('overlay').classList.toggle('open');
     };
 
-    modal.addEventListener('click', function(e) {
-        if (e.target === modal) closeStrategyModal();
-    });
+    // Close splash and start
+    function dismissSplash() {
+        splashOverlay.classList.add('hidden');
+        setTimeout(() => {
+            splashOverlay.style.display = 'none';
+        }, 380);
+    }
 
+    document.getElementById('startTrainingBtn').addEventListener('click', dismissSplash);
+
+    // Also allow Enter / Escape to dismiss splash
     document.addEventListener('keydown', function(e) {
+        if (!splashOverlay.classList.contains('hidden')) {
+            if (e.key === 'Enter' || e.key === 'Escape') {
+                dismissSplash();
+            }
+            return;
+        }
         if (e.key === 'Enter' && !gameOver && currentPlayer === 0 && !modal.classList.contains('active')) {
             meetAndChat();
         }
     });
 
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeStrategyModal();
+    });
+
     // ----- INIT -----
     resetGame();
+    // Splash stays visible until user clicks "Begin Training"
 })();
 </script>
 </body>
