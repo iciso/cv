@@ -79,7 +79,7 @@
             background: #e8f5e9;
             color: #1a7a4a;
         }
-        .stat-badge.Devil {
+        .stat-badge.devil {
             background: #ffebee;
             color: #c0392b;
         }
@@ -246,7 +246,7 @@
             min-height: 52px;
         }
         .center-msg-box.ali-box { border-left: 5px solid #27ae60; }
-        .center-msg-box.Devil-box { border-left: 5px solid #c0392b; }
+        .center-msg-box.devil-box { border-left: 5px solid #c0392b; }
         .center-msg-box .title {
             font-size: 0.78rem;
             font-weight: 700;
@@ -591,7 +591,7 @@
             <span class="subtitle">Working Women's Hostel</span>
             <div class="live-stats">
                 <div class="stat-badge ali">Guided: <span id="aliCounter">0</span></div>
-                <div class="stat-badge Devil">Confused: <span id="DevilCounter">0</span></div>
+                <div class="stat-badge devil">Confused: <span id="devilCounter">0</span></div>
             </div>
         </div>
         <button class="hamburger" onclick="toggleOverlay()" aria-label="Instructions">☰</button>
@@ -662,7 +662,7 @@
         { name: "Avery", religion: "Atheism", symbol: "⚛️", room: 112 }
     ];
 
-    // Multiple conversation variants per worldview so meetings stay fresh
+    // Multiple conversation variants per worldview so meetings stay fresh (5 each)
     const STRATEGIES = {
         "Christianity": [
             {
@@ -687,6 +687,22 @@
                     { text: "Share that God is Most Merciful and accepts sincere repentance; no one else needs to bear our sins.", correct: true },
                     { text: "Insist that Christians are completely lost without discussion.", correct: false },
                     { text: "Agree that the cross is the only path and leave it there.", correct: false }
+                ]
+            },
+            {
+                context: "Sophie wonders whether the Gospel accounts are fully preserved. How do you reply?",
+                options: [
+                    { text: "Note with respect that earlier scriptures were altered over time, while the Qur'an was protected as the final criterion.", correct: true },
+                    { text: "Claim every page of every Bible is identical and unchanged.", correct: false },
+                    { text: "Mock the Gospels without offering any guidance.", correct: false }
+                ]
+            },
+            {
+                context: "Sophie asks how a Muslim can love Jesus. What do you share?",
+                options: [
+                    { text: "Explain that loving and honouring Jesus (peace be upon him) as a great prophet is required in Islam.", correct: true },
+                    { text: "Say Muslims reject Jesus entirely.", correct: false },
+                    { text: "Avoid the question and talk only about law.", correct: false }
                 ]
             }
         ],
@@ -714,6 +730,22 @@
                     { text: "Say they lost all favour and deserve no respect.", correct: false },
                     { text: "Change the subject to politics.", correct: false }
                 ]
+            },
+            {
+                context: "Leah is concerned about the continuity of the covenant. How do you respond?",
+                options: [
+                    { text: "Share that the covenant of pure monotheism continues, now sealed with the final messenger for all nations.", correct: true },
+                    { text: "Claim the covenant was cancelled with no further purpose.", correct: false },
+                    { text: "Dismiss her concern as outdated.", correct: false }
+                ]
+            },
+            {
+                context: "Leah asks if dietary laws and purity have any parallel in Islam. What do you say?",
+                options: [
+                    { text: "Explain that Islam also has clear guidance on lawful food and purification, rooted in the same monotheistic tradition.", correct: true },
+                    { text: "Say all previous dietary laws are meaningless.", correct: false },
+                    { text: "Ignore the shared ethical concern.", correct: false }
+                ]
             }
         ],
         "Hinduism": [
@@ -739,6 +771,22 @@
                     { text: "Distinguish between recognising God's signs in creation and directing worship to creation itself.", correct: true },
                     { text: "Agree that everything is equally divine.", correct: false },
                     { text: "Dismiss her feeling as nonsense.", correct: false }
+                ]
+            },
+            {
+                context: "Ananya asks about the cycle of rebirth. How do you respond?",
+                options: [
+                    { text: "Share that each soul lives once in this world, then faces accountability and the mercy of God.", correct: true },
+                    { text: "Accept endless rebirth without question.", correct: false },
+                    { text: "Ridicule the idea without offering an alternative.", correct: false }
+                ]
+            },
+            {
+                context: "Ananya values devotion (bhakti) deeply. How do you connect?",
+                options: [
+                    { text: "Affirm that sincere devotion is central in Islam — directed solely to the One God who hears every prayer.", correct: true },
+                    { text: "Say devotion without philosophy is useless.", correct: false },
+                    { text: "Encourage devotion to multiple deities.", correct: false }
                 ]
             }
         ],
@@ -766,6 +814,22 @@
                     { text: "Say nothing matters after death so the question is useless.", correct: false },
                     { text: "Attack Buddhist cosmology without offering an alternative.", correct: false }
                 ]
+            },
+            {
+                context: "Tara values compassion (karuna) highly. How do you relate?",
+                options: [
+                    { text: "Affirm that mercy and compassion are among God's names and are required of every believer.", correct: true },
+                    { text: "Claim compassion without creed has no worth.", correct: false },
+                    { text: "Change the subject to argument.", correct: false }
+                ]
+            },
+            {
+                context: "Tara asks whether meditation has a place in a theistic path. What do you say?",
+                options: [
+                    { text: "Explain that quiet remembrance of God (dhikr) and sincere reflection are encouraged as ways to purify the heart.", correct: true },
+                    { text: "Reject all stillness as foreign.", correct: false },
+                    { text: "Equate every meditation technique with worship of the self.", correct: false }
+                ]
             }
         ],
         "Sikhism": [
@@ -791,6 +855,22 @@
                     { text: "Affirm that Islam also places great weight on serving others and that true service is linked to serving the One God.", correct: true },
                     { text: "Say service without the right creed has no value at all.", correct: false },
                     { text: "Change the topic to something unrelated.", correct: false }
+                ]
+            },
+            {
+                context: "Simran asks about equality of all people before God. What do you share?",
+                options: [
+                    { text: "Confirm that in Islam the only distinction is piety; no race or lineage is superior.", correct: true },
+                    { text: "Claim some groups are inherently higher.", correct: false },
+                    { text: "Avoid the social dimension of faith.", correct: false }
+                ]
+            },
+            {
+                context: "Simran wonders whether the Guru Granth Sahib and the Qur'an can both be final. How do you reply?",
+                options: [
+                    { text: "Explain with respect that finality belongs to one complete, protected revelation for all humanity.", correct: true },
+                    { text: "Attack Sikh scripture without explanation.", correct: false },
+                    { text: "Say both are equally final and leave the contradiction.", correct: false }
                 ]
             }
         ],
@@ -818,6 +898,22 @@
                     { text: "Say God is too distant for any relationship.", correct: false },
                     { text: "Avoid the question and talk about philosophy only.", correct: false }
                 ]
+            },
+            {
+                context: "Mei values simplicity and non-attachment. How do you connect?",
+                options: [
+                    { text: "Affirm that Islam encourages detachment from excess and a simple life oriented toward the lasting Hereafter.", correct: true },
+                    { text: "Insist that wealth and status are the real goals.", correct: false },
+                    { text: "Dismiss simplicity as weakness.", correct: false }
+                ]
+            },
+            {
+                context: "Mei asks if the Tao and the will of God are the same. How do you reply?",
+                options: [
+                    { text: "Clarify that the true 'Way' is the path God revealed; recognising a personal, willing Creator completes the insight.", correct: true },
+                    { text: "Equate them without any distinction.", correct: false },
+                    { text: "Reject every philosophical insight out of hand.", correct: false }
+                ]
             }
         ],
         "Shinto": [
@@ -843,6 +939,22 @@
                     { text: "Explain that nature is a sign of God and should be respected, yet worship belongs to the One who created it.", correct: true },
                     { text: "Say nature has no special value.", correct: false },
                     { text: "Agree that spirits inhabit every tree and rock.", correct: false }
+                ]
+            },
+            {
+                context: "Hana wonders about purity rituals before approaching the sacred. How do you respond?",
+                options: [
+                    { text: "Share that Islam also teaches physical and spiritual purification before standing before God in prayer.", correct: true },
+                    { text: "Dismiss all ritual purity as empty.", correct: false },
+                    { text: "Claim only one culture ever understood purity.", correct: false }
+                ]
+            },
+            {
+                context: "Hana asks whether gratitude to the land has a place in faith. What do you say?",
+                options: [
+                    { text: "Affirm that gratitude for every blessing — land, food, life — is directed ultimately to the Giver of those blessings.", correct: true },
+                    { text: "Say the land itself should be thanked as a deity.", correct: false },
+                    { text: "Ignore the value of gratitude.", correct: false }
                 ]
             }
         ],
@@ -870,6 +982,22 @@
                     { text: "Agree that two equal forces permanently compete.", correct: false },
                     { text: "Ignore her framework entirely.", correct: false }
                 ]
+            },
+            {
+                context: "Yasmin asks about free will in the face of evil. How do you reply?",
+                options: [
+                    { text: "Affirm that humans are responsible for their choices, while God remains the ultimate authority over all outcomes.", correct: true },
+                    { text: "Claim humans have no real choice.", correct: false },
+                    { text: "Say evil is an independent creator.", correct: false }
+                ]
+            },
+            {
+                context: "Yasmin wonders whether fire and light can symbolise the divine. What do you say?",
+                options: [
+                    { text: "Acknowledge light as a beautiful metaphor, while clarifying that the Creator is not confined to any created symbol.", correct: true },
+                    { text: "Encourage treating fire as an object of worship.", correct: false },
+                    { text: "Reject every symbol without nuance.", correct: false }
+                ]
             }
         ],
         "Jainism": [
@@ -895,6 +1023,22 @@
                     { text: "Affirm that purifying the self is central in Islam, guided by revelation rather than extreme self-denial alone.", correct: true },
                     { text: "Say discipline has no place in a balanced life.", correct: false },
                     { text: "Push her toward even harsher practices.", correct: false }
+                ]
+            },
+            {
+                context: "Nisha asks about the goal of liberation from the cycle of rebirth. What do you offer?",
+                options: [
+                    { text: "Share the Islamic vision of a single life, accountability, and everlasting nearness to God for those who succeed.", correct: true },
+                    { text: "Accept endless rebirth as the only model.", correct: false },
+                    { text: "Dismiss her spiritual goal without alternative.", correct: false }
+                ]
+            },
+            {
+                context: "Nisha wonders whether truthfulness (satya) is absolute. How do you respond?",
+                options: [
+                    { text: "Confirm that truthfulness is a core virtue in Islam, rooted in the names of God who is the Truth.", correct: true },
+                    { text: "Say truth can be discarded whenever convenient.", correct: false },
+                    { text: "Avoid ethical common ground.", correct: false }
                 ]
             }
         ],
@@ -922,6 +1066,22 @@
                     { text: "Agree that spirits should be worshipped.", correct: false },
                     { text: "Ridicule the idea without offering clarity.", correct: false }
                 ]
+            },
+            {
+                context: "Amara values communal solidarity deeply. How do you relate?",
+                options: [
+                    { text: "Affirm that the community of believers is central in Islam, bound by mutual care and shared responsibility before God.", correct: true },
+                    { text: "Promote radical individualism only.", correct: false },
+                    { text: "Ignore the social fabric of faith.", correct: false }
+                ]
+            },
+            {
+                context: "Amara asks if traditional wisdom has any standing beside revelation. What do you reply?",
+                options: [
+                    { text: "Explain that beneficial customs that do not conflict with pure monotheism can be retained, while worship remains for God alone.", correct: true },
+                    { text: "Demand total erasure of every local custom.", correct: false },
+                    { text: "Place tradition above revelation.", correct: false }
+                ]
             }
         ],
         "Agnosticism": [
@@ -948,6 +1108,22 @@
                     { text: "Claim God is indifferent to human seeking.", correct: false },
                     { text: "Avoid the emotional weight of her question.", correct: false }
                 ]
+            },
+            {
+                context: "Chloe asks whether doubt can coexist with a sincere search. What do you say?",
+                options: [
+                    { text: "Affirm that honest questions are part of the path; the door of guidance remains open to the seeker.", correct: true },
+                    { text: "Condemn every doubt as final disbelief.", correct: false },
+                    { text: "Tell her to stop thinking altogether.", correct: false }
+                ]
+            },
+            {
+                context: "Chloe feels overwhelmed by conflicting religious claims. How do you guide her?",
+                options: [
+                    { text: "Invite her to examine the coherence, preservation, and transformative power of the final revelation with an open heart.", correct: true },
+                    { text: "Say all religions are equally true and false.", correct: false },
+                    { text: "Pressure her to choose without reflection.", correct: false }
+                ]
             }
         ],
         "Atheism": [
@@ -973,6 +1149,22 @@
                     { text: "Clarify that science describes how the universe works; it does not answer why there is a universe or who authored its laws.", correct: true },
                     { text: "Reject science as the enemy of faith.", correct: false },
                     { text: "Concede that science has settled the question of God.", correct: false }
+                ]
+            },
+            {
+                context: "Avery asks what evidence could ever justify belief. How do you reply?",
+                options: [
+                    { text: "Point to cumulative signs: cosmic order, consciousness, moral awareness, and a coherent revelation that addresses the whole human being.", correct: true },
+                    { text: "Say evidence is irrelevant to faith.", correct: false },
+                    { text: "Demand belief on threat alone.", correct: false }
+                ]
+            },
+            {
+                context: "Avery feels that suffering disproves a caring Creator. How do you respond?",
+                options: [
+                    { text: "Explain that this life is a brief test; suffering can reveal character, deepen reliance on God, and is never without wisdom.", correct: true },
+                    { text: "Claim God is powerless over suffering.", correct: false },
+                    { text: "Dismiss her pain as unimportant.", correct: false }
                 ]
             }
         ]
@@ -1001,7 +1193,7 @@
     const finalStraying = document.getElementById('finalStraying');
 
     const aliCounterEl = document.getElementById('aliCounter');
-    const DevilCounterEl = document.getElementById('DevilCounter');
+    const devilCounterEl = document.getElementById('devilCounter');
     const splashOverlay = document.getElementById('splashOverlay');
 
     // Random integer inclusive
@@ -1048,9 +1240,9 @@
                                 <div class="title">🟢 Aisha's Effort</div>
                                 <div class="text" id="aliMsgBox">${lastAliMsg}</div>
                             </div>
-                            <div class="center-msg-box Devil-box">
+                            <div class="center-msg-box devil-box">
                                 <div class="title">⚫ Devil's Whispers</div>
-                                <div class="text" id="DevilMsgBox">${lastDevilMsg}</div>
+                                <div class="text" id="devilMsgBox">${lastDevilMsg}</div>
                             </div>
                             <div class="dashboard-controls">
                                 <button class="btn btn-primary" id="rollBtn">💬 Meet in Lobby</button>
@@ -1100,7 +1292,7 @@
         const trueStraying = people.filter(p => p.imaan <= 0).length;
         
         aliCounterEl.textContent = trueReverts;
-        DevilCounterEl.textContent = trueStraying;
+        devilCounterEl.textContent = trueStraying;
 
         people.forEach((p, idx) => {
             const ownerEl = document.getElementById(`owner-${idx}`);
@@ -1181,8 +1373,24 @@
             return;
         }
 
-        // Pick a random conversation variant so repeat meetings stay fresh
-        const strat = variants[Math.floor(Math.random() * variants.length)];
+        // Prefer an unused conversation so the trainee keeps learning
+        if (!p.usedVariants) p.usedVariants = [];
+        let available = [];
+        for (let i = 0; i < variants.length; i++) {
+            if (!p.usedVariants.includes(i)) available.push(i);
+        }
+        let chosenIdx;
+        if (available.length > 0) {
+            chosenIdx = available[Math.floor(Math.random() * available.length)];
+        } else {
+            // All 5 already used — still pick one, but this meeting will resolve the person
+            chosenIdx = Math.floor(Math.random() * variants.length);
+        }
+        p.usedVariants.push(chosenIdx);
+        p.meetCount = (p.meetCount || 0) + 1;
+        p._pendingResolve = (p.meetCount >= 5 && p.imaan > 0 && p.imaan < 100);
+
+        const strat = variants[chosenIdx];
 
         modalPerson.innerHTML = `Speaking with <strong>${p.name}</strong> (Rm ${p.room} · ${p.symbol} ${p.religion})`;
         modalContext.textContent = strat.context;
@@ -1215,16 +1423,36 @@
     function handleStrategyChoice(personIdx, isCorrect) {
         modal.classList.remove('active');
         
+        const p = people[personIdx];
         const gain = isCorrect ? randInt(18, 28) : -randInt(18, 28);
-        people[personIdx].imaan = Math.min(100, Math.max(0, people[personIdx].imaan + gain));
+        p.imaan = Math.min(100, Math.max(0, p.imaan + gain));
+
+        // After 5 meetings, settle toward the nearer outcome so the endgame does not drag
+        let resolved = false;
+        if (p._pendingResolve && p.imaan > 0 && p.imaan < 100) {
+            if (p.imaan >= 50) {
+                p.imaan = 100;
+                resolved = true;
+            } else {
+                p.imaan = 0;
+                resolved = true;
+            }
+        }
+        p._pendingResolve = false;
 
         if (!gameStarted) gameStarted = true;
         turnCount++;
 
-        const name = people[personIdx].name;
-        const currentImaan = Math.round(people[personIdx].imaan);
+        const name = p.name;
+        const currentImaan = Math.round(p.imaan);
 
-        if (isCorrect) {
+        if (resolved) {
+            if (p.imaan >= 100) {
+                lastAliMsg = `✅ After several sincere meetings, ${name} reached full clarity (100%).`;
+            } else {
+                lastAliMsg = `❌ Despite the conversations, doubts settled and ${name} drifted fully into confusion.`;
+            }
+        } else if (isCorrect) {
             lastAliMsg = `✅ Wise words. ${name}'s clarity rose to ${currentImaan}%.`;
         } else {
             lastAliMsg = `❌ That approach missed the mark. ${name} is now at ${currentImaan}%.`;
@@ -1307,7 +1535,10 @@
     function resetGame() {
         people = ORIGINAL_PEOPLE.map(p => ({
             ...p,
-            imaan: randomStartImaan()
+            imaan: randomStartImaan(),
+            meetCount: 0,
+            usedVariants: [],
+            _pendingResolve: false
         }));
         currentPlayer = 0;
         gameOver = false;
