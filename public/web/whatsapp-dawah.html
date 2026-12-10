@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="theme-color" content="#075E54" />
+  <title>WhatsApp Dawah Practice</title>
+  <style>
+    :root {
+      --wa-green: #075E54;
+      --wa-green-dark: #054c44;
+      --wa-teal: #128C7E;
+      --wa-light: #DCF8C6;
+      --wa-bg: #E5DDD5;
+      --wa-white: #ffffff;
+      --wa-gray: #667781;
+      --wa-border: #e9edef;
+      --coach-bg: #fff8e6;
+      --coach-border: #e6c86a;
+      --good-bg: #e8f5e9;
+      --good-border: #81c784;
+      --weak-bg: #fff3e0;
+      --weak-border: #ffb74d;
+      --shadow: 0 1px 2px rgba(0,0,0,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #111b21;
+      color: #111;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--wa-bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0,0,0,0.35);
+    }
+    .header {
+      background: var(--wa-green);
+      color: #fff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .header .back {
+      background: none; border: none; color: #fff;
+      font-size: 1.35rem; cursor: pointer; padding: 4px 6px;
+    }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: #fff;
+      flex-shrink: 0;
+    }
+    .header-info { flex: 1; min-width: 0; }
+    .header-info .name {
+      font-weight: 600; font-size: 1.05rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-info .status { font-size: 0.78rem; opacity: 0.9; }
+    .header-actions { display: flex; gap: 4px; }
+    .header-actions button {
+      background: none; border: none; color: #fff;
+      font-size: 0.85rem; padding: 6px 8px; cursor: pointer;
+      border-radius: 6px;
+    }
+    .header-actions button:hover { background: rgba(255,255,255,0.12); }
+    .scenario-bar {
+      background: #f0f2f5;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--wa-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .scenario-bar label {
+      font-size: 0.78rem; color: var(--wa-gray); font-weight: 600;
+    }
+    .scenario-bar select {
+      flex: 1; min-width: 140px;
+      border: 1px solid #ccc; border-radius: 8px;
+      padding: 6px 10px; font-size: 0.9rem;
+      background: #fff;
+    }
+    .stage-pill {
+      font-size: 0.75rem; font-weight: 700;
+      background: #e8f5e9; color: #1b5e20;
+      padding: 4px 10px; border-radius: 20px;
+    }
+    .score-pill {
+      font-size: 0.75rem; font-weight: 700;
+      background: #e3f2fd; color: #0d47a1;
+      padding: 4px 10px; border-radius: 20px;
+    }
+    .chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 100px;
+      background-image:
+        linear-gradient(rgba(229,221,213,0.92), rgba(229,221,213,0.92)),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8beb3' fill-opacity='0.25'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .day-sep { text-align: center; margin: 12px 0; }
+    .day-sep span {
+      background: #fff; color: var(--wa-gray);
+      font-size: 0.75rem; padding: 4px 12px;
+      border-radius: 8px; box-shadow: var(--shadow);
+    }
+    .bubble {
+      max-width: 85%;
+      margin-bottom: 6px;
+      padding: 8px 10px 4px;
+      border-radius: 8px;
+      position: relative;
+      line-height: 1.4;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+      word-wrap: break-word;
+    }
+    .bubble.them {
+      background: var(--wa-white);
+      margin-right: auto;
+      border-top-left-radius: 0;
+    }
+    .bubble.me {
+      background: var(--wa-light);
+      margin-left: auto;
+      border-top-right-radius: 0;
+    }
+    .bubble .meta {
+      display: flex; justify-content: flex-end; align-items: center;
+      gap: 4px; margin-top: 2px;
+    }
+    .bubble .time { font-size: 0.68rem; color: var(--wa-gray); }
+    .bubble .ticks { font-size: 0.75rem; color: #53bdeb; }
+    .feedback {
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .feedback.good {
+      background: var(--good-bg);
+      border: 1px solid var(--good-border);
+      color: #1b5e20;
+    }
+    .feedback.partial {
+      background: #e3f2fd;
+      border: 1px solid #64b5f6;
+      color: #0d47a1;
+    }
+    .feedback.weak {
+      background: var(--weak-bg);
+      border: 1px solid var(--weak-border);
+      color: #e65100;
+    }
+    .feedback strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+    .coach {
+      background: var(--coach-bg);
+      border: 1px solid var(--coach-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: #5a4a1a;
+    }
+    .coach strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+      color: #8a6d1b;
+    }
+    .typing {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 14px;
+      background: #fff;
+      border-radius: 8px;
+      width: fit-content;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow);
+    }
+    .typing.show { display: flex; }
+    .typing span {
+      width: 7px; height: 7px; background: #999;
+      border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.15s; }
+    .typing span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+      30% { transform: translateY(-5px); opacity: 1; }
+    }
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px 4px;
+      background: #f0f2f5;
+      border-top: 1px solid var(--wa-border);
+    }
+    .suggestions:empty { display: none; }
+    .chip {
+      background: #fff;
+      border: 1px solid #cfd4d9;
+      border-radius: 18px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      color: var(--wa-green);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip:hover {
+      background: #e8f5e9;
+      border-color: var(--wa-teal);
+    }
+    .input-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 8px 10px 12px;
+      background: #f0f2f5;
+      border-top: 1px solid var(--wa-border);
+    }
+    .input-bar textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      border-radius: 22px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: none;
+      max-height: 100px;
+      min-height: 42px;
+      line-height: 1.35;
+      background: #fff;
+    }
+    .send-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--wa-green);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .send-btn:hover { background: var(--wa-green-dark); }
+    .overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .panel {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 100%;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.4rem 1.2rem;
+    }
+    .panel h2 {
+      font-size: 1.25rem;
+      color: var(--wa-green);
+      margin-bottom: 0.6rem;
+    }
+    .panel p, .panel li {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+    .panel ul { padding-left: 1.2rem; margin-bottom: 0.8rem; }
+    .panel .btn-row {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem;
+    }
+    .btn {
+      border: none; border-radius: 24px;
+      padding: 10px 18px; font-size: 0.95rem;
+      font-weight: 600; cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--wa-green); color: #fff; }
+    .btn-primary:hover { background: var(--wa-green-dark); }
+    .btn-ghost { background: #f0f2f5; color: #333; }
+    .scenario-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .scenario-card:hover, .scenario-card.active {
+      border-color: var(--wa-teal);
+      background: #f0faf8;
+    }
+    .scenario-card h3 {
+      font-size: 0.98rem;
+      color: var(--wa-green-dark);
+      margin-bottom: 4px;
+    }
+    .scenario-card p {
+      font-size: 0.84rem;
+      color: #555;
+      margin: 0;
+    }
+    .hint-banner {
+      background: #e3f2fd;
+      border-left: 4px solid #1976d2;
+      padding: 8px 12px;
+      margin: 0;
+      font-size: 0.85rem;
+      color: #0d47a1;
+      display: none;
+    }
+    .hint-banner.show { display: block; }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="header">
+    <button class="back" id="btnScenarios" title="Scenarios">☰</button>
+    <div class="avatar" id="avatar">A</div>
+    <div class="header-info">
+      <div class="name" id="contactName">Seeker</div>
+      <div class="status" id="statusLine">online</div>
+    </div>
+    <div class="header-actions">
+      <button id="btnHint" title="Hint">💡 Hint</button>
+      <button id="btnCoach" title="Coaching">🎓 Coach</button>
+      <button id="btnReset" title="Reset">↺</button>
+    </div>
+  </header>
+
+  <div class="scenario-bar">
+    <label>Scenario</label>
+    <select id="scenarioSelect"></select>
+    <span class="stage-pill" id="stagePill">Stage 1</span>
+    <span class="score-pill" id="scorePill">Wise: 0</span>
+  </div>
+
+  <div class="hint-banner" id="hintBanner"></div>
+
+  <div class="chat" id="chat">
+    <div class="day-sep"><span>Today</span></div>
+    <div class="typing" id="typing"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="suggestions" id="suggestions"></div>
+
+  <div class="input-bar">
+    <textarea id="msgInput" rows="1" placeholder="Type your reply as a Daee trainee…"></textarea>
+    <button class="send-btn" id="sendBtn" title="Send">➤</button>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="panel" id="panel"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  /*
+    Pedagogy:
+    - Seeker (computer) asks questions
+    - Trainee (user) answers
+    - System evaluates the reply (wise / partial / weak)
+    - Seeker reacts naturally + feedback card explains why
+    - Seeker asks a follow-up so the dialogue continues
+  */
+
+  const SCENARIOS = [
+    {
+      id: "tawhid",
+      title: "Tawhid — Oneness of God",
+      contact: "Alex",
+      avatar: "A",
+      stage: 1,
+      hint: "Affirm their sense of something higher. Explain Tawhid simply: God is unique, without partners or equals. Point to creation as a sign, and invite reflection.",
+      principles: [
+        "Listen first — they already sense transcendence.",
+        "Use simple language; avoid jargon until needed.",
+        "Point to signs in creation, not only doctrine.",
+        "Invite reflection instead of demanding agreement."
+      ],
+      // Words that indicate a wise Daee reply
+      goodSignals: ["one", "oneness", "unique", "creator", "without partner", "no partner", "no partners", "equals", "tawhid", "design", "designed", "signs", "creation", "universe", "not divided", "only he", "only god"],
+      weakSignals: ["stupid", "idiot", "wrong religion", "your religion is false", "just believe", "blind faith", "shut up", "idiot", "dumb"],
+      turns: [
+        {
+          question: "I've always felt there might be something higher… but why does Islam insist God is completely One, with no partners at all?",
+          reactions: {
+            wise: "That actually makes sense — a single source feels more coherent than competing powers. So when you say 'no partners,' does that also rule out the idea of God having a son or a family?",
+            partial: "I hear that God is One in your belief… but I'm still not clear why partners are impossible. Could you explain a bit more simply?",
+            weak: "I was hoping to hear your explanation. Reflective questions help later — first, could you share why Islam teaches pure Oneness?"
+          },
+          feedback: {
+            wise: "You answered the seeker's question with clear teaching on Oneness. Good Daee practice: clarity + dignity.",
+            partial: "You touched the topic but stayed too brief. Add a reason (creation, coherence) so the seeker learns something.",
+            weak: "The seeker asked for an explanation. Lead with teaching; questions back work better after you have answered."
+          },
+          suggestions: [
+            "God is One — without partners or equals",
+            "The order in the universe points to one Designer",
+            "Everything created points to a single Creator"
+          ]
+        },
+        {
+          question: "Okay… but many people say love can include a 'Son of God' without breaking unity. Why is that still a problem in Islam?",
+          reactions: {
+            wise: "I see — you're protecting the idea that the Creator is not in the same category as creation. That distinction is clearer now. What would you say to someone who feels closer to God through a human figure?",
+            partial: "So Islam is strict about not mixing Creator and creation… I follow partly. Can you give a simple everyday example?",
+            weak: "I'm not feeling answered yet. Could you address the 'Son of God' idea directly and kindly?"
+          },
+          feedback: {
+            wise: "You clarified Creator vs creation without attacking people who believe otherwise. That is wise Dawah.",
+            partial: "Direction was right, but an example or a softer bridge would help the seeker more.",
+            weak: "Stay on the question. Kindness and precision matter more than winning a point."
+          },
+          suggestions: [
+            "Creator and creation are not the same category",
+            "Love for prophets is required — worship is for God alone",
+            "A simple example: the painter is not the painting"
+          ]
+        },
+        {
+          question: "If God is so completely other… how can a person ever feel close to Him?",
+          reactions: {
+            wise: "That's reassuring — nearness through prayer and remembrance, not through making God human. I need to sit with this. Thank you for explaining patiently.",
+            partial: "Nearness without physical form is a new idea for me. Can you say what that looks like day to day?",
+            weak: "I'm still unsure. Help me understand closeness without compromising Oneness."
+          },
+          feedback: {
+            wise: "Beautiful close: you linked Tawhid to lived nearness (du'a, dhikr) without compromising transcendence.",
+            partial: "Good instinct. Name a concrete practice — prayer, sincere supplication, reflection on creation.",
+            weak: "Don't leave them with only negation. Offer how a Muslim experiences closeness."
+          },
+          suggestions: [
+            "God is closer than our own thoughts when we turn to Him",
+            "Prayer and sincere du'a are forms of nearness",
+            "Closeness does not require changing God's nature"
+          ]
+        }
+      ]
+    },
+    {
+      id: "quran",
+      title: "The Qur'an",
+      contact: "Sam",
+      avatar: "S",
+      stage: 1,
+      hint: "Respect earlier scriptures. Highlight preservation and the invitation to read. Avoid overclaiming; keep the tone open.",
+      principles: [
+        "Respect previous revelations.",
+        "Focus on preservation and the Qur'an's own claim.",
+        "Invite them to read a short passage themselves.",
+        "Avoid exaggerated claims; stick to strong, clear points."
+      ],
+      goodSignals: ["preserv", "memor", "unchanged", "original", "read", "verse", "translation", "arabic", "challenge", "final", "revelation", "respect"],
+      weakSignals: ["bible is fake", "your book is false", "stupid", "just read it", "blind"],
+      turns: [
+        {
+          question: "People say the Qur'an is a miracle. Honestly, why should I treat it differently from other religious books?",
+          reactions: {
+            wise: "Preservation is a fair point — I hadn't weighed that carefully. If I wanted to start reading without being overwhelmed, where would you suggest I begin?",
+            partial: "So one difference is how it was kept… okay. Is there something about its message itself that stands out to you?",
+            weak: "That didn't really help me compare carefully. Can you give one clear reason, respectfully?"
+          },
+          feedback: {
+            wise: "You gave a concrete reason (preservation) and stayed respectful toward other scriptures.",
+            partial: "You began well. Offer one clear distinction and an invitation to explore.",
+            weak: "Avoid blanket attacks on other books. Clarify one strong point with adab."
+          },
+          suggestions: [
+            "It has been remarkably preserved since revelation",
+            "I respect earlier scriptures too",
+            "A short passage is a good way to begin exploring"
+          ]
+        },
+        {
+          question: "Alright. What's a short passage that shows the kind of guidance you mean?",
+          reactions: {
+            wise: "Thank you — a small entry point feels doable. If I read that and still have hard questions, is that okay in your view?",
+            partial: "I can look that up. What should I be noticing when I read?",
+            weak: "I need a more specific suggestion — a chapter name or theme."
+          },
+          feedback: {
+            wise: "Practical and gentle — you lowered the barrier to engagement.",
+            partial: "Name a specific short surah or theme to make the next step easy.",
+            weak: "Vague advice is hard to follow. Be concrete and kind."
+          },
+          suggestions: [
+            "Begin with Al-Fatiha — seven short verses",
+            "Try a few verses from Ar-Rahman",
+            "Questions after reading are welcome"
+          ]
+        },
+        {
+          question: "One worry: some translations feel harsh. How do I know I'm not getting a skewed picture?",
+          reactions: {
+            wise: "Comparing translations and asking context questions seems responsible. I appreciate you not asking me to switch off my critical mind.",
+            partial: "So context and multiple translations matter… that helps a little.",
+            weak: "I still don't know how to read carefully. Guide me one step at a time."
+          },
+          feedback: {
+            wise: "You encouraged responsible reading — context, clarity, and patience. Excellent.",
+            partial: "Good direction. Mention context and reputable translations more clearly.",
+            weak: "Help them read wisely rather than telling them to simply accept."
+          },
+          suggestions: [
+            "Compare two clear translations side by side",
+            "Ask about context when a verse seems stark",
+            "Critical questions are part of sincere study"
+          ]
+        }
+      ]
+    },
+    {
+      id: "jesus",
+      title: "Jesus (peace be upon him)",
+      contact: "Maria",
+      avatar: "M",
+      stage: 2,
+      hint: "Warmly affirm love for Jesus. Muslims must honour him. Explain the difference about divinity gently, centred on pure monotheism.",
+      principles: [
+        "Never diminish Jesus (peace be upon him).",
+        "Affirm required love and respect for him in Islam.",
+        "Explain disagreement about divinity without hostility.",
+        "Keep the door open."
+      ],
+      goodSignals: ["love", "honour", "honor", "respect", "prophet", "messenger", "mary", "virgin", "peace be upon", "oneness", "worship god alone", "not divine", "mighty messenger"],
+      weakSignals: ["jesus is fake", "christians are wrong", "you worship a man", "stupid", "idol"],
+      turns: [
+        {
+          question: "I love Jesus. If I become Muslim, do I have to stop loving him?",
+          reactions: {
+            wise: "That is a relief to hear — love for Jesus is allowed and even required. Then why do Muslims reject calling him the Son of God?",
+            partial: "So Muslims do respect him… good. But I need that said more clearly and warmly.",
+            weak: "That answer felt cold toward Jesus. Can you try again with the love I mentioned in mind?"
+          },
+          feedback: {
+            wise: "You affirmed love for Jesus immediately. That builds trust before theology.",
+            partial: "Affirm love more explicitly — it is the heart of her question.",
+            weak: "Never sound as if Islam discards Jesus. Start with honour."
+          },
+          suggestions: [
+            "You do not have to stop loving Jesus",
+            "Loving and honouring him is required in Islam",
+            "He is a mighty messenger of God"
+          ]
+        },
+        {
+          question: "Then why not 'Son of God'? For me those words express closeness, not necessarily biology.",
+          reactions: {
+            wise: "I understand better — you're guarding language so God is not placed in a human category. The intent to honour God is clear even if our words differ.",
+            partial: "You're saying the title causes confusion about God's nature… I need a simpler comparison.",
+            weak: "Please address the title itself, kindly, without attacking Christians."
+          },
+          feedback: {
+            wise: "You explained the theological concern without hostility. Strong adab.",
+            partial: "Clarify Creator vs creation with a short, gentle example.",
+            weak: "Critique ideas, not people. Keep warmth toward her love for Jesus."
+          },
+          suggestions: [
+            "In Islam, God does not beget and is not begotten",
+            "The concern is pure Oneness, not less love for Jesus",
+            "Closeness to God does not require changing His nature"
+          ]
+        },
+        {
+          question: "What does the Qur'an actually say about Mary?",
+          reactions: {
+            wise: "I didn't know a chapter carries her name. That level of honour says a lot. Thank you for sharing that carefully.",
+            partial: "So Mary is respected… can you be more specific?",
+            weak: "I'd like a clear, respectful answer about Mary."
+          },
+          feedback: {
+            wise: "Highlighting Mary’s honour in the Qur’an often softens hearts. Well chosen.",
+            partial: "Mention the chapter named after her and her rank among women.",
+            weak: "Do not skip or minimise Mary — she matters deeply to this seeker."
+          },
+          suggestions: [
+            "An entire chapter is named after Mary",
+            "She is honoured as a woman of pure faith",
+            "Her story affirms the miraculous birth of Jesus"
+          ]
+        }
+      ]
+    },
+    {
+      id: "suffering",
+      title: "Suffering & Why God Allows Pain",
+      contact: "Chris",
+      avatar: "C",
+      stage: 2,
+      hint: "Begin with empathy. Do not minimise pain. Then gently introduce life as a test, unseen wisdom, and ultimate justice.",
+      principles: [
+        "Start with empathy — never lecture a hurting person.",
+        "Avoid clichés that sound dismissive.",
+        "Present life as a purposeful test, not random cruelty.",
+        "Leave room for mystery."
+      ],
+      goodSignals: ["test", "trial", "mercy", "justice", "hereafter", "afterlife", "patience", "understand", "pain is real", "not the full picture", "temporary", "wisdom", "sorry", "hard"],
+      weakSignals: ["just get over", "stop complaining", "your fault", "god hates", "easy for you"],
+      turns: [
+        {
+          question: "If God is so merciful, why is there so much suffering? Sometimes it feels like proof that no one is really in control.",
+          reactions: {
+            wise: "Thank you for not brushing the pain aside. A 'test' still feels hard — but at least it suggests meaning rather than chaos. How do Muslims hold mercy and suffering together?",
+            partial: "You're saying there's a bigger picture… I need that without sounding like a slogan.",
+            weak: "That answer felt thin against real pain. Can you respond with more care?"
+          },
+          feedback: {
+            wise: "You acknowledged pain before explaining. That order is essential.",
+            partial: "Add empathy first, then meaning. Avoid rushing to a neat formula.",
+            weak: "Never minimise suffering. Presence comes before explanation."
+          },
+          suggestions: [
+            "Your question comes from a serious place",
+            "Islam sees this life as a temporary test",
+            "Mercy does not mean the absence of trials"
+          ]
+        },
+        {
+          question: "What about children who suffer, or injustices that never get fixed in this world?",
+          reactions: {
+            wise: "The idea that nothing is invisible to God — and that justice is completed beyond this life — is something I need to think about. It doesn't erase grief, but it challenges despair.",
+            partial: "So the next life carries weight in your answer… tell me more, simply.",
+            weak: "Please don't give a quick fix. This question is heavy."
+          },
+          feedback: {
+            wise: "You held justice and mercy together without denying grief. Mature reply.",
+            partial: "Point more clearly to accountability and God's knowledge of every injustice.",
+            weak: "Resist tidy answers. Honour the weight of the question."
+          },
+          suggestions: [
+            "No injustice is invisible to God",
+            "This life is not the full story",
+            "Grief and faith can coexist"
+          ]
+        },
+        {
+          question: "When someone is in the middle of pain, what does Islam actually ask them to do?",
+          reactions: {
+            wise: "Patience, prayer, and not isolating — that feels human. Thanks for not making it sound easy.",
+            partial: "So practical steps exist… I can explore those.",
+            weak: "I need compassionate, practical guidance — not theory only."
+          },
+          feedback: {
+            wise: "You offered humane next steps without pretending pain is light.",
+            partial: "Name concrete supports: du'a, patience, community, seeking help.",
+            weak: "Move from abstract theology to compassionate practice."
+          },
+          suggestions: [
+            "Turn to God in du'a even with broken words",
+            "Patience is active, not passive",
+            "Seek support — faith is not isolation"
+          ]
+        }
+      ]
+    },
+    {
+      id: "women",
+      title: "Women's Dignity & Rights",
+      contact: "Priya",
+      avatar: "P",
+      stage: 3,
+      hint: "Take the concern seriously. Separate culture from revelation. Highlight spiritual equality and concrete rights.",
+      principles: [
+        "Validate the concern.",
+        "Separate culture from the sources of Islam.",
+        "Highlight spiritual equality and concrete rights.",
+        "Be honest that Muslims have not always lived the ideal."
+      ],
+      goodSignals: ["equal", "equality", "spiritual", "rights", "culture", "revelation", "quran", "property", "education", "dignity", "not culture", "piety"],
+      weakSignals: ["women must obey", "you don't understand", "west is wrong", "feminism", "stay in kitchen"],
+      turns: [
+        {
+          question: "I keep hearing that Islam oppresses women. As a woman, why would I even consider it?",
+          reactions: {
+            wise: "I appreciate you distinguishing culture from the faith itself. What rights does the Qur'an actually give women that people often miss?",
+            partial: "So some problems are cultural… I need more than that reassurance.",
+            weak: "That didn't take my concern seriously enough. Please try again."
+          },
+          feedback: {
+            wise: "You validated her concern and separated culture from revelation. Strong start.",
+            partial: "Go further: name spiritual equality or a concrete right.",
+            weak: "Never defend harm. Acknowledge the problem, then clarify the sources."
+          },
+          suggestions: [
+            "Your concern deserves a serious answer",
+            "Culture is not the same as revelation",
+            "Spiritual worth is equal before God"
+          ]
+        },
+        {
+          question: "People quote rules about inheritance or testimony and say they prove inequality. How do you respond?",
+          reactions: {
+            wise: "Context and the wider system of rights… I still have questions, but at least you're not pretending the texts don't exist. That honesty helps.",
+            partial: "There seems to be more context than headlines show. Can you keep explaining simply?",
+            weak: "Please don't dodge the difficult verses. Address them with clarity and fairness."
+          },
+          feedback: {
+            wise: "Honest, contextual, non-defensive — good model for hard topics.",
+            partial: "Acknowledge the texts and explain framework without hostility.",
+            weak: "Avoid dismissal. Hard questions need patient, precise answers."
+          },
+          suggestions: [
+            "Those rules exist within a wider system of rights and duties",
+            "Spiritual equality is explicit in the Qur'an",
+            "Difficult texts deserve context, not denial"
+          ]
+        },
+        {
+          question: "What would you say to a woman who has only seen controlling cultural practices labelled as Islam?",
+          reactions: {
+            wise: "Judging the faith by its sources rather than every cultural failure feels fair. I need time, but I don't feel dismissed.",
+            partial: "Return to the sources… okay. Point me to something concrete.",
+            weak: "I need compassion for people hurt by culture, not a defence of everything."
+          },
+          feedback: {
+            wise: "You balanced truth and compassion — neither denying harm nor abandoning principle.",
+            partial: "Show a path from painful culture back to clearer teachings.",
+            weak: "Lead with empathy for those harmed, then clarify."
+          },
+          suggestions: [
+            "Harmful culture should be challenged, not defended",
+            "Return to Qur'an and prophetic example as the standard",
+            "Many women find dignity when culture is corrected by revelation"
+          ]
+        }
+      ]
+    },
+    {
+      id: "family",
+      title: "Family Concerns After Embracing Islam",
+      contact: "Daniel",
+      avatar: "D",
+      stage: 3,
+      hint: "Honour the love for parents. Stress kindness and patience. Wisdom in timing matters.",
+      principles: [
+        "Honouring parents remains a major duty.",
+        "Change of faith does not cancel kindness.",
+        "Encourage wise, gradual communication when possible.",
+        "Acknowledge real social cost."
+      ],
+      goodSignals: ["honour", "honor", "parents", "kindness", "patience", "respect", "gradual", "wisdom", "love", "duty", "gentle", "dua", "du'a"],
+      weakSignals: ["cut them off", "forget them", "they are kuffar", "ignore family", "hate"],
+      turns: [
+        {
+          question: "I'm drawn to Islam, but I'm scared of what my parents will say. I don't want to hurt them.",
+          reactions: {
+            wise: "Hearing that kindness to parents remains a duty matters a lot. How have others balanced truthfulness with not breaking their families?",
+            partial: "So I wouldn't be asked to become harsh… that helps a little.",
+            weak: "I need reassurance that loving my parents still matters in Islam."
+          },
+          feedback: {
+            wise: "You honoured parental ties immediately. That eases a major fear.",
+            partial: "State clearly that excellence toward parents continues.",
+            weak: "Never imply abandoning family. Lead with honour and mercy."
+          },
+          suggestions: [
+            "Honouring parents remains a major duty in Islam",
+            "Kindness does not stop with a change of faith",
+            "Your care for them is a sign of a good heart"
+          ]
+        },
+        {
+          question: "What if they get angry or threaten to cut me off?",
+          reactions: {
+            wise: "Patience without paying back harshness… that's hard but clear. Prayer for them as a form of care also makes sense.",
+            partial: "So I control my response, not theirs… I need more practical calm advice.",
+            weak: "This is my biggest fear. Please take it seriously."
+          },
+          feedback: {
+            wise: "You prepared them for hardship without encouraging bitterness. Excellent.",
+            partial: "Combine patience with practical emotional support.",
+            weak: "Acknowledge the cost. Offer patience and prayer, not slogans."
+          },
+          suggestions: [
+            "You cannot control their reaction — only your gentleness",
+            "Do not repay harshness with harshness",
+            "Du'a for them is also a form of care"
+          ]
+        },
+        {
+          question: "When and how should someone even begin that conversation?",
+          reactions: {
+            wise: "Wisdom in timing, leading with love… I can work with that. Thanks for not giving a reckless script.",
+            partial: "Gradual and loving — okay. Any more concrete tips?",
+            weak: "I still don't know how to start without an explosion."
+          },
+          feedback: {
+            wise: "You taught hikmah: timing, tone, and love before debate.",
+            partial: "Add a little more on timing and shared values.",
+            weak: "Give wise, practical framing — not pressure to confront overnight."
+          },
+          suggestions: [
+            "Lead with love and shared values",
+            "Wisdom in timing matters",
+            "You do not have to say everything at once"
+          ]
+        }
+      ]
+    },
+    {
+      id: "shahadah",
+      title: "Approaching the Shahadah",
+      contact: "Riley",
+      avatar: "R",
+      stage: 3,
+      hint: "Explain the Shahadah clearly. Emphasise sincere intention. Frame what follows as a journey, not overnight perfection.",
+      principles: [
+        "Clarity over pressure — never rush.",
+        "Explain meaning and implications honestly.",
+        "Frame growth as gradual.",
+        "Offer ongoing support, not a one-time event."
+      ],
+      goodSignals: ["witness", "testimony", "no god but", "messenger", "sincere", "intention", "journey", "learn", "gradual", "not perfect", "peace be upon", "allah", "muhammad"],
+      weakSignals: ["just say it", "hurry", "or else", "you'll burn", "forced"],
+      turns: [
+        {
+          question: "I think I believe… but I'm nervous about saying the Shahadah. What does it actually mean?",
+          reactions: {
+            wise: "So it's a clear testimony, not magic words. That lowers the fear a bit. What changes the day after someone says it?",
+            partial: "A declaration of Oneness and prophethood… I need the wording and meaning side by side.",
+            weak: "Please explain the meaning gently — I'm nervous, not stubborn."
+          },
+          feedback: {
+            wise: "Clear meaning without pressure. Ideal tone for this moment.",
+            partial: "Give both Arabic meaning and plain English simply.",
+            weak: "Do not rush a nervous heart. Clarity and calm first."
+          },
+          suggestions: [
+            "It is a sincere testimony of faith",
+            "No god but Allah — and Muhammad is His Messenger",
+            "It is said with conviction, not as empty words"
+          ]
+        },
+        {
+          question: "I'm afraid I won't be a 'good enough' Muslim afterward.",
+          reactions: {
+            wise: "Hearing that growth is gradual and sincerity matters more than speed is a relief. Perfection isn't the entrance requirement.",
+            partial: "So I wouldn't be expected to know everything at once… good.",
+            weak: "I need reassurance, not a heavy list of duties right now."
+          },
+          feedback: {
+            wise: "You removed a major barrier: perfectionism. Mercy-oriented teaching.",
+            partial: "Stress sincerity and steady learning more explicitly.",
+            weak: "Avoid dumping obligations on a fragile new interest."
+          },
+          suggestions: [
+            "No one becomes perfect overnight",
+            "Sincerity and steady effort matter more than speed",
+            "Learning continues for a lifetime"
+          ]
+        },
+        {
+          question: "If someone is ready, how is the Shahadah usually said — and what support should they look for?",
+          reactions: {
+            wise: "Simple words, sincere heart, and a community that helps you learn… that feels human. Thank you for not making it theatrical.",
+            partial: "I understand the basics. A little more on support would help.",
+            weak: "Guide me practically, step by step."
+          },
+          feedback: {
+            wise: "You combined correct form with human support. Excellent close.",
+            partial: "Mention learning prayer and finding a gentle community.",
+            weak: "Practical next steps prevent a new Muslim from feeling stranded."
+          },
+          suggestions: [
+            "The words are clear and can be said in any clean place",
+            "Having supportive Muslims around helps a great deal",
+            "The journey of learning begins, not ends, with the Shahadah"
+          ]
+        }
+      ]
+    },
+    {
+      id: "prophethood",
+      title: "Prophethood & Muhammad ﷺ",
+      contact: "Jordan",
+      avatar: "J",
+      stage: 2,
+      hint: "Place Muhammad ﷺ in the line of earlier prophets. Emphasise character and the message of pure monotheism.",
+      principles: [
+        "Place him in the line of Abraham, Moses, and Jesus (peace be upon them).",
+        "Highlight character and message, not only miracles.",
+        "Use respectful language: peace be upon him.",
+        "Connect to existing respect for earlier prophets."
+      ],
+      goodSignals: ["final", "seal", "prophet", "messenger", "abraham", "moses", "jesus", "trustworthy", "amin", "character", "peace be upon", "monotheism", "chain", "line"],
+      weakSignals: ["cult leader", "your prophet", "just a man", "warlord", "stupid"],
+      turns: [
+        {
+          question: "Why do Muslims follow Muhammad so closely? Wasn't he just another religious leader in history?",
+          reactions: {
+            wise: "Seeing him as the final link in a prophetic chain — not a random founder — changes the frame. What about his character stands out in your tradition?",
+            partial: "So he's connected to earlier prophets… I need that explained more clearly.",
+            weak: "Please don't answer with slogans. Why is he different in your belief?"
+          },
+          feedback: {
+            wise: "You placed him within prophetic continuity. That is the right frame.",
+            partial: "Name the chain of prophets and his role as seal more explicitly.",
+            weak: "Avoid defensive tone. Teach continuity and purpose."
+          },
+          suggestions: [
+            "He is the final prophet in a long chain",
+            "He confirmed earlier prophets, not erased them",
+            "Peace be upon him — and upon them all"
+          ]
+        },
+        {
+          question: "Plenty of leaders had followers. What makes his character decisive for you?",
+          reactions: {
+            wise: "Trustworthiness before power, and restraint when he had power — those details matter. I can respect that even while I keep studying.",
+            partial: "Character examples help. One more concrete story or trait?",
+            weak: "General praise isn't enough. Give me something historical and specific."
+          },
+          feedback: {
+            wise: "Character + verifiable history is stronger than abstract claims.",
+            partial: "Offer one vivid, authentic trait or incident.",
+            weak: "Specificity builds credibility. Avoid vague admiration only."
+          },
+          suggestions: [
+            "He was known as Al-Amin — the trustworthy — before revelation",
+            "He forgave when he entered Makkah with power",
+            "His private character matched his public message"
+          ]
+        },
+        {
+          question: "If I already revere Jesus, why do I need another messenger after him?",
+          reactions: {
+            wise: "Completion and preservation of the message… I don't fully agree yet, but the logic is clearer. Thanks for tying it back to Jesus with respect.",
+            partial: "So it's about a final, preserved message for all peoples… continue.",
+            weak: "Don't set Muhammad against Jesus. Explain continuity."
+          },
+          feedback: {
+            wise: "You kept Jesus elevated while explaining the need for a final messenger. Excellent balance.",
+            partial: "Stress confirmation of Jesus, then completion for all humanity.",
+            weak: "Never trade one prophet against another."
+          },
+          suggestions: [
+            "Islam requires belief in Jesus as a mighty prophet",
+            "The final message confirms and completes earlier guidance",
+            "It is meant for all peoples and times"
+          ]
+        }
+      ]
+    }
+  ];
+
+  // ========== STATE ==========
+  let current = SCENARIOS[0];
+  let turnIndex = 0;
+  let coachOn = false;
+  let wiseCount = 0;
+  let chatEl, typingEl, suggestionsEl, inputEl, overlay, panel, hintBanner;
+
+  function $(id) { return document.getElementById(id); }
+
+  function timeNow() {
+    const d = new Date();
+    let h = d.getHours();
+    const m = String(d.getMinutes()).padStart(2, "0");
+    const aa = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return h + ":" + m + " " + aa;
+  }
+
+  function scrollBottom() {
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  function addBubble(text, who) {
+    const div = document.createElement("div");
+    div.className = "bubble " + who;
+    div.innerHTML = text + '<div class="meta"><span class="time">' + timeNow() + "</span>" +
+      (who === "me" ? '<span class="ticks">✓✓</span>' : "") + "</div>";
+    chatEl.insertBefore(div, typingEl);
+    scrollBottom();
+  }
+
+  function addFeedback(level, text) {
+    const div = document.createElement("div");
+    div.className = "feedback " + level;
+    const label = level === "wise" ? "✅ Wise reply" : level === "partial" ? "➖ Partial" : "💡 Needs improvement";
+    div.innerHTML = "<strong>" + label + "</strong>" + text;
+    chatEl.insertBefore(div, typingEl);
+    scrollBottom();
+  }
+
+  function addCoach(lines) {
+    if (!coachOn || !lines || !lines.length) return;
+    const div = document.createElement("div");
+    div.className = "coach";
+    div.innerHTML = "<strong>🎓 Coaching tip</strong>" + lines.map(p => "• " + p).join("<br>");
+    chatEl.insertBefore(div, typingEl);
+    scrollBottom();
+  }
+
+  function showTyping(show) {
+    typingEl.classList.toggle("show", show);
+    if (show) scrollBottom();
+    $("statusLine").textContent = show ? "typing…" : "online";
+  }
+
+  function setSuggestions(list) {
+    suggestionsEl.innerHTML = "";
+    (list || []).forEach(item => {
+      const isAction = item && typeof item === "object";
+      const label = isAction ? item.label : item;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        if (isAction && typeof item.action === "function") {
+          item.action();
+          return;
+        }
+        inputEl.value = label;
+        inputEl.focus();
+        autoResize();
+      });
+      suggestionsEl.appendChild(b);
+    });
+  }
+
+  function evaluate(text) {
+    const lower = text.toLowerCase().trim();
+    let good = 0;
+    let weak = 0;
+    (current.goodSignals || []).forEach(s => { if (lower.includes(s)) good++; });
+    (current.weakSignals || []).forEach(s => { if (lower.includes(s)) weak++; });
+
+    const words = lower.split(/\s+/).filter(Boolean).length;
+    if (words >= 8) good += 1;
+    if (words <= 2) weak += 1;
+
+    // A reply that is only a question back, with no teaching content, is incomplete
+    const qMarks = (text.match(/\?/g) || []).length;
+    const mostlyQuestion = qMarks > 0 && good === 0;
+    if (mostlyQuestion) weak += 2;
+
+    if (weak >= 2 && good === 0) return "weak";
+    if (good >= 2 && weak === 0) return "wise";
+    if (good >= 1 && weak === 0) return "wise";
+    if (weak > good) return "weak";
+    if (good > 0) return "partial";
+    if (words >= 6) return "partial";
+    return "weak";
+  }
+
+  function botTurn(userText) {
+    const turn = current.turns[turnIndex];
+    if (!turn) return;
+
+    const level = evaluate(userText);
+    if (level === "wise") {
+      wiseCount++;
+      $("scorePill").textContent = "Wise: " + wiseCount;
+    }
+
+    showTyping(true);
+    const delay = 850 + Math.random() * 700;
+
+    setTimeout(() => {
+      showTyping(false);
+
+      // 1) Seeker's natural reaction
+      const reaction = turn.reactions[level] || turn.reactions.partial;
+      addBubble(reaction, "them");
+
+      // 2) Training feedback card
+      const fb = turn.feedback[level] || turn.feedback.partial;
+      addFeedback(level, fb);
+
+      // 3) Optional coaching principles
+      if (coachOn) addCoach(current.principles.slice(0, 2));
+
+      // 4) Advance or close
+      turnIndex++;
+      if (turnIndex < current.turns.length) {
+        setTimeout(() => {
+          showTyping(true);
+          setTimeout(() => {
+            showTyping(false);
+            const next = current.turns[turnIndex];
+            addBubble(next.question, "them");
+            setSuggestions(next.suggestions);
+            inputEl.placeholder = next.suggestions[0] || "Type your reply as a Daee trainee…";
+          }, 800 + Math.random() * 500);
+        }, 600);
+      } else {
+        setTimeout(() => {
+          addBubble("Thank you for talking with me patiently. I need time to think — but this helped.", "them");
+          setSuggestions([
+            {
+              label: "Choose another scenario",
+              action: () => $("btnScenarios").click()
+            },
+            {
+              label: "Practise this one again",
+              action: () => loadScenario(current.id)
+            }
+          ]);
+          inputEl.placeholder = "Scenario complete — pick another or reset.";
+          const div = document.createElement("div");
+          div.className = "feedback good";
+          div.innerHTML = "<strong>🏁 Scenario complete</strong>You finished this dialogue. Wise replies: <b>" + wiseCount + "</b>. Review the feedback cards above, then try another scenario or repeat for improvement.";
+          chatEl.insertBefore(div, typingEl);
+          scrollBottom();
+        }, 700);
+      }
+    }, delay);
+  }
+
+  function sendUser() {
+    const text = inputEl.value.trim();
+    if (!text) return;
+    if (turnIndex >= current.turns.length) {
+      // After completion, chips can restart
+      if (/another|scenario/i.test(text)) {
+        $("btnScenarios").click();
+        inputEl.value = "";
+        return;
+      }
+      if (/again|reset|practise|practice/i.test(text)) {
+        loadScenario(current.id);
+        inputEl.value = "";
+        return;
+      }
+    }
+    addBubble(text.replace(/</g, "&lt;"), "me");
+    inputEl.value = "";
+    autoResize();
+    setSuggestions([]);
+    botTurn(text);
+  }
+
+  function autoResize() {
+    inputEl.style.height = "auto";
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 100) + "px";
+  }
+
+  function loadScenario(id) {
+    const sc = SCENARIOS.find(s => s.id === id) || SCENARIOS[0];
+    current = sc;
+    turnIndex = 0;
+    wiseCount = 0;
+    $("contactName").textContent = sc.contact;
+    $("avatar").textContent = sc.avatar;
+    $("stagePill").textContent = "Stage " + sc.stage;
+    $("scorePill").textContent = "Wise: 0";
+    $("scenarioSelect").value = sc.id;
+    hintBanner.classList.remove("show");
+
+    [...chatEl.children].forEach(n => {
+      if (!n.classList.contains("day-sep") && n.id !== "typing") n.remove();
+    });
+
+    setTimeout(() => {
+      const first = sc.turns[0];
+      addBubble(first.question, "them");
+      setSuggestions(first.suggestions);
+      inputEl.placeholder = first.suggestions[0] || "Type your reply as a Daee trainee…";
+      if (coachOn) addCoach(sc.principles);
+    }, 350);
+  }
+
+  function populateSelect() {
+    const sel = $("scenarioSelect");
+    sel.innerHTML = "";
+    SCENARIOS.forEach(sc => {
+      const opt = document.createElement("option");
+      opt.value = sc.id;
+      opt.textContent = sc.title;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", () => loadScenario(sel.value));
+  }
+
+  // Wire UI
+  chatEl = $("chat");
+  typingEl = $("typing");
+  suggestionsEl = $("suggestions");
+  inputEl = $("msgInput");
+  overlay = $("overlay");
+  panel = $("panel");
+  hintBanner = $("hintBanner");
+
+  $("sendBtn").addEventListener("click", sendUser);
+  inputEl.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendUser();
+    }
+  });
+  inputEl.addEventListener("input", autoResize);
+
+  $("btnHint").addEventListener("click", () => {
+    hintBanner.textContent = "💡 " + current.hint;
+    hintBanner.classList.toggle("show");
+  });
+
+  $("btnCoach").addEventListener("click", () => {
+    coachOn = !coachOn;
+    $("btnCoach").textContent = coachOn ? "🎓 Coach ✓" : "🎓 Coach";
+    if (coachOn) addCoach(current.principles);
+  });
+
+  $("btnReset").addEventListener("click", () => loadScenario(current.id));
+
+  $("btnScenarios").addEventListener("click", () => {
+    panel.innerHTML = `
+      <h2>Dawah Practice Scenarios</h2>
+      <p>You are the Daee trainee. The seeker asks; you answer. Each reply is assessed so you can improve.</p>
+      <div id="scList"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnHelp">How to use</button>
+        <button class="btn btn-primary" id="btnClose">Close</button>
+      </div>`;
+    const list = panel.querySelector("#scList");
+    SCENARIOS.forEach(sc => {
+      const card = document.createElement("div");
+      card.className = "scenario-card" + (sc.id === current.id ? " active" : "");
+      card.innerHTML = "<h3>" + sc.title + "</h3><p>Stage " + sc.stage + " · " + sc.contact + " · " + sc.turns.length + " turns</p>";
+      card.addEventListener("click", () => {
+        overlay.classList.remove("open");
+        loadScenario(sc.id);
+      });
+      list.appendChild(card);
+    });
+    panel.querySelector("#btnClose").onclick = () => overlay.classList.remove("open");
+    panel.querySelector("#btnHelp").onclick = showHelp;
+    overlay.classList.add("open");
+  });
+
+  function showHelp() {
+    panel.innerHTML = `
+      <h2>How this practice works</h2>
+      <p><strong>Role:</strong> The seeker (computer) asks all the questions. You give the answers — clear, wise Dawah responses.</p>
+      <ul>
+        <li>Answer the seeker's question; do not only bounce a question back.</li>
+        <li>Your reply is assessed as <b>Wise</b>, <b>Partial</b>, or <b>Needs improvement</b>.</li>
+        <li>The seeker reacts, feedback explains why, then a new question follows.</li>
+        <li>Use answer chips, Hints, and Coach mode while learning.</li>
+      </ul>
+      <p>"Invite to the way of your Lord with wisdom and good instruction." — Qur'an 16:125</p>
+      <div class="btn-row"><button class="btn btn-primary" id="btnClose2">Got it</button></div>`;
+    panel.querySelector("#btnClose2").onclick = () => overlay.classList.remove("open");
+  }
+
+  overlay.addEventListener("click", e => {
+    if (e.target === overlay) overlay.classList.remove("open");
+  });
+
+  // Init
+  populateSelect();
+  panel.innerHTML = `
+    <h2>🕌 WhatsApp Dawah Practice</h2>
+    <p>A training simulator for wise, patient Dawah.</p>
+    <p><strong>Flow:</strong> Seeker asks → you answer → feedback → seeker asks the next question.</p>
+    <ul>
+      <li>You are the Daee: give explanations, not only counter-questions.</li>
+      <li>Learn why a reply works or falls short.</li>
+      <li>Progress through stages and scenarios.</li>
+    </ul>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnStart">Begin practice</button>
+    </div>`;
+  overlay.classList.add("open");
+  panel.querySelector("#btnStart").onclick = () => {
+    overlay.classList.remove("open");
+    loadScenario(SCENARIOS[0].id);
+  };
+})();
+</script>
+</body>
+</html>
