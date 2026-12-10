@@ -1,261 +1,152 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html><head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="robots" content="noindex">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<script src="https://kit.fontawesome.com/1c2c73bff2.js" crossorigin="anonymous"></script>
-<style type="text/css">
- body {width:98%; max-width:7in; min-width:1.8in; margin:auto; font-family:sans-serif;} 
-h1{color:#3333ff; text-align:center;}
-h2{color:#ff3333; text-align:left;}
-h3{text-align:left;}
-
-
-
-hr {
-  border-top: 5px solid blue;
-  border-radius: 5px;
-}
-
-/* Begin CSS for Table #d2def2;  beige */
-
-table {
-  font-family: arial, sans-serif;
-  border: 5px solid blue;
-  border-collapse: collapse;
-  border-radius: 10px;
-  width: 100%;
-}
-
-td, th {
-  border: 1px solid #dddddd;
-  text-align: left;
-  padding: 8px;
-}
-
-tr:nth-child(even) {
-  background-color: #dddddd;
-}
-
-
+<meta name="description" content="Learn practical Modern Standard Arabic through 100 bilingual conversational phrase questions in ten short sessions.">
+<title>Conversational Arabic | 10 Learning Sessions</title>
+<style>
+:root{--ink:#172b3a;--muted:#617381;--brand:#176b63;--brand2:#0d514b;--paper:#f4f7f6;--card:#fff;--line:#dce6e2;--good:#18794e;--bad:#b54736;--gold:#e4b95c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#104f4a,#1b756b);color:white;padding:26px 18px 30px}
+.wrap{width:min(960px,calc(100% - 28px));margin:auto}
+.topline{font-size:.82rem;opacity:.9;letter-spacing:.04em}.brandline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;margin:15px 0 8px}header p{max-width:680px;margin:0;color:#e4f1ed}
+.pill{border:1px solid #ffffff70;border-radius:99px;padding:6px 12px;font-size:.82rem}
+main{padding:24px 0 44px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat,.panel,.session-card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.stat{padding:13px 16px}.stat strong{display:block;font-size:1.45rem}.stat span{font-size:.82rem;color:var(--muted)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+.panel{padding:18px}.section-label{font-size:.76rem;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+.sessions{display:grid;gap:8px}.session-btn{width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:11px;padding:10px 11px;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:8px;font:inherit}
+.session-btn:hover{border-color:var(--brand)}.session-btn.active{background:#e7f3ef;border-color:var(--brand);color:var(--brand2);font-weight:700}.session-btn small{color:var(--muted);white-space:nowrap}
+.progress-track{height:8px;background:#e8efec;border-radius:99px;overflow:hidden;margin:8px 0 4px}.progress-fill{height:100%;width:0;background:var(--brand);transition:width .2s}
+.quiz-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.quiz-head h2{margin:0;font-size:1.25rem}.counter{color:var(--muted);font-size:.9rem}
+.direction{display:inline-block;margin:16px 0 9px;padding:5px 10px;border-radius:99px;background:#edf4f1;color:var(--brand2);font-size:.8rem;font-weight:700}
+.question{font-size:1.05rem;color:var(--muted);margin:0 0 5px}.prompt{font-size:clamp(1.45rem,4vw,2.1rem);font-weight:700;margin:4px 0 20px;line-height:1.5}
+.prompt.arabic{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:clamp(2rem,5vw,2.8rem);direction:rtl;text-align:right;line-height:1.8}
+.options{display:grid;gap:10px}.option{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);font:inherit;cursor:pointer;transition:.15s}
+.option:hover:not(:disabled){border-color:var(--brand);background:#f6fbf9}.option .letter{flex:0 0 28px;height:28px;border-radius:50%;background:#edf2f0;display:grid;place-items:center;font-size:.82rem;font-weight:700}
+.option .option-text{flex:1}.option.arabic-option .option-text{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:1.35rem;direction:rtl;text-align:right}
+.option.correct{border-color:#77bd99;background:#edf8f1}.option.correct .letter{background:#d1efdc;color:var(--good)}.option.wrong{border-color:#e2a095;background:#fff2f0}.option.wrong .letter{background:#f9ddd8;color:var(--bad)}
+.feedback{display:none;margin-top:14px;padding:13px 15px;border-radius:12px;background:#edf8f1;border:1px solid #c9e8d4}.feedback.show{display:block}.feedback.incorrect{background:#fff4f1;border-color:#f0d1ca}
+.feedback strong{display:block;margin-bottom:3px}.feedback p{margin:0}.controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+button.primary,button.secondary{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--brand);color:white}.primary:hover{background:var(--brand2)}.secondary{background:#edf2f0;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
+.result{display:none;margin-top:18px}.result.show{display:block}.result h3{margin:0 0 5px}.result p{margin:0;color:var(--muted)}
+.footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 0 30px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.sessions{grid-template-columns:repeat(2,minmax(0,1fr))}.session-btn{font-size:.88rem}.summary{gap:8px}.stat{padding:11px}.stat strong{font-size:1.2rem}}
+@media(max-width:420px){.sessions{grid-template-columns:1fr 1fr}.panel{padding:14px}.option{padding:11px}.summary{grid-template-columns:repeat(3,1fr)}}
 </style>
-
-<title>Arabic Quiz</title>
-<script type="text/javascript">
-<!--
-var stuff = new Array (51) 
-// maximum number of questions
-var answered = new Array (51) 
-// processing inhibitor for guessers
-for(var i = 0; i<=50; i++){stuff[i]=0; answered[i]=0} 
-//initialize arrays// --> </script>
-
-<body bgcolor ="#ffffff" text="#000000" link="#000088" vlink="purple" alink="#880000">
-<a name="top"></a> 
-<p align=right><font size=-1>
-In the name of Allah, The Entierly Beneficient, The Totally Merciful : Bismillah hir Rahman hir Rahim
-</font></p>
-
-
-<br>
-<h1>Arabic Quiz</h1>
-
-<noscript><p><font color="#cc0000">
-I'm sorry. This page requires that your browser be capable of running JavaScript in
-order to use the self-correcting feature of the quiz.
-In most browsers you can activate JavaScript using a dialog box somewhere
-under one of the menu bar options. If you are really using a (rare)
-non-JavaScript-capable browser, you will have to do without the
-self-grading features of this page.</font></p>
-</noscript>
-
-<p><b>Instructions: </b>
-Answer the multiple choice questions, guessing if necessary;
-then click on the "Process Questions" button at the end of the quiz
-to see your score in the adjacent message box. The program will
-not reveal which questions you got wrong, only how
-many points you have. So, go back and change your answers until you get them all
-right. Then the message box will rejoice and the page will change color to show it is tickled pink.
-<br><br>
-<b>Points to note: </b>
-The program will not attempt to score your efforts at all if
-you have not tried at least half of the questions.
-This quiz is for your own use only.
-No record of your progress is kept or reported to anyone.
-<hr>
-<center><font color="#333399">
-Questions in this quiz are the most simple!
-</font></center>
-<hr>
-
-<form name="formzVoca005z">
-
-1. How do you say "what's your name?" in Arabic?
-<blockquote>
-<input type=radio name=quest1 onClick="stuff[1]=0; answered[1]=1"> mahowa al ism? ماهو الاسم؟  &nbsp;<br> 
-<input type=radio name=quest1 onClick="stuff[1]=0; answered[1]=1"> mada ismi?  ماذا إسمي؟  <&nbsp;<br> 
-<input type=radio name=quest1 onClick="stuff[1]=1; answered[1]=1"> ma ismuk? ما إسمك؟&nbsp;<br> 
-<input type=radio name=quest1 onClick="stuff[1]=0; answered[1]=1"> Ismuka ma? إسمك ما؟&nbsp;<br> 
-<input type=radio name=quest1 onClick="stuff[1]=0; answered[1]=1"> al ism mada? الإسم ماذا؟&nbsp;<br> 
-<input type=radio name=quest1 checked onClick="stuff[1]=0; answered[1]=0">No Answer </blockquote>
-
-2. How do you say "can you help me?" in Arabic?
-<blockquote>
-<input type=radio name=quest2 onClick="stuff[2]=0; answered[2]=1"> Usa'iduka momken? أساعدك ممكن؟  &nbsp;<br> 
-<input type=radio name=quest2 onClick="stuff[2]=0; answered[2]=1"> Ana usaidok?  أنا أساعدك؟  &nbsp;<br> 
-<input type=radio name=quest2 onClick="stuff[2]=0; answered[2]=1"> Hal beemkani mosa’adatuk?  هل بإمكاني مساعدتك؟  &nbsp;<br> 
-<input type=radio name=quest2 onClick="stuff[2]=0; answered[2]=1"> Momken an usa'edak?  ممكن أن أساعدك؟   &nbsp;<br> 
-<input type=radio name=quest2 onClick="stuff[2]=1; answered[2]=1"> Hal beemkanek mosa’adati? هل بإمكانك مساعدتي؟  &nbsp;<br> 
-<input type=radio name=quest2 checked onClick="stuff[2]=0; answered[2]=0">No Answer </blockquote>
-
-3. "How do you say "Thank you"?
-<blockquote>
-<input type=radio name=quest3 onClick="stuff[3]=0; answered[3]=1"> Marhaban bek مرحبا بك&nbsp;<br> 
-<input type=radio name=quest3 onClick="stuff[3]=1; answered[3]=1"> Shokran   شكرا &nbsp;<br> 
-<input type=radio name=quest3 onClick="stuff[3]=0; answered[3]=1"> Ahlan  أهلا &nbsp;<br> 
-<input type=radio name=quest3 onClick="stuff[3]=0; answered[3]=1"> 'Afwan عفوا &nbsp;<br> 
-<input type=radio name=quest3 onClick="stuff[3]=0; answered[3]=1"> Shakir شاكر &nbsp;<br> 
-<input type=radio name=quest3 checked onClick="stuff[3]=0; answered[3]=0">No Answer </blockquote>
-
-4. What does "  كيف حالك؟ " mean in English?
-<blockquote>
-<input type=radio name=quest4 onClick="stuff[4]=0; answered[4]=1">What do you want?&nbsp;<br> 
-<input type=radio name=quest4 onClick="stuff[4]=0; answered[4]=1">How is the weather? &nbsp;<br> 
-<input type=radio name=quest4 onClick="stuff[4]=1; answered[4]=1">How are you?&nbsp;<br> 
-<input type=radio name=quest4 onClick="stuff[4]=0; answered[4]=1">What do you have?&nbsp;<br> 
-<input type=radio name=quest4 onClick="stuff[4]=0; answered[4]=1">Where are you from?&nbsp;<br> 
-<input type=radio name=quest4 onClick="stuff[4]=0; answered[4]=1">Where are you going?&nbsp;<br> 
-<input type=radio name=quest4 checked onClick="stuff[4]=0; answered[4]=0">No Answer </blockquote>
-
-5. How do you say "  ماإسمك؟ " in English?
-<blockquote>
-<input type=radio name=quest5 onClick="stuff[5]=1; answered[5]=1">What is your name?&nbsp;<br> 
-<input type=radio name=quest5 onClick="stuff[5]=0; answered[5]=1">What is your profession?&nbsp;<br> 
-<input type=radio name=quest5 onClick="stuff[5]=0; answered[5]=1">Do you speak Arabic?&nbsp;<br> 
-<input type=radio name=quest5 onClick="stuff[5]=0; answered[5]=1">Will you help me?&nbsp;<br> 
-<input type=radio name=quest5 checked onClick="stuff[5]=0; answered[5]=0">No Answer </blockquote>
-
-6. How do you say "  كم هو عمرك؟ "  in English?
-<blockquote>
-<input type=radio name=quest6 onClick="stuff[6]=0; answered[6]=1">How is your health?&nbsp;<br> 
-<input type=radio name=quest6 onClick="stuff[6]=0; answered[6]=1">How much do you want?&nbsp;<br> 
-<input type=radio name=quest6 onClick="stuff[6]=0; answered[6]=1">Do you know the time?&nbsp;<br> 
-<input type=radio name=quest6 onClick="stuff[6]=0; answered[6]=1">What is her age?&nbsp;<br> 
-<input type=radio name=quest6 onClick="stuff[6]=1; answered[6]=1">How  old are you?&nbsp;<br> 
-<input type=radio name=quest6 checked onClick="stuff[6]=0; answered[6]=0">No Answer </blockquote>
-
-7. Qamar  قمر  means "moon", how would you say "the moon" in Arabic? (definite article)
-<blockquote>
-<input type=radio name=quest7 onClick="stuff[7]=0; answered[7]=1"> hal qamar  هل قمر&nbsp;<br> 
-<input type=radio name=quest7 onClick="stuff[7]=0; answered[7]=1"> aqamar أقمر&nbsp;<br> 
-<input type=radio name=quest7 onClick="stuff[7]=0; answered[7]=1"> mal qamar مالقمر&nbsp;<br> 
-<input type=radio name=quest7 onClick="stuff[7]=1; answered[7]=1"> alqamar  القمر&nbsp;<br> 
-<input type=radio name=quest7 onClick="stuff[7]=0; answered[7]=1"> qamar قمر&nbsp;<br> 
-<input type=radio name=quest7 checked onClick="stuff[7]=0; answered[7]=0">No Answer </blockquote>
-
-8.  Shams شمس  means "sun", how would you say "a sun"? (indefinite article)
-<blockquote>
-<input type=radio name=quest8 onClick="stuff[8]=0; answered[8]=1"> hal shams  هل شمس&nbsp;<br> 
-<input type=radio name=quest8 onClick="stuff[8]=1; answered[8]=1"> shams  شمس&nbsp;<br> 
-<input type=radio name=quest8 onClick="stuff[8]=0; answered[8]=1"> alshams  الّشمس&nbsp;<br> 
-<input type=radio name=quest8 onClick="stuff[8]=0; answered[8]=1"> ashams  الشمس&nbsp;<br> 
-<input type=radio name=quest8 onClick="stuff[8]=0; answered[8]=1"> mal shams  مالشمس&nbsp;<br> 
-<input type=radio name=quest8 checked onClick="stuff[8]=0; answered[8]=0">No Answer </blockquote>
-
-9. How would you write number "5" in Arabic?
-<blockquote>
-<input type=radio name=quest9 onClick="stuff[9]=0; answered[9]=1">Khamees خميس&nbsp;<br> 
-<input type=radio name=quest9 onClick="stuff[9]=1; answered[9]=1">Khamsa خمسة&nbsp;<br> 
-<input type=radio name=quest9 onClick="stuff[9]=0; answered[9]=1">Khamseen خمسين&nbsp;<br> 
-<input type=radio name=quest9 onClick="stuff[9]=0; answered[9]=1">Khamesa خامسة &nbsp;<br> 
-<input type=radio name=quest9 onClick="stuff[9]=0; answered[9]=1">Khomus خمس&nbsp;<br> 
-<input type=radio name=quest9 checked onClick="stuff[9]=0; answered[9]=0">No Answer </blockquote>
-
-10. What does "wahed wa-’ishrun/  واحد وعشرون" mean in English?
-<blockquote>
-<input type=radio name=quest10 onClick="stuff[10]=0; answered[10]=1">12&nbsp;<br> 
-<input type=radio name=quest10 onClick="stuff[10]=0; answered[10]=1">120&nbsp;<br> 
-<input type=radio name=quest10 onClick="stuff[10]=0; answered[10]=1">11&nbsp;<br> 
-<input type=radio name=quest10 onClick="stuff[10]=1; answered[10]=1">21&nbsp;<br> 
-<input type=radio name=quest10 onClick="stuff[10]=0; answered[10]=1">31&nbsp;<br> 
-<input type=radio name=quest10 checked onClick="stuff[10]=0; answered[10]=0">No Answer </blockquote>
-
-11. "kitabi كتابي" means my book, how would you write "our book"?
-<blockquote>
-<input type=radio name=quest11 onClick="stuff[11]=0; answered[11]=1"> kitabuk كتابك&nbsp;<br> 
-<input type=radio name=quest11 onClick="stuff[11]=1; answered[11]=1"> kitabuna كتابنا&nbsp;<br> 
-<input type=radio name=quest11 onClick="stuff[11]=0; answered[11]=1">  nahnu kitaab نحن كتاب&nbsp;<br> 
-<input type=radio name=quest11 onClick="stuff[11]=0; answered[11]=1"> kitabuha كتابها&nbsp;<br> 
-<input type=radio name=quest11 onClick="stuff[11]=0; answered[11]=1"> kitab كتاب&nbsp;<br> 
-<input type=radio name=quest11 checked onClick="stuff[11]=0; answered[11]=0">No Answer </blockquote>
-<script type="text/javascript">
-<!--// Processor for questions 1-11> 
-function processqzVoca005z() { 
-document.bgColor='#ffff88'
- var goodguyszVoca005z=0 
-// used to calculate score
-var inhibitzVoca005z=0 
-// used to prevent processing of partially completed forms
-
-for (var i=1; i<=11; i++){
-goodguyszVoca005z=goodguyszVoca005z + stuff[i];
-inhibitzVoca005z = inhibitzVoca005z + answered[i];
-} // end for
-
-// Prevent display of score if too few questions completed
-if (inhibitzVoca005z < 5){
-document.formzVoca005z.grade.value="You must try at least 5!"
-document.formzVoca005z.score.value= "Secret!";
-} // end if
-
-else {
-document.formzVoca005z.score.value=goodguyszVoca005z;
-if (goodguyszVoca005z==11){
-document.formzVoca005z.grade.value="Masha Allah!"
-
-document.bgColor="#ff9999"
-
-}else {document.formzVoca005z.grade.value="Keep Trying!"}
-} // end else
-} // end function processqzVoca005z()
-
-function killall(){ 
-//keep final scores from hanging around after reset clears form
-goodguys=0; inhibitaa=0;
-for (i=0; i<=50; i++){stuff[i]=0; answered[i]=0}
-} // end functionl killall()
-// --> </script>
-
-
-<br clear='all'>
-
-<input type=button name=processor value="Process Questions" onClick=processqzVoca005z()>&nbsp;<input type=reset value="Reset" onClick="killall(); document.bgColor='#ffffff'"> &nbsp;
-<input type=text name="grade" value="Nothing!" size=25 onFocus="blur()"> &nbsp;
-Points out of 11:
-<input type=text name="score" value="Zip!" size=10 onFocus="blur()">
-<br></form>
-
-
-<p align='right'><font size=-1>
-<a href="#top">Return to top.</a></font></p>
-<hr>
-<p align=right><font size=-1>
-This compelling, self-correcting, Arabic-language-building, point-scoring-quiz, <br>
-was produced for <a href="https://kyft.club">KYFCT</a> and <a href="https://iciso.club">ICISO</a> sites<br>
-as we could not start the<br>
-Arabic classes due to the<br>
-COVID-19 pandemic.<br>
-Jazack Allah Khair.<br>
-</font></p>
-<hr></hr>
-  </div>
-</div>
-<br>
-<br>
-<footer style="font-family: Roboto, Helvetica, sans-serif; font-size: 11pt; color: #043c77;"><center>
-<i class="fa fa-home" aria-hidden="true" style="font-size:24px;color:teal;"></i> <a href="https://kyft.club/">KYFCT</a>: Uniting Families, <i class="far fa-heart" style="font-size:24px;color:red;"></i> Uniting the World. <i class="fas fa-globe-americas" style="font-size:24px;color:navy;"></i><br>
-No <i class="far fa-copyright" style="font-size:20px;color:indigo;"></i>!  No Copyrights! Made for everyone and shared with the world, <i class="fas fa-globe" style="font-size:24px;color:teal;"></i>
-</center></footer>
-<hr></hr>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brandline"><div class="topline">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><span class="pill">Modern Standard Arabic (MSA)</span></div>
+ <h1>Conversational Arabic</h1>
+ <p>Build confidence with useful everyday phrases. Practise understanding Arabic and translating English into Arabic across ten short sessions.</p>
+</div></header>
+<main class="wrap">
+ <section class="summary" aria-label="Course overview">
+  <div class="stat"><strong>100</strong><span>Practice questions</span></div>
+  <div class="stat"><strong>10 × 10</strong><span>Questions per session</span></div>
+  <div class="stat"><strong>50 / 50</strong><span>Two translation directions</span></div>
+ </section>
+ <div class="layout">
+  <aside class="panel">
+   <p class="section-label">Your learning path</p>
+   <div class="sessions" id="sessionList"></div>
+   <div style="margin-top:18px"><div class="brandline"><strong style="font-size:.9rem">Course progress</strong><span id="coursePercent" class="counter">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="courseBar"></div></div>
+    <small class="counter" id="courseCount">0 of 100 answered</small>
+   </div>
+  </aside>
+  <section class="panel" aria-live="polite">
+   <div class="quiz-head"><div><p class="section-label" style="margin-bottom:5px">Current session</p><h2 id="sessionTitle">Session 1</h2></div><div class="counter" id="questionCounter">Question 1 of 10</div></div>
+   <div class="progress-track"><div class="progress-fill" id="sessionBar"></div></div>
+   <span class="direction" id="directionTag">Arabic → English</span>
+   <p class="question" id="instruction">Choose the correct English meaning.</p>
+   <div class="prompt" id="prompt"></div>
+   <div class="options" id="options"></div>
+   <div class="feedback" id="feedback" role="status"><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div>
+   <div class="controls"><button class="secondary" id="prevBtn" type="button">← Previous</button><button class="primary" id="nextBtn" type="button">Next question →</button></div>
+   <div class="result" id="sessionResult"><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3 id="resultTitle">Session complete</h3><p id="resultText"></p><button class="primary" id="retryBtn" type="button" style="margin-top:12px">Retry this session</button></div>
+  </section>
+ </div>
+</main>
+<footer class="footer wrap">A self-study learning resource. No score or personal progress is sent to a server.</footer>
+<script>
+const sessions = [{"title":"Greetings & introductions","questions":[{"direction":"ar-en","prompt":"مَرْحَبًا","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Hello.","options":["Turn right.","What time is it?","Hello.","It is too expensive."],"explanation":"مَرْحَبًا means “Hello.”."},{"direction":"en-ar","prompt":"Hello.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"مَرْحَبًا","options":["كَمِ السَّاعَةُ؟","أَنَا أَفْهَمُ.","هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟","مَرْحَبًا"],"explanation":"“Hello.” is expressed in MSA as مَرْحَبًا"},{"direction":"ar-en","prompt":"صَبَاحُ الْخَيْرِ","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Good morning.","options":["I do not know.","Good morning.","Call the police, please.","Please speak slowly."],"explanation":"صَبَاحُ الْخَيْرِ means “Good morning.”."},{"direction":"en-ar","prompt":"Good morning.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"صَبَاحُ الْخَيْرِ","options":["اِنْعَطِفْ يَمِينًا.","هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟","هَلْ يُمْكِنُكَ أَنْ تُكَرِّرَ ذَلِكَ؟","صَبَاحُ الْخَيْرِ"],"explanation":"“Good morning.” is expressed in MSA as صَبَاحُ الْخَيْرِ"},{"direction":"ar-en","prompt":"مَسَاءُ الْخَيْرِ","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Good evening.","options":["Today is Friday.","I am from India.","Good evening.","I am hungry."],"explanation":"مَسَاءُ الْخَيْرِ means “Good evening.”."},{"direction":"en-ar","prompt":"Good evening.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"مَسَاءُ الْخَيْرِ","options":["مَسَاءُ الْخَيْرِ","أَنَا جَائِعٌ.","اِنْعَطِفْ يَسَارًا.","السَّاعَةُ الْوَاحِدَةُ."],"explanation":"“Good evening.” is expressed in MSA as مَسَاءُ الْخَيْرِ"},{"direction":"ar-en","prompt":"مَعَ السَّلَامَةِ","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Goodbye.","options":["I am thirsty.","Turn left.","It is one o’clock.","Goodbye."],"explanation":"مَعَ السَّلَامَةِ means “Goodbye.”."},{"direction":"en-ar","prompt":"Goodbye.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"مَعَ السَّلَامَةِ","options":["عُذْرًا.","كَيْفَ حَالُكَ؟","أَحْتَاجُ إِلَى سَيَّارَةِ أُجْرَةٍ.","مَعَ السَّلَامَةِ"],"explanation":"“Goodbye.” is expressed in MSA as مَعَ السَّلَامَةِ"},{"direction":"ar-en","prompt":"اِسْمِي أَحْمَدُ","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"My name is Ahmad.","options":["I am from India.","My name is Ahmad.","What are you doing?","I wake up early."],"explanation":"اِسْمِي أَحْمَدُ means “My name is Ahmad.”."},{"direction":"en-ar","prompt":"My name is Ahmad.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"اِسْمِي أَحْمَدُ","options":["هَذَا غَالٍ جِدًّا.","اِسْمِي أَحْمَدُ","أَنَا عَطْشَانُ.","الطَّعَامُ لَذِيذٌ."],"explanation":"“My name is Ahmad.” is expressed in MSA as اِسْمِي أَحْمَدُ"}]},{"title":"Getting to know people","questions":[{"direction":"ar-en","prompt":"مَا اسْمُكَ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"What is your name?","options":["What is your name?","Good morning.","I live in Chennai.","You are welcome."],"explanation":"مَا اسْمُكَ؟ means “What is your name?”."},{"direction":"en-ar","prompt":"What is your name?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"مَا اسْمُكَ؟","options":["أَيْنَ تَسْكُنُ؟","أَنَا مِنَ الْهِنْدِ.","مَا اسْمُكَ؟","أُرِيدُ هَذَا."],"explanation":"“What is your name?” is expressed in MSA as مَا اسْمُكَ؟"},{"direction":"ar-en","prompt":"مِنْ أَيْنَ أَنْتَ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Where are you from?","options":["Do you have a smaller size?","Where are you from?","What is your name?","Goodbye."],"explanation":"مِنْ أَيْنَ أَنْتَ؟ means “Where are you from?”."},{"direction":"en-ar","prompt":"Where are you from?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"مِنْ أَيْنَ أَنْتَ؟","options":["صَبَاحُ الْخَيْرِ","الْحِسَابَ مِنْ فَضْلِكَ.","مِنْ أَيْنَ أَنْتَ؟","أَنَا تَائِهٌ."],"explanation":"“Where are you from?” is expressed in MSA as مِنْ أَيْنَ أَنْتَ؟"},{"direction":"ar-en","prompt":"أَنَا مِنَ الْهِنْدِ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I am from India.","options":["I live in Chennai.","Where is the nearest hospital?","I want this.","I am from India."],"explanation":"أَنَا مِنَ الْهِنْدِ. means “I am from India.”."},{"direction":"en-ar","prompt":"I am from India.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَنَا مِنَ الْهِنْدِ.","options":["اِتَّصِلْ بِالشُّرْطَةِ مِنْ فَضْلِكَ.","أَحْتَاجُ إِلَى مُسَاعَدَةٍ.","عُذْرًا.","أَنَا مِنَ الْهِنْدِ."],"explanation":"“I am from India.” is expressed in MSA as أَنَا مِنَ الْهِنْدِ."},{"direction":"ar-en","prompt":"أَيْنَ تَسْكُنُ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Where do you live?","options":["I am busy today.","I am sorry.","I want this.","Where do you live?"],"explanation":"أَيْنَ تَسْكُنُ؟ means “Where do you live?”."},{"direction":"en-ar","prompt":"Where do you live?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَيْنَ تَسْكُنُ؟","options":["السَّاعَةُ الْوَاحِدَةُ.","أَنَا عَطْشَانُ.","أَيْنَ تَسْكُنُ؟","اِنْعَطِفْ يَمِينًا."],"explanation":"“Where do you live?” is expressed in MSA as أَيْنَ تَسْكُنُ؟"},{"direction":"ar-en","prompt":"أَسْكُنُ فِي تْشِينَّاي.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I live in Chennai.","options":["I understand.","Where is the bus station?","I live in Chennai.","I am lost."],"explanation":"أَسْكُنُ فِي تْشِينَّاي. means “I live in Chennai.”."},{"direction":"en-ar","prompt":"I live in Chennai.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَسْكُنُ فِي تْشِينَّاي.","options":["مِنْ أَيْنَ أَنْتَ؟","أُرِيدُ هَذَا.","مَعَ السَّلَامَةِ","أَسْكُنُ فِي تْشِينَّاي."],"explanation":"“I live in Chennai.” is expressed in MSA as أَسْكُنُ فِي تْشِينَّاي."}]},{"title":"Polite expressions","questions":[{"direction":"ar-en","prompt":"مِنْ فَضْلِكَ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Please.","options":["Please.","I am hungry.","My name is Ahmad.","I wake up early."],"explanation":"مِنْ فَضْلِكَ. means “Please.”."},{"direction":"en-ar","prompt":"Please.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"مِنْ فَضْلِكَ.","options":["أَنَا جَائِعٌ.","الْيَوْمُ يَوْمُ الْجُمُعَةِ.","مِنْ فَضْلِكَ.","كَمِ السَّاعَةُ؟"],"explanation":"“Please.” is expressed in MSA as مِنْ فَضْلِكَ."},{"direction":"ar-en","prompt":"شُكْرًا لَكَ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Thank you.","options":["Where is the bus station?","I am from India.","Thank you.","It is one o’clock."],"explanation":"شُكْرًا لَكَ. means “Thank you.”."},{"direction":"en-ar","prompt":"Thank you.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"شُكْرًا لَكَ.","options":["شُكْرًا لَكَ.","الْحِسَابَ مِنْ فَضْلِكَ.","صَبَاحُ الْخَيْرِ","أَيْنَ أَقْرَبُ مُسْتَشْفًى؟"],"explanation":"“Thank you.” is expressed in MSA as شُكْرًا لَكَ."},{"direction":"ar-en","prompt":"عَفْوًا.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"You are welcome.","options":["Turn left.","You are welcome.","Can you help me?","Turn right."],"explanation":"عَفْوًا. means “You are welcome.”."},{"direction":"en-ar","prompt":"You are welcome.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"عَفْوًا.","options":["هَذَا غَالٍ جِدًّا.","عَفْوًا.","اِنْعَطِفْ يَسَارًا.","أَسْكُنُ فِي تْشِينَّاي."],"explanation":"“You are welcome.” is expressed in MSA as عَفْوًا."},{"direction":"ar-en","prompt":"عُذْرًا.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Excuse me.","options":["Excuse me.","I am learning Arabic.","I live in Chennai.","I am from India."],"explanation":"عُذْرًا. means “Excuse me.”."},{"direction":"en-ar","prompt":"Excuse me.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"عُذْرًا.","options":["بِكَمْ هَذَا؟","اِنْعَطِفْ يَسَارًا.","اِسْمِي أَحْمَدُ","عُذْرًا."],"explanation":"“Excuse me.” is expressed in MSA as عُذْرًا."},{"direction":"ar-en","prompt":"أَنَا آسِفٌ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I am sorry.","options":["Call the police, please.","Do you have a smaller size?","I am sorry.","I want this."],"explanation":"أَنَا آسِفٌ. means “I am sorry.”."},{"direction":"en-ar","prompt":"I am sorry.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَنَا آسِفٌ.","options":["اِسْمِي أَحْمَدُ","أَيْنَ تَسْكُنُ؟","اِذْهَبْ مُبَاشَرَةً.","أَنَا آسِفٌ."],"explanation":"“I am sorry.” is expressed in MSA as أَنَا آسِفٌ."}]},{"title":"Everyday questions","questions":[{"direction":"ar-en","prompt":"كَيْفَ حَالُكَ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"How are you?","options":["I need help.","How are you?","Turn left.","Good evening."],"explanation":"كَيْفَ حَالُكَ؟ means “How are you?”."},{"direction":"en-ar","prompt":"How are you?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"كَيْفَ حَالُكَ؟","options":["كَيْفَ حَالُكَ؟","لَا أَعْرِفُ.","السَّاعَةُ الْوَاحِدَةُ.","هَلْ يُمْكِنُكَ مُسَاعَدَتِي؟"],"explanation":"“How are you?” is expressed in MSA as كَيْفَ حَالُكَ؟"},{"direction":"ar-en","prompt":"أَنَا بِخَيْرٍ، شُكْرًا.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I am fine, thank you.","options":["I am fine, thank you.","The bill, please.","I want this.","Do you speak Arabic?"],"explanation":"أَنَا بِخَيْرٍ، شُكْرًا. means “I am fine, thank you.”."},{"direction":"en-ar","prompt":"I am fine, thank you.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَنَا بِخَيْرٍ، شُكْرًا.","options":["مَعَ السَّلَامَةِ","لَا أَعْرِفُ.","الْيَوْمُ يَوْمُ الْجُمُعَةِ.","أَنَا بِخَيْرٍ، شُكْرًا."],"explanation":"“I am fine, thank you.” is expressed in MSA as أَنَا بِخَيْرٍ، شُكْرًا."},{"direction":"ar-en","prompt":"مَاذَا تَفْعَلُ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"What are you doing?","options":["It is one o’clock.","What are you doing?","I am from India.","How are you?"],"explanation":"مَاذَا تَفْعَلُ؟ means “What are you doing?”."},{"direction":"en-ar","prompt":"What are you doing?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"مَاذَا تَفْعَلُ؟","options":["اِتَّصِلْ بِالشُّرْطَةِ مِنْ فَضْلِكَ.","بِكَمْ هَذَا؟","أَنَا تَائِهٌ.","مَاذَا تَفْعَلُ؟"],"explanation":"“What are you doing?” is expressed in MSA as مَاذَا تَفْعَلُ؟"},{"direction":"ar-en","prompt":"هَلْ تَتَكَلَّمُ الْعَرَبِيَّةَ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Do you speak Arabic?","options":["Where do you live?","I wake up early.","Good morning.","Do you speak Arabic?"],"explanation":"هَلْ تَتَكَلَّمُ الْعَرَبِيَّةَ؟ means “Do you speak Arabic?”."},{"direction":"en-ar","prompt":"Do you speak Arabic?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"هَلْ تَتَكَلَّمُ الْعَرَبِيَّةَ؟","options":["أَنَا بِخَيْرٍ، شُكْرًا.","أَنَا أَفْهَمُ.","هَلْ يُمْكِنُكَ أَنْ تُكَرِّرَ ذَلِكَ؟","هَلْ تَتَكَلَّمُ الْعَرَبِيَّةَ؟"],"explanation":"“Do you speak Arabic?” is expressed in MSA as هَلْ تَتَكَلَّمُ الْعَرَبِيَّةَ؟"},{"direction":"ar-en","prompt":"أَنَا أَفْهَمُ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I understand.","options":["Turn right.","Go straight ahead.","I understand.","I am hungry."],"explanation":"أَنَا أَفْهَمُ. means “I understand.”."},{"direction":"en-ar","prompt":"I understand.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَنَا أَفْهَمُ.","options":["اِسْمِي أَحْمَدُ","مِنْ أَيْنَ أَنْتَ؟","أَنَا جَائِعٌ.","أَنَا أَفْهَمُ."],"explanation":"“I understand.” is expressed in MSA as أَنَا أَفْهَمُ."}]},{"title":"Time & daily routine","questions":[{"direction":"ar-en","prompt":"كَمِ السَّاعَةُ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"What time is it?","options":["What time is it?","Excuse me.","I understand.","Good evening."],"explanation":"كَمِ السَّاعَةُ؟ means “What time is it?”."},{"direction":"en-ar","prompt":"What time is it?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"كَمِ السَّاعَةُ؟","options":["اِسْمِي أَحْمَدُ","كَمِ السَّاعَةُ؟","مَرْحَبًا","الْحِسَابَ مِنْ فَضْلِكَ."],"explanation":"“What time is it?” is expressed in MSA as كَمِ السَّاعَةُ؟"},{"direction":"ar-en","prompt":"السَّاعَةُ الْوَاحِدَةُ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"It is one o’clock.","options":["It is one o’clock.","Thank you.","Please speak slowly.","It is too expensive."],"explanation":"السَّاعَةُ الْوَاحِدَةُ. means “It is one o’clock.”."},{"direction":"en-ar","prompt":"It is one o’clock.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"السَّاعَةُ الْوَاحِدَةُ.","options":["اِنْعَطِفْ يَسَارًا.","اِتَّصِلْ بِالشُّرْطَةِ مِنْ فَضْلِكَ.","السَّاعَةُ الْوَاحِدَةُ.","هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟"],"explanation":"“It is one o’clock.” is expressed in MSA as السَّاعَةُ الْوَاحِدَةُ."},{"direction":"ar-en","prompt":"الْيَوْمُ يَوْمُ الْجُمُعَةِ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Today is Friday.","options":["How much is this?","Today is Friday.","Do you speak Arabic?","Goodbye."],"explanation":"الْيَوْمُ يَوْمُ الْجُمُعَةِ. means “Today is Friday.”."},{"direction":"en-ar","prompt":"Today is Friday.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"الْيَوْمُ يَوْمُ الْجُمُعَةِ.","options":["مَرْحَبًا","أَنَا أَفْهَمُ.","أَنَا تَائِهٌ.","الْيَوْمُ يَوْمُ الْجُمُعَةِ."],"explanation":"“Today is Friday.” is expressed in MSA as الْيَوْمُ يَوْمُ الْجُمُعَةِ."},{"direction":"ar-en","prompt":"أَسْتَيْقِظُ مُبَكِّرًا.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I wake up early.","options":["It is one o’clock.","Good evening.","Where do you live?","I wake up early."],"explanation":"أَسْتَيْقِظُ مُبَكِّرًا. means “I wake up early.”."},{"direction":"en-ar","prompt":"I wake up early.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَسْتَيْقِظُ مُبَكِّرًا.","options":["أَشْعُرُ بِالْمَرَضِ.","هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟","أَسْتَيْقِظُ مُبَكِّرًا.","أَنَا بِخَيْرٍ، شُكْرًا."],"explanation":"“I wake up early.” is expressed in MSA as أَسْتَيْقِظُ مُبَكِّرًا."},{"direction":"ar-en","prompt":"أَنَا مَشْغُولٌ الْيَوْمَ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I am busy today.","options":["Could you repeat that?","I am busy today.","The food is delicious.","You are welcome."],"explanation":"أَنَا مَشْغُولٌ الْيَوْمَ. means “I am busy today.”."},{"direction":"en-ar","prompt":"I am busy today.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَنَا مَشْغُولٌ الْيَوْمَ.","options":["مَرْحَبًا","مَا اسْمُكَ؟","أَنَا مَشْغُولٌ الْيَوْمَ.","أَحْتَاجُ إِلَى سَيَّارَةِ أُجْرَةٍ."],"explanation":"“I am busy today.” is expressed in MSA as أَنَا مَشْغُولٌ الْيَوْمَ."}]},{"title":"Food & dining","questions":[{"direction":"ar-en","prompt":"أَنَا جَائِعٌ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I am hungry.","options":["My name is Ahmad.","I am hungry.","Goodbye.","Good evening."],"explanation":"أَنَا جَائِعٌ. means “I am hungry.”."},{"direction":"en-ar","prompt":"I am hungry.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَنَا جَائِعٌ.","options":["أَنَا جَائِعٌ.","هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟","عُذْرًا.","مِنْ أَيْنَ أَنْتَ؟"],"explanation":"“I am hungry.” is expressed in MSA as أَنَا جَائِعٌ."},{"direction":"ar-en","prompt":"أَنَا عَطْشَانُ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I am thirsty.","options":["How are you?","I am thirsty.","What time is it?","Please speak slowly."],"explanation":"أَنَا عَطْشَانُ. means “I am thirsty.”."},{"direction":"en-ar","prompt":"I am thirsty.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَنَا عَطْشَانُ.","options":["هَذَا غَالٍ جِدًّا.","أَنَا آسِفٌ.","أَنَا تَائِهٌ.","أَنَا عَطْشَانُ."],"explanation":"“I am thirsty.” is expressed in MSA as أَنَا عَطْشَانُ."},{"direction":"ar-en","prompt":"هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"May I have some water?","options":["Please.","Where are you from?","May I have some water?","I do not know."],"explanation":"هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟ means “May I have some water?”."},{"direction":"en-ar","prompt":"May I have some water?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟","options":["الطَّعَامُ لَذِيذٌ.","أَنَا عَطْشَانُ.","هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟","هَلْ تَتَكَلَّمُ الْعَرَبِيَّةَ؟"],"explanation":"“May I have some water?” is expressed in MSA as هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟"},{"direction":"ar-en","prompt":"الطَّعَامُ لَذِيذٌ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"The food is delicious.","options":["Do you have a smaller size?","Goodbye.","I will pay in cash.","The food is delicious."],"explanation":"الطَّعَامُ لَذِيذٌ. means “The food is delicious.”."},{"direction":"en-ar","prompt":"The food is delicious.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"الطَّعَامُ لَذِيذٌ.","options":["أَسْتَيْقِظُ مُبَكِّرًا.","الطَّعَامُ لَذِيذٌ.","كَيْفَ حَالُكَ؟","تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ."],"explanation":"“The food is delicious.” is expressed in MSA as الطَّعَامُ لَذِيذٌ."},{"direction":"ar-en","prompt":"الْحِسَابَ مِنْ فَضْلِكَ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"The bill, please.","options":["Turn left.","Today is Friday.","The bill, please.","Where is the nearest hospital?"],"explanation":"الْحِسَابَ مِنْ فَضْلِكَ. means “The bill, please.”."},{"direction":"en-ar","prompt":"The bill, please.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"الْحِسَابَ مِنْ فَضْلِكَ.","options":["هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟","الْحِسَابَ مِنْ فَضْلِكَ.","أَنَا أَتَعَلَّمُ الْعَرَبِيَّةَ.","أَشْعُرُ بِالْمَرَضِ."],"explanation":"“The bill, please.” is expressed in MSA as الْحِسَابَ مِنْ فَضْلِكَ."}]},{"title":"Shopping & money","questions":[{"direction":"ar-en","prompt":"بِكَمْ هَذَا؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"How much is this?","options":["Please.","I am fine, thank you.","I need help.","How much is this?"],"explanation":"بِكَمْ هَذَا؟ means “How much is this?”."},{"direction":"en-ar","prompt":"How much is this?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"بِكَمْ هَذَا؟","options":["أَنَا بِخَيْرٍ، شُكْرًا.","اِنْعَطِفْ يَسَارًا.","بِكَمْ هَذَا؟","أَنَا عَطْشَانُ."],"explanation":"“How much is this?” is expressed in MSA as بِكَمْ هَذَا؟"},{"direction":"ar-en","prompt":"هَذَا غَالٍ جِدًّا.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"It is too expensive.","options":["I am from India.","It is too expensive.","It is one o’clock.","What is your name?"],"explanation":"هَذَا غَالٍ جِدًّا. means “It is too expensive.”."},{"direction":"en-ar","prompt":"It is too expensive.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"هَذَا غَالٍ جِدًّا.","options":["هَلْ يُمْكِنُكَ مُسَاعَدَتِي؟","هَذَا غَالٍ جِدًّا.","الطَّعَامُ لَذِيذٌ.","أَسْتَيْقِظُ مُبَكِّرًا."],"explanation":"“It is too expensive.” is expressed in MSA as هَذَا غَالٍ جِدًّا."},{"direction":"ar-en","prompt":"أُرِيدُ هَذَا.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I want this.","options":["I want this.","I am from India.","I am lost.","Please."],"explanation":"أُرِيدُ هَذَا. means “I want this.”."},{"direction":"en-ar","prompt":"I want this.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أُرِيدُ هَذَا.","options":["أُرِيدُ هَذَا.","أَحْتَاجُ إِلَى مُسَاعَدَةٍ.","السَّاعَةُ الْوَاحِدَةُ.","هَذَا غَالٍ جِدًّا."],"explanation":"“I want this.” is expressed in MSA as أُرِيدُ هَذَا."},{"direction":"ar-en","prompt":"هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Do you have a smaller size?","options":["I feel sick.","Turn left.","Do you have a smaller size?","Excuse me."],"explanation":"هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟ means “Do you have a smaller size?”."},{"direction":"en-ar","prompt":"Do you have a smaller size?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟","options":["كَمِ السَّاعَةُ؟","اِنْعَطِفْ يَسَارًا.","هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟","اِسْمِي أَحْمَدُ"],"explanation":"“Do you have a smaller size?” is expressed in MSA as هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟"},{"direction":"ar-en","prompt":"سَأَدْفَعُ نَقْدًا.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I will pay in cash.","options":["Go straight ahead.","I will pay in cash.","Do you have a smaller size?","Call the police, please."],"explanation":"سَأَدْفَعُ نَقْدًا. means “I will pay in cash.”."},{"direction":"en-ar","prompt":"I will pay in cash.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"سَأَدْفَعُ نَقْدًا.","options":["أَسْكُنُ فِي تْشِينَّاي.","سَأَدْفَعُ نَقْدًا.","الْيَوْمُ يَوْمُ الْجُمُعَةِ.","مِنْ فَضْلِكَ."],"explanation":"“I will pay in cash.” is expressed in MSA as سَأَدْفَعُ نَقْدًا."}]},{"title":"Directions & transport","questions":[{"direction":"ar-en","prompt":"أَيْنَ مَوْقِفُ الْحَافِلَاتِ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Where is the bus station?","options":["Hello.","How are you?","The bill, please.","Where is the bus station?"],"explanation":"أَيْنَ مَوْقِفُ الْحَافِلَاتِ؟ means “Where is the bus station?”."},{"direction":"en-ar","prompt":"Where is the bus station?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَيْنَ مَوْقِفُ الْحَافِلَاتِ؟","options":["مِنْ فَضْلِكَ.","أَيْنَ تَسْكُنُ؟","أَيْنَ مَوْقِفُ الْحَافِلَاتِ؟","أُرِيدُ هَذَا."],"explanation":"“Where is the bus station?” is expressed in MSA as أَيْنَ مَوْقِفُ الْحَافِلَاتِ؟"},{"direction":"ar-en","prompt":"اِنْعَطِفْ يَمِينًا.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Turn right.","options":["I wake up early.","Today is Friday.","The food is delicious.","Turn right."],"explanation":"اِنْعَطِفْ يَمِينًا. means “Turn right.”."},{"direction":"en-ar","prompt":"Turn right.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"اِنْعَطِفْ يَمِينًا.","options":["اِنْعَطِفْ يَمِينًا.","أَنَا أَفْهَمُ.","أَنَا بِخَيْرٍ، شُكْرًا.","هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟"],"explanation":"“Turn right.” is expressed in MSA as اِنْعَطِفْ يَمِينًا."},{"direction":"ar-en","prompt":"اِنْعَطِفْ يَسَارًا.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Turn left.","options":["I am from India.","I am thirsty.","Call the police, please.","Turn left."],"explanation":"اِنْعَطِفْ يَسَارًا. means “Turn left.”."},{"direction":"en-ar","prompt":"Turn left.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"اِنْعَطِفْ يَسَارًا.","options":["اِنْعَطِفْ يَسَارًا.","أَيْنَ مَوْقِفُ الْحَافِلَاتِ؟","هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟","هَلْ تَتَكَلَّمُ الْعَرَبِيَّةَ؟"],"explanation":"“Turn left.” is expressed in MSA as اِنْعَطِفْ يَسَارًا."},{"direction":"ar-en","prompt":"اِذْهَبْ مُبَاشَرَةً.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Go straight ahead.","options":["The bill, please.","Go straight ahead.","Excuse me.","Call the police, please."],"explanation":"اِذْهَبْ مُبَاشَرَةً. means “Go straight ahead.”."},{"direction":"en-ar","prompt":"Go straight ahead.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"اِذْهَبْ مُبَاشَرَةً.","options":["اِسْمِي أَحْمَدُ","أَسْكُنُ فِي تْشِينَّاي.","سَأَدْفَعُ نَقْدًا.","اِذْهَبْ مُبَاشَرَةً."],"explanation":"“Go straight ahead.” is expressed in MSA as اِذْهَبْ مُبَاشَرَةً."},{"direction":"ar-en","prompt":"أَحْتَاجُ إِلَى سَيَّارَةِ أُجْرَةٍ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I need a taxi.","options":["What is your name?","I need a taxi.","Today is Friday.","Do you speak Arabic?"],"explanation":"أَحْتَاجُ إِلَى سَيَّارَةِ أُجْرَةٍ. means “I need a taxi.”."},{"direction":"en-ar","prompt":"I need a taxi.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَحْتَاجُ إِلَى سَيَّارَةِ أُجْرَةٍ.","options":["أَحْتَاجُ إِلَى سَيَّارَةِ أُجْرَةٍ.","مَاذَا تَفْعَلُ؟","أَشْعُرُ بِالْمَرَضِ.","أَسْتَيْقِظُ مُبَكِّرًا."],"explanation":"“I need a taxi.” is expressed in MSA as أَحْتَاجُ إِلَى سَيَّارَةِ أُجْرَةٍ."}]},{"title":"Study, work & communication","questions":[{"direction":"ar-en","prompt":"أَنَا أَتَعَلَّمُ الْعَرَبِيَّةَ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I am learning Arabic.","options":["I am lost.","I live in Chennai.","I am learning Arabic.","I feel sick."],"explanation":"أَنَا أَتَعَلَّمُ الْعَرَبِيَّةَ. means “I am learning Arabic.”."},{"direction":"en-ar","prompt":"I am learning Arabic.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَنَا أَتَعَلَّمُ الْعَرَبِيَّةَ.","options":["أَنَا أَتَعَلَّمُ الْعَرَبِيَّةَ.","أَحْتَاجُ إِلَى سَيَّارَةِ أُجْرَةٍ.","مِنْ فَضْلِكَ.","أَيْنَ أَقْرَبُ مُسْتَشْفًى؟"],"explanation":"“I am learning Arabic.” is expressed in MSA as أَنَا أَتَعَلَّمُ الْعَرَبِيَّةَ."},{"direction":"ar-en","prompt":"تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Please speak slowly.","options":["Please speak slowly.","I am fine, thank you.","Hello.","It is one o’clock."],"explanation":"تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ. means “Please speak slowly.”."},{"direction":"en-ar","prompt":"Please speak slowly.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ.","options":["هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟","أَنَا بِخَيْرٍ، شُكْرًا.","تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ.","كَيْفَ حَالُكَ؟"],"explanation":"“Please speak slowly.” is expressed in MSA as تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ."},{"direction":"ar-en","prompt":"هَلْ يُمْكِنُكَ أَنْ تُكَرِّرَ ذَلِكَ؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Could you repeat that?","options":["Excuse me.","It is too expensive.","Could you repeat that?","I am lost."],"explanation":"هَلْ يُمْكِنُكَ أَنْ تُكَرِّرَ ذَلِكَ؟ means “Could you repeat that?”."},{"direction":"en-ar","prompt":"Could you repeat that?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"هَلْ يُمْكِنُكَ أَنْ تُكَرِّرَ ذَلِكَ؟","options":["هَلْ يُمْكِنُكَ أَنْ تُكَرِّرَ ذَلِكَ؟","أَنَا أَفْهَمُ.","الْيَوْمُ يَوْمُ الْجُمُعَةِ.","أَنَا مِنَ الْهِنْدِ."],"explanation":"“Could you repeat that?” is expressed in MSA as هَلْ يُمْكِنُكَ أَنْ تُكَرِّرَ ذَلِكَ؟"},{"direction":"ar-en","prompt":"لَا أَعْرِفُ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I do not know.","options":["Today is Friday.","The bill, please.","I am from India.","I do not know."],"explanation":"لَا أَعْرِفُ. means “I do not know.”."},{"direction":"en-ar","prompt":"I do not know.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"لَا أَعْرِفُ.","options":["الطَّعَامُ لَذِيذٌ.","لَا أَعْرِفُ.","أَنَا أَفْهَمُ.","اِنْعَطِفْ يَسَارًا."],"explanation":"“I do not know.” is expressed in MSA as لَا أَعْرِفُ."},{"direction":"ar-en","prompt":"أَحْتَاجُ إِلَى مُسَاعَدَةٍ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I need help.","options":["I need help.","I am from India.","Do you have a smaller size?","I wake up early."],"explanation":"أَحْتَاجُ إِلَى مُسَاعَدَةٍ. means “I need help.”."},{"direction":"en-ar","prompt":"I need help.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَحْتَاجُ إِلَى مُسَاعَدَةٍ.","options":["هَلْ عِنْدَكَ مَقَاسٌ أَصْغَرُ؟","هَذَا غَالٍ جِدًّا.","أَحْتَاجُ إِلَى مُسَاعَدَةٍ.","الْيَوْمُ يَوْمُ الْجُمُعَةِ."],"explanation":"“I need help.” is expressed in MSA as أَحْتَاجُ إِلَى مُسَاعَدَةٍ."}]},{"title":"Needs & common situations","questions":[{"direction":"ar-en","prompt":"أَيْنَ أَقْرَبُ مُسْتَشْفًى؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Where is the nearest hospital?","options":["Please speak slowly.","I am learning Arabic.","My name is Ahmad.","Where is the nearest hospital?"],"explanation":"أَيْنَ أَقْرَبُ مُسْتَشْفًى؟ means “Where is the nearest hospital?”."},{"direction":"en-ar","prompt":"Where is the nearest hospital?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَيْنَ أَقْرَبُ مُسْتَشْفًى؟","options":["أَنَا أَتَعَلَّمُ الْعَرَبِيَّةَ.","أَيْنَ أَقْرَبُ مُسْتَشْفًى؟","أَنَا عَطْشَانُ.","أَسْكُنُ فِي تْشِينَّاي."],"explanation":"“Where is the nearest hospital?” is expressed in MSA as أَيْنَ أَقْرَبُ مُسْتَشْفًى؟"},{"direction":"ar-en","prompt":"اِتَّصِلْ بِالشُّرْطَةِ مِنْ فَضْلِكَ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Call the police, please.","options":["Where are you from?","Call the police, please.","I do not know.","Hello."],"explanation":"اِتَّصِلْ بِالشُّرْطَةِ مِنْ فَضْلِكَ. means “Call the police, please.”."},{"direction":"en-ar","prompt":"Call the police, please.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"اِتَّصِلْ بِالشُّرْطَةِ مِنْ فَضْلِكَ.","options":["هَلْ يُمْكِنُنِي أَنْ أَحْصُلَ عَلَى بَعْضِ الْمَاءِ؟","الْحِسَابَ مِنْ فَضْلِكَ.","اِتَّصِلْ بِالشُّرْطَةِ مِنْ فَضْلِكَ.","أَسْكُنُ فِي تْشِينَّاي."],"explanation":"“Call the police, please.” is expressed in MSA as اِتَّصِلْ بِالشُّرْطَةِ مِنْ فَضْلِكَ."},{"direction":"ar-en","prompt":"أَشْعُرُ بِالْمَرَضِ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I feel sick.","options":["I need a taxi.","I feel sick.","You are welcome.","What is your name?"],"explanation":"أَشْعُرُ بِالْمَرَضِ. means “I feel sick.”."},{"direction":"en-ar","prompt":"I feel sick.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَشْعُرُ بِالْمَرَضِ.","options":["صَبَاحُ الْخَيْرِ","مَسَاءُ الْخَيْرِ","عَفْوًا.","أَشْعُرُ بِالْمَرَضِ."],"explanation":"“I feel sick.” is expressed in MSA as أَشْعُرُ بِالْمَرَضِ."},{"direction":"ar-en","prompt":"أَنَا تَائِهٌ.","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"I am lost.","options":["I do not know.","I am lost.","Do you have a smaller size?","I will pay in cash."],"explanation":"أَنَا تَائِهٌ. means “I am lost.”."},{"direction":"en-ar","prompt":"I am lost.","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"أَنَا تَائِهٌ.","options":["الْيَوْمُ يَوْمُ الْجُمُعَةِ.","أَنَا تَائِهٌ.","اِسْمِي أَحْمَدُ","أَنَا مِنَ الْهِنْدِ."],"explanation":"“I am lost.” is expressed in MSA as أَنَا تَائِهٌ."},{"direction":"ar-en","prompt":"هَلْ يُمْكِنُكَ مُسَاعَدَتِي؟","promptLang":"ar","instruction":"Choose the correct English meaning.","answer":"Can you help me?","options":["Where is the nearest hospital?","I am from India.","Do you speak Arabic?","Can you help me?"],"explanation":"هَلْ يُمْكِنُكَ مُسَاعَدَتِي؟ means “Can you help me?”."},{"direction":"en-ar","prompt":"Can you help me?","promptLang":"en","instruction":"Choose the correct MSA Arabic translation.","answer":"هَلْ يُمْكِنُكَ مُسَاعَدَتِي؟","options":["هَلْ يُمْكِنُكَ مُسَاعَدَتِي؟","أَنَا مَشْغُولٌ الْيَوْمَ.","أَنَا أَتَعَلَّمُ الْعَرَبِيَّةَ.","كَيْفَ حَالُكَ؟"],"explanation":"“Can you help me?” is expressed in MSA as هَلْ يُمْكِنُكَ مُسَاعَدَتِي؟"}]}];
+let currentSession = 0, currentQuestion = 0;
+const answers = sessions.map(s => Array(s.questions.length).fill(null));
+const $ = id => document.getElementById(id);
+const letters = ["A","B","C","D"];
+function answeredCount(){return answers.flat().filter(x=>x!==null).length}
+function updateCourseProgress(){
+ const n=answeredCount(); $("courseCount").textContent=`${n} of 100 answered`;
+ $("coursePercent").textContent=`${n}%`; $("courseBar").style.width=`${n}%`;
+ document.querySelectorAll(".session-btn").forEach((b,i)=>{
+  const done=answers[i].filter(x=>x!==null).length;
+  b.querySelector("small").textContent=`${done}/10`;
+ });
+}
+function renderSessions(){
+ $("sessionList").innerHTML="";
+ sessions.forEach((s,i)=>{
+  const b=document.createElement("button"); b.type="button"; b.className="session-btn"+(i===currentSession?" active":"");
+  b.innerHTML=`<span>${i+1}. ${s.title}</span><small>0/10</small>`;
+  b.addEventListener("click",()=>{currentSession=i;currentQuestion=0;render();}); $("sessionList").appendChild(b);
+ });
+ updateCourseProgress();
+}
+function render(){
+ const s=sessions[currentSession], q=s.questions[currentQuestion], selected=answers[currentSession][currentQuestion];
+ $("sessionTitle").textContent=`Session ${currentSession+1}: ${s.title}`;
+ $("questionCounter").textContent=`Question ${currentQuestion+1} of 10`;
+ $("sessionBar").style.width=`${(answers[currentSession].filter(x=>x!==null).length/10)*100}%`;
+ $("directionTag").textContent=q.direction==="ar-en"?"Arabic → English":"English → Arabic";
+ $("instruction").textContent=q.instruction;
+ $("prompt").textContent=q.prompt; $("prompt").className="prompt"+(q.promptLang==="ar"?" arabic":"");
+ $("options").innerHTML="";
+ q.options.forEach((opt,i)=>{
+  const b=document.createElement("button"); b.type="button"; b.className="option"+(q.direction==="en-ar"?" arabic-option":"");
+  b.innerHTML=`<span class="letter">${letters[i]}</span><span class="option-text"></span>`;
+  b.querySelector(".option-text").textContent=opt;
+  if(selected!==null){b.disabled=true;if(opt===q.answer)b.classList.add("correct");else if(opt===selected)b.classList.add("wrong");}
+  b.addEventListener("click",()=>choose(opt)); $("options").appendChild(b);
+ });
+ const fb=$("feedback"); fb.className="feedback"+(selected!==null?" show":"");
+ if(selected!==null){const ok=selected===q.answer;fb.classList.toggle("incorrect",!ok);
+  $("feedbackTitle").textContent=ok?"Excellent! Correct answer.":"Not quite — review the correct answer.";
+  $("feedbackText").textContent=q.explanation;
+ }
+ $("prevBtn").disabled=currentQuestion===0;
+ $("nextBtn").textContent=currentQuestion===9?(currentSession===9?"Finish course":"Session summary & next →"):"Next question →";
+ $("sessionResult").classList.remove("show");
+ updateCourseProgress(); renderSessionsActiveOnly();
+}
+function renderSessionsActiveOnly(){
+ document.querySelectorAll(".session-btn").forEach((b,i)=>{b.classList.toggle("active",i===currentSession);b.querySelector("small").textContent=`${answers[i].filter(x=>x!==null).length}/10`;});
+}
+function choose(opt){
+ if(answers[currentSession][currentQuestion]!==null)return;
+ answers[currentSession][currentQuestion]=opt; render();
+}
+function showSessionResult(){
+ const qs=sessions[currentSession].questions;
+ const score=qs.reduce((n,q,i)=>n+(answers[currentSession][i]===q.answer?1:0),0);
+ $("resultTitle").textContent=`Session ${currentSession+1} score: ${score}/10`;
+ $("resultText").textContent=score===10?"Mā shā’ Allāh! A perfect session.":`You answered ${score} out of 10 correctly. You can review each answer or retry the session.`;
+ $("sessionResult").classList.add("show");
+}
+$("prevBtn").addEventListener("click",()=>{if(currentQuestion>0){currentQuestion--;render();}});
+$("nextBtn").addEventListener("click",()=>{
+ if(answers[currentSession][currentQuestion]===null){$("feedback").classList.add("show");$("feedbackTitle").textContent="Choose an answer first";$("feedbackText").textContent="Select one of the four options to continue.";return;}
+ if(currentQuestion<9){currentQuestion++;render();return;}
+ showSessionResult();
+ if(currentSession<9){$("nextBtn").textContent="Start next session →";$("nextBtn").onclick=()=>{currentSession++;currentQuestion=0;$("nextBtn").onclick=null;render();};}
+ else {$("nextBtn").textContent="Review Session 1";$("nextBtn").onclick=()=>{currentSession=0;currentQuestion=0;$("nextBtn").onclick=null;render();};}
+});
+$("retryBtn").addEventListener("click",()=>{answers[currentSession].fill(null);currentQuestion=0;render();});
+renderSessions();render();
+</script>
 </body></html>
