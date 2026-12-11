@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ego Mirror: Da'ee Field Encounter Diagnostic & Retrospection Engine</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              850: '#064e3b',
+              900: '#043e2f',
+              950: '#02241b',
+            },
+            parchment: {
+              50: '#fcfbf7',
+              100: '#f7f4ea',
+              200: '#ece5d3',
+              300: '#ded3b6',
+              400: '#cbb98f',
+              500: '#b09965',
+            },
+            gold: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            amiri: ['"Amiri"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .islamic-ambient-bg {
+      background-color: #02241b;
+      background-image: radial-gradient(#d97706 0.75px, transparent 0.75px), radial-gradient(#10b981 0.75px, #02241b 0.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(236, 229, 211, 0.5);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbb98f;
+      border-radius: 9999px;
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #print-area, #print-area * {
+        visibility: visible !important;
+      }
+      #print-area {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        background: white !important;
+        color: black !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-parchment-50 text-slate-800 antialiased selection:bg-emerald-850 selection:text-gold-300">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="relative islamic-ambient-bg text-parchment-100 border-b-2 border-gold-600/40 shadow-2xl overflow-hidden">
+    <div class="absolute top-0 right-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Top Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-emerald-850">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-900/90 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wide">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold-400"></i>
+            <span>Based on BCDC Field Guides &bull; Eng. Abdul Hameed Essa</span>
+          </span>
+          <span class="hidden sm:inline-block text-xs text-parchment-300/80 font-amiri text-base">
+            «مركز البسيتين للحوار الإلكتروني»
+          </span>
+        </div>
+
+        <!-- Medium Toggle Pill -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-parchment-300 font-semibold uppercase tracking-wider mr-1 hidden md:inline">Mode:</span>
+          <div class="inline-flex p-1 rounded-xl bg-emerald-950 border border-gold-600/30 shadow-inner">
+            <button id="mode-street-btn" onclick="setMedium('street')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-emerald-900 text-gold-300 shadow">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+              <span>Street / Table</span>
+            </button>
+            <button id="mode-chat-btn" onclick="setMedium('chat')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-parchment-300 hover:text-white">
+              <i data-lucide="messages-square" class="w-3.5 h-3.5 text-gold-400"></i>
+              <span>Online 1-on-1 Chat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- App Title, Tagline & Subtitle -->
+      <div class="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-gold-400 text-xs tracking-wider uppercase font-semibold mb-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Prophetic Field Diagnostic, Ego De-escalation & Sincere Retrospection</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-amiri font-bold text-parchment-50 tracking-wide flex flex-wrap items-center gap-3">
+            <span>The Ego Mirror</span>
+            <span class="text-gold-500 font-light">|</span>
+            <span class="text-gold-400 font-normal text-3xl sm:text-4xl md:text-5xl">مِرْآةُ النَّفْسِ لِلدَّاعِيَة</span>
+          </h1>
+          <p class="text-parchment-300/90 text-xs sm:text-sm mt-3 max-w-3xl leading-relaxed">
+            A self-contained audit system for callers to Islam facing friction on street corners, campus tables, or in 1-on-1 online chatrooms. Whenever an interaction tenses, stalls, or causes distress, inspect your internal state before judging the seeker.
+          </p>
+        </div>
+
+        <button onclick="resetAudit()" class="self-start md:self-end px-4 py-2.5 rounded-xl bg-parchment-200/10 hover:bg-parchment-200/20 text-parchment-200 border border-parchment-400/20 text-xs font-semibold transition flex items-center gap-2">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 text-gold-400"></i>
+          <span>Reset Sliders</span>
+        </button>
+      </div>
+
+      <!-- Quranic Ribbons -->
+      <div class="mt-8 pt-6 border-t border-emerald-900 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="bg-emerald-900/60 p-4 rounded-2xl border border-emerald-800 flex items-start gap-3.5 backdrop-blur-sm">
+          <div class="p-2 rounded-xl bg-emerald-950 border border-gold-500/30 text-gold-400 shrink-0">
+            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="font-amiri text-lg text-parchment-50 tracking-wide leading-relaxed" dir="rtl">
+              «ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ ۖ وَجَادِلْهُم بِالَّتِي هِيَ أَحْسَنُ»
+            </p>
+            <p class="text-parchment-300/90 text-xs mt-1.5 italic">
+              "Invite to the way of your Lord with wisdom and good instruction, and argue with them in a way that is best."
+            </p>
+            <span class="text-[11px] text-gold-400 font-semibold font-mono mt-1 block">— Surah An-Nahl (16:125)</span>
+          </div>
+        </div>
+
+        <div class="bg-emerald-900/60 p-4 rounded-2xl border border-emerald-800 flex items-start gap-3.5 backdrop-blur-sm">
+          <div class="p-2 rounded-xl bg-emerald-950 border border-gold-500/30 text-gold-400 shrink-0">
+            <i data-lucide="scale" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="font-amiri text-lg text-parchment-50 tracking-wide leading-relaxed" dir="rtl">
+              «فَإِنَّمَا عَلَيْكَ الْبَلَاغُ وَعَلَيْنَا الْحِسَابُ»
+            </p>
+            <p class="text-parchment-300/90 text-xs mt-1.5 italic">
+              "Your duty is only to convey the message, and upon Us is the reckoning."
+            </p>
+            <span class="text-[11px] text-gold-400 font-semibold font-mono mt-1 block">— Surah Ar-Ra'd (13:40)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAIN APP NAVIGATION TABS -->
+    <div class="bg-emerald-950 border-t border-emerald-850 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex overflow-x-auto custom-scrollbar gap-2 py-2.5">
+        <button onclick="switchTab('audit')" id="tab-btn-audit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-emerald-900 text-gold-300 border border-gold-500/30">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span>1. Field Diagnostic & Audit</span>
+        </button>
+        <button onclick="switchTab('triage')" id="tab-btn-triage" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-parchment-300 hover:text-white hover:bg-emerald-900/50">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>2. BCDC Visitor Triage Matrix</span>
+        </button>
+        <button onclick="switchTab('cope')" id="tab-btn-cope" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-parchment-300 hover:text-white hover:bg-emerald-900/50">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>3. The COPE Operational Shield</span>
+        </button>
+        <button onclick="switchTab('hardship')" id="tab-btn-hardship" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-parchment-300 hover:text-white hover:bg-emerald-900/50">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span>4. Taxonomy of Field Hardships</span>
+        </button>
+        <button onclick="switchTab('maxims')" id="tab-btn-maxims" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-parchment-300 hover:text-white hover:bg-emerald-900/50">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>5. The 9 Prophetic Maxims</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- ==================== TAB 1: FIELD AUDIT & SCORING ==================== -->
+    <div id="tab-content-audit" class="space-y-8">
+      
+      <!-- SCENARIO PRESET INJECTOR -->
+      <section class="bg-white rounded-3xl shadow-sm border border-parchment-200 p-6 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-parchment-200">
+          
+          <div class="flex-1">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-2">
+              <i data-lucide="crosshair" class="w-4 h-4 text-gold-600"></i>
+              <span>Load Real-Life Scenario Presets (from BCDC Field Guides)</span>
+            </label>
+            <div class="relative">
+              <select id="scenario-selector" onchange="applyScenarioPreset(this.value)" class="w-full bg-parchment-50 border border-parchment-300 text-slate-800 text-xs sm:text-sm rounded-xl py-3 px-3.5 pr-9 focus:ring-2 focus:ring-emerald-850 focus:border-emerald-850 outline-none font-medium transition cursor-pointer">
+                <option value="">-- Choose a Field Encounter Dilemma or Audit Manually --</option>
+                <optgroup label="Online 1-on-1 Chat Dynamics (e.g., IslamReligion.com / BCDC)">
+                  <option value="grieving">1. The Grieving Seeker in Chat (The Cold Academic / Link-Dumper Trap)</option>
+                  <option value="troll">2. The Online Troll & Provoker (The Keyboard Outrage Trap)</option>
+                  <option value="skeptic">3. The Analytical Skeptic (The Endless Philosophy Rabbit Hole)</option>
+                </optgroup>
+                <optgroup label="Street Corner & Public Outreach Tables">
+                  <option value="heckler">4. Street Corner Heckler (The Bystander & Theater Trap)</option>
+                  <option value="hostage">5. The Physical Hostage (Rush-Hour Hurry, Trapped Against Will)</option>
+                  <option value="controversy">6. The Controversy Maze (Sidetracked into Geopolitics & Fiqh Branches)</option>
+                  <option value="empty_net">7. The 'No-Shahadah' Letdown (Resentment after Long Conveyance)</option>
+                </optgroup>
+                <optgroup label="Da'ee Internal Psychological & Spiritual Pitfalls">
+                  <option value="burnout">8. Da'ee Burnout & Emotional Exhaustion (Uncalibrated Energy)</option>
+                  <option value="imposter">9. Self-Doubt, Speech Anxiety & Fear of Audiences (Musa AS Prayer)</option>
+                  <option value="loved_one">10. Heartbreak Over a Loved One's Rejection (Personal Devastation)</option>
+                  <option value="prophetic">Benchmark: The Prophetic Ideal (Radiant Balagh with Complete COPE)</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div class="lg:w-80">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-2">
+              <i data-lucide="radio" class="w-4 h-4 text-emerald-850"></i>
+              <span>Active Medium Checklist</span>
+            </label>
+            <div id="active-medium-badge" class="py-2.5 px-4 rounded-xl bg-parchment-100 border border-parchment-300 text-xs font-bold text-emerald-950 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold-600"></i>
+              <span id="active-medium-text">Street Corner / Public Table</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Medium Live Guidance Banner -->
+        <div id="medium-banner" class="mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 flex items-start sm:items-center gap-3">
+          <div class="p-2 rounded-xl bg-emerald-900 text-gold-400 shrink-0">
+            <i data-lucide="info" class="w-4 h-4"></i>
+          </div>
+          <div class="leading-relaxed" id="medium-banner-content">
+            <span class="font-bold text-emerald-900">Street Corner Mode Active:</span>
+            <span>Observe physical space, posture, and bystander dynamics. Never corner someone in transit or play to the crowd. Prioritize quiet, respectful warmth.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIT WORKSPACE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- LEFT: 5 AUDIT DIMENSIONS + JOURNAL -->
+        <section class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-3xl shadow-sm border border-parchment-200 p-6 sm:p-7">
+            <div class="flex items-center justify-between pb-5 border-b border-parchment-200 mb-6">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-bold font-amiri text-emerald-950 flex items-center gap-2.5">
+                  <i data-lucide="sliders-horizontal" class="w-5 h-5 text-gold-600"></i>
+                  <span>5-Dimension Field Scoring Engine</span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Rate your performance honestly: 1 (severe slip / ego flare) to 5 (Prophetic composure).
+                </p>
+              </div>
+              <div class="text-right">
+                <span id="score-pill-header" class="inline-block text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-parchment-100 text-emerald-900 border border-parchment-300">
+                  Total: 15 / 25
+                </span>
+              </div>
+            </div>
+
+            <!-- SLIDER 1 -->
+            <div class="mb-8 pb-7 border-b border-parchment-100">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-sm font-bold text-slate-900 flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-emerald-900 text-gold-400 text-xs flex items-center justify-center font-mono font-bold">1</span>
+                  <span>Ikhlas & Result Detachment (Convey vs. Convert)</span>
+                </label>
+                <span id="badge-dim-1" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-200">
+                  3 / 5
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                Did you focus exclusively on pure conveyance (Balagh), or were you attached to "closing the deal", scoring a conversion metric, or personal debate victory?
+              </p>
+              <div class="space-y-2">
+                <input type="range" min="1" max="5" value="3" step="1" id="slider-dim-1" oninput="handleSliderChange(1, this.value)" class="w-full accent-emerald-850 h-2 bg-parchment-200 rounded-lg cursor-pointer">
+                <div class="flex justify-between text-[11px] font-semibold text-slate-400 px-1">
+                  <span class="text-rose-700">1: Trophy-Hunting / Frustration</span>
+                  <span class="text-amber-700">3: Subtly Attached</span>
+                  <span class="text-emerald-700">5: Pure Balagh & Detachment</span>
+                </div>
+              </div>
+              <div id="rubric-dim-1" class="mt-3 text-xs bg-parchment-50 p-3 rounded-xl border border-parchment-200 text-slate-700 italic">
+                "Courteous, but inwardly felt an urgent push to secure a conversion or felt personal dejection when they walked away."
+              </div>
+            </div>
+
+            <!-- SLIDER 2 -->
+            <div class="mb-8 pb-7 border-b border-parchment-100">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-sm font-bold text-slate-900 flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-emerald-900 text-gold-400 text-xs flex items-center justify-center font-mono font-bold">2</span>
+                  <span>Hilm & Emotional Mastery Under Fire (Rifq vs. Anger)</span>
+                </label>
+                <span id="badge-dim-2" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-200">
+                  3 / 5
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                When mocked, interrupted, or provoked, did you radiate gentle dignity, or did you retaliate with sharp sarcasm, defensive shouting, or all-caps snark?
+              </p>
+              <div class="space-y-2">
+                <input type="range" min="1" max="5" value="3" step="1" id="slider-dim-2" oninput="handleSliderChange(2, this.value)" class="w-full accent-emerald-850 h-2 bg-parchment-200 rounded-lg cursor-pointer">
+                <div class="flex justify-between text-[11px] font-semibold text-slate-400 px-1">
+                  <span class="text-rose-700">1: Retaliatory Rage / Sarcasm</span>
+                  <span class="text-amber-700">3: Restrained but Tense</span>
+                  <span class="text-emerald-700">5: Soft Speech / Prophetic Hilm</span>
+                </div>
+              </div>
+              <div id="rubric-dim-2" class="mt-3 text-xs bg-parchment-50 p-3 rounded-xl border border-parchment-200 text-slate-700 italic">
+                "Did not curse or scream, but irritation flared up internally and phrasing turned defensive, rigid, or guarded."
+              </div>
+            </div>
+
+            <!-- SLIDER 3 -->
+            <div class="mb-8 pb-7 border-b border-parchment-100">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-sm font-bold text-slate-900 flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-emerald-900 text-gold-400 text-xs flex items-center justify-center font-mono font-bold">3</span>
+                  <span>Tawheed-Centering Ratio (Root vs. Branch)</span>
+                </label>
+                <span id="badge-dim-3" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-200">
+                  3 / 5
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                Did you anchor peripheral controversies (geopolitics, inheritance, history) back to the Lawgiver and the purpose of existence, or remain trapped in branch arguments?
+              </p>
+              <div class="space-y-2">
+                <input type="range" min="1" max="5" value="3" step="1" id="slider-dim-3" oninput="handleSliderChange(3, this.value)" class="w-full accent-emerald-850 h-2 bg-parchment-200 rounded-lg cursor-pointer">
+                <div class="flex justify-between text-[11px] font-semibold text-slate-400 px-1">
+                  <span class="text-rose-700">1: 100% Sidetracked in Branches</span>
+                  <span class="text-amber-700">3: Addressed Branch, brief Tawheed</span>
+                  <span class="text-emerald-700">5: Masterfully Rooted in Tawheed</span>
+                </div>
+              </div>
+              <div id="rubric-dim-3" class="mt-3 text-xs bg-parchment-50 p-3 rounded-xl border border-parchment-200 text-slate-700 italic">
+                "Answered the practical auxiliary question at length, but remembered to connect it to the Oneness of God at the very end."
+              </div>
+            </div>
+
+            <!-- SLIDER 4 -->
+            <div class="mb-8 pb-7 border-b border-parchment-100">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-sm font-bold text-slate-900 flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-emerald-900 text-gold-400 text-xs flex items-center justify-center font-mono font-bold">4</span>
+                  <span>Istima' & Deep Empathy (Compassion vs. Cold Lecture)</span>
+                </label>
+                <span id="badge-dim-4" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-200">
+                  3 / 5
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                Did you diagnose the human pain or emotional ache behind the question, or did you treat a hurting soul like an academic search engine with cold syllogisms and raw URLs?
+              </p>
+              <div class="space-y-2">
+                <input type="range" min="1" max="5" value="3" step="1" id="slider-dim-4" oninput="handleSliderChange(4, this.value)" class="w-full accent-emerald-850 h-2 bg-parchment-200 rounded-lg cursor-pointer">
+                <div class="flex justify-between text-[11px] font-semibold text-slate-400 px-1">
+                  <span class="text-rose-700">1: Interrupted / Cold Link-Dump</span>
+                  <span class="text-amber-700">3: Literal Answer, missed Grief</span>
+                  <span class="text-emerald-700">5: Warmth, Solace & Deep Listening</span>
+                </div>
+              </div>
+              <div id="rubric-dim-4" class="mt-3 text-xs bg-parchment-50 p-3 rounded-xl border border-parchment-200 text-slate-700 italic">
+                "Addressed the intellectual grammar of the question, but bypassed the personal trauma or loneliness underneath."
+              </div>
+            </div>
+
+            <!-- SLIDER 5 -->
+            <div class="mb-2">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-sm font-bold text-slate-900 flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-emerald-900 text-gold-400 text-xs flex items-center justify-center font-mono font-bold">5</span>
+                  <span>Hikmah of the Medium & COPE Protocol (The Behavioral Shield)</span>
+                </label>
+                <span id="badge-dim-5" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-200">
+                  3 / 5
+                </span>
+              </div>
+              <p id="dim5-context-desc" class="text-xs text-slate-600 mb-3 leading-relaxed">
+                Street: Posture, physical space, respecting time limits. Online: Bite-sized human sentences, avoiding copypasta walls, practicing the COPE shield.
+              </p>
+              <div class="space-y-2">
+                <input type="range" min="1" max="5" value="3" step="1" id="slider-dim-5" oninput="handleSliderChange(5, this.value)" class="w-full accent-emerald-850 h-2 bg-parchment-200 rounded-lg cursor-pointer">
+                <div class="flex justify-between text-[11px] font-semibold text-slate-400 px-1">
+                  <span class="text-rose-700">1: Trapped Physically / Wall of Text</span>
+                  <span class="text-amber-700">3: Moderate flow, slightly clunky</span>
+                  <span class="text-emerald-700">5: Flawless Cadence & COPE Mastery</span>
+                </div>
+              </div>
+              <div id="rubric-dim-5" class="mt-3 text-xs bg-parchment-50 p-3 rounded-xl border border-parchment-200 text-slate-700 italic">
+                "Adequate pacing, though messages/speeches were slightly too dense for the seeker's current attention span."
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CONFIDENTIAL DA'EE RETROSPECTION JOURNAL -->
+          <div class="bg-white rounded-3xl shadow-sm border border-parchment-200 p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="pen-tool" class="w-4 h-4 text-emerald-850"></i>
+                <span>Confidential Da'ee Retrospection Notes (Self-Accountability)</span>
+              </label>
+              <button onclick="clearJournal()" class="text-xs text-slate-400 hover:text-rose-600 transition underline">
+                Clear Notes
+              </button>
+            </div>
+            <textarea id="journal-input" oninput="handleJournalInput(this.value)" rows="4" placeholder="Record what was uttered, where your chest tightened, the objections raised, and what internal trigger surfaced..." class="w-full bg-parchment-50 border border-parchment-300 text-slate-800 text-xs sm:text-sm rounded-2xl p-4 focus:ring-2 focus:ring-emerald-850 focus:border-emerald-850 outline-none leading-relaxed custom-scrollbar transition"></textarea>
+            <div class="mt-3 text-xs text-slate-500 flex items-center justify-between">
+              <span>These reflections will be compiled into your private, exportable Retrospection Card.</span>
+              <span id="journal-char-count" class="font-mono text-[11px] text-slate-400">0 characters</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- RIGHT: EGO MIRROR DIAGNOSTIC & SCORECARD -->
+        <section class="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
+          
+          <!-- TOTAL SCORE GAUGE CARD -->
+          <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-850 text-parchment-50 rounded-3xl shadow-xl border border-gold-600/40 p-6 sm:p-7 relative overflow-hidden">
+            <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-gold-400 font-bold block mb-1">Field Encounter Audit</span>
+                <h3 id="verdict-tier-headline" class="text-2xl font-bold font-amiri tracking-wide text-parchment-50">
+                  Sincere but Strained
+                </h3>
+              </div>
+              <div class="text-right">
+                <span id="score-total-display" class="text-4xl sm:text-5xl font-extrabold text-gold-400 font-mono tracking-tight">15</span>
+                <span class="text-parchment-400 text-sm font-mono block">/ 25</span>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <div class="w-full bg-emerald-950/90 rounded-full h-3 overflow-hidden border border-emerald-700/60 p-0.5">
+                <div id="score-meter-fill" class="bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 60%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-parchment-300/80 mt-2 font-mono font-semibold">
+                <span>Trap Triggered (&lt;16)</span>
+                <span>Strained (16-20)</span>
+                <span>Radiant Balagh (21-25)</span>
+              </div>
+            </div>
+
+            <p id="verdict-explanation" class="mt-4 text-xs text-parchment-200/90 leading-relaxed border-t border-emerald-800/80 pt-3.5">
+              Your foundational intention is dedicated to Allah, but subtle friction points compromised the conveyance. Examine the primary vulnerability identified below.
+            </p>
+          </div>
+
+          <!-- DYNAMIC EGO MIRROR INTERVENTION CARD -->
+          <div id="ego-mirror-card" class="bg-white rounded-3xl shadow-md border-2 border-amber-300/80 p-6 sm:p-7 relative transition-all duration-300">
+            
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">
+              <span class="flex h-2.5 w-2.5 rounded-full bg-amber-500 animate-ping"></span>
+              <span>Primary Vulnerability Detected</span>
+            </div>
+
+            <h4 id="diag-trap-title" class="text-lg sm:text-xl font-bold font-amiri text-slate-900 leading-snug">
+              The Cold Academic & Link-Dumper Syndrome
+            </h4>
+
+            <div class="mt-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+              <div class="font-bold text-amber-900 flex items-center gap-2 mb-1.5">
+                <i data-lucide="eye" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                <span>The Ego Mirror Probes (Heart Check):</span>
+              </div>
+              <p id="diag-mirror-question" class="italic font-medium">
+                "Did you treat an agonizing sister's grief as an abstract philosophical problem to be solved with an article link and theological definitions of Qadar? Did your words make her feel the warmth of Allah's mercy, or did they make God seem bureaucratic and indifferent?"
+              </p>
+            </div>
+
+            <div class="mt-4 space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-950 flex items-center gap-1.5">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5 text-gold-600"></i>
+                <span>Prophetic Anchor & Scripture</span>
+              </span>
+              <div class="bg-parchment-50 p-3.5 rounded-2xl border border-parchment-200 text-xs text-slate-800 leading-relaxed space-y-2">
+                <div id="diag-arabic" class="font-amiri text-base text-emerald-900 font-bold leading-relaxed" dir="rtl">
+                  «وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ»
+                </div>
+                <p id="diag-quran" class="font-semibold text-slate-900 italic text-xs">
+                  "And We have not sent you, [O Muhammad], except as a mercy to the worlds." (Surah Al-Anbiya 21:107)
+                </p>
+                <p id="diag-hadith" class="text-slate-600 text-[11px] border-t border-parchment-200/80 pt-1.5">
+                  When the Prophet's ﷺ son Ibrahim passed away, his eyes overflowed with tears: "The eye weeps and the heart grieves, but we do not say anything except what pleases our Lord." (Sahih al-Bukhari)
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed">
+              <span class="font-bold text-emerald-900 flex items-center gap-1.5 mb-1.5">
+                <i data-lucide="sparkle" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                <span>Actionable Prophetic Reset:</span>
+              </span>
+              <div id="diag-reset-protocol" class="space-y-1.5"></div>
+            </div>
+
+          </div>
+
+          <!-- EXPORT & SUMMARY ACTIONS -->
+          <div class="space-y-3">
+            <button onclick="openSummaryCard()" class="w-full py-4 px-5 rounded-2xl bg-emerald-900 hover:bg-emerald-950 text-gold-300 hover:text-gold-200 font-bold text-xs sm:text-sm transition shadow-lg flex items-center justify-center gap-2">
+              <i data-lucide="file-check-2" class="w-4 h-4 text-gold-400"></i>
+              <span>Generate Retrospection Card & Export</span>
+            </button>
+            
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="copyFormattedAudit()" class="py-3 px-3.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slate-800 text-xs font-bold transition flex items-center justify-center gap-2 border border-parchment-300">
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-emerald-900"></i>
+                <span id="copy-btn-label">Copy Text Summary</span>
+              </button>
+              <button onclick="window.print()" class="py-3 px-3.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slate-800 text-xs font-bold transition flex items-center justify-center gap-2 border border-parchment-300">
+                <i data-lucide="printer" class="w-3.5 h-3.5 text-emerald-900"></i>
+                <span>Print / Save PDF</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 2: BCDC VISITOR TRIAGE MATRIX ==================== -->
+    <div id="tab-content-triage" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-parchment-200 p-6 sm:p-8">
+        <div class="max-w-3xl">
+          <span class="text-xs uppercase tracking-wider text-gold-600 font-bold block mb-1">Eng. Abdul Hameed Essa &bull; Busaiteen Chat Dialogue Centre</span>
+          <h2 class="text-2xl sm:text-3xl font-bold font-amiri text-emerald-950">The 3-Tier Visitor Triage Matrix</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+            In online chat rooms (like IslamReligion.com) and public outreach tables, misdiagnosing the visitor's underlying state is the primary cause of conversational failure. Use this diagnostic matrix to identify their profile within the first 60 seconds.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <!-- TIER 1 -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border-2 border-emerald-600/30 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-emerald-900 text-gold-300 flex items-center justify-center font-bold mb-3">
+                <i data-lucide="heart" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase tracking-wider block w-fit mb-2">Group 1</span>
+              <h3 class="text-lg font-bold font-amiri text-emerald-950">The Heavy-Hearted (أصحاب القلوب المنكسرة)</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Experiencing bereavement, clinical grief, deep loneliness, trauma, or existential burnout despite material wealth. Seeking human solace, not abstract logic.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-parchment-200 text-xs space-y-2">
+              <strong class="text-emerald-900 block">Prescribed Da'ee Strategy:</strong>
+              <p class="text-slate-700">
+                Active empathetic listening, validation, comfort, and hope. <strong>ABSOLUTELY NO</strong> theological debates, ontological syllogisms, or raw link-dumping.
+              </p>
+              <div class="text-[11px] text-emerald-900 font-amiri pt-1" dir="rtl">«فَإِنَّ مَعَ الْعُسْرِ يُسْرًا» — الشرح 6</div>
+            </div>
+          </div>
+
+          <!-- TIER 2 -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border-2 border-amber-600/30 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-amber-800 text-gold-300 flex items-center justify-center font-bold mb-3">
+                <i data-lucide="help-circle" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold uppercase tracking-wider block w-fit mb-2">Group 2</span>
+              <h3 class="text-lg font-bold font-amiri text-emerald-950">Seekers of Clarity (الباحثون عن الحقيقة والوضوح)</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Confused by the Trinity, comparative theology, or science vs. religion. Analytical thinkers wanting coherent proof of Prophethood and revelation.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-parchment-200 text-xs space-y-2">
+              <strong class="text-amber-900 block">Prescribed Da'ee Strategy:</strong>
+              <p class="text-slate-700">
+                Simplification, clear rational analogies, Socratic questioning, and firmly centering Tawheed. Move from the trunk to the branches, never the reverse.
+              </p>
+              <div class="text-[11px] text-amber-900 font-amiri pt-1" dir="rtl">«قُلْ إِنَّنِي هَدَانِي رَبِّي إِلَىٰ صِرَاطٍ مُّسْتَقِيمٍ» — الأنعام 161</div>
+            </div>
+          </div>
+
+          <!-- TIER 3 -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border-2 border-rose-600/30 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-rose-900 text-rose-200 flex items-center justify-center font-bold mb-3">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 text-[11px] font-bold uppercase tracking-wider block w-fit mb-2">Group 3</span>
+              <h3 class="text-lg font-bold font-amiri text-emerald-950">Misinformed & Antagonistic (المتحاملون والمجادلون)</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Heavily influenced by media stereotypes, angry polemicists, internet trolls, or looking to provoke viral outrage footage.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-parchment-200 text-xs space-y-2">
+              <strong class="text-rose-900 block">Prescribed Da'ee Strategy:</strong>
+              <p class="text-slate-700">
+                Factual composure, rigorous boundary setting, and refusal to take bait. Disarm with gentle dignity. If bad faith persists, deliver Salam and terminate gracefully.
+              </p>
+              <div class="text-[11px] text-rose-900 font-amiri pt-1" dir="rtl">«وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا» — الفرقان 63</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: THE COPE OPERATIONAL SHIELD ==================== -->
+    <div id="tab-content-cope" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-parchment-200 p-6 sm:p-8">
+        <div class="max-w-3xl">
+          <span class="text-xs uppercase tracking-wider text-gold-600 font-bold block mb-1">Mastering Online & Street Dawah &bull; Eng. Abdul Hameed Essa</span>
+          <h2 class="text-2xl sm:text-3xl font-bold font-amiri text-emerald-950">The COPE Operational Shield (منهجية COPE)</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+            COPE is an operational mindset developed by Eng. Abdul Hameed Essa to protect Da'ees from emotional burnout, defensive rage, and psychological fatigue. Internalize its four pillars before every shift.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <!-- C -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border border-parchment-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-2xl bg-emerald-900 text-gold-300 flex items-center justify-center font-mono font-bold text-lg">C</span>
+              <div>
+                <h3 class="text-lg font-bold font-amiri text-emerald-950">Cool (الهدوء والسكينة)</h3>
+                <span class="text-[11px] text-slate-500 font-semibold">Thermal Neutrality Under Provocation</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Do not ignite when the dialogue heats up. Maintain complete thermal neutrality. The Prophet ﷺ repeatedly commanded: «لا تغضب» ("Do not become angry"). If your heart rate accelerates or your fingers tense, pause. Take a deep breath. Never send a message in anger.
+            </p>
+            <div class="mt-4 pt-3 border-t border-parchment-200 text-[11px] text-emerald-900 font-medium">
+              &bull; <strong>Field Diagnostic:</strong> Are your shoulders dropped? Is your tone calm and steady?
+            </div>
+          </div>
+
+          <!-- O -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border border-parchment-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-2xl bg-emerald-900 text-gold-300 flex items-center justify-center font-mono font-bold text-lg">O</span>
+              <div>
+                <h3 class="text-lg font-bold font-amiri text-emerald-950">Optimistic (التفاؤل وحسن الظن)</h3>
+                <span class="text-[11px] text-slate-500 font-semibold">Belief in Human Fitrah & Divine Guidance</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Never write off a human soul. Even the harshest skeptic may be wrestling with inner turmoil. The seeds of truth planted with sincere warmth can blossom years down the line in quiet solitude.
+            </p>
+            <div class="mt-4 pt-3 border-t border-parchment-200 text-[11px] text-emerald-900 font-medium">
+              &bull; <strong>Field Diagnostic:</strong> Are you expecting guidance from Allah, or despairing of the inquirer?
+            </div>
+          </div>
+
+          <!-- P -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border border-parchment-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-2xl bg-emerald-900 text-gold-300 flex items-center justify-center font-mono font-bold text-lg">P</span>
+              <div>
+                <h3 class="text-lg font-bold font-amiri text-emerald-950">Patience (الصبر والمصابرة)</h3>
+                <span class="text-[11px] text-slate-500 font-semibold">Bearing Misunderstanding with Grace</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Endure insults, slow typing, repeated circular questions, and illogical objections without resentment. «فَاصْبِرْ كَمَا صَبَرَ أُولُو الْعَزْمِ مِنَ الرُّسُلِ» — Endure as the resolute messengers endured.
+            </p>
+            <div class="mt-4 pt-3 border-t border-parchment-200 text-[11px] text-emerald-900 font-medium">
+              &bull; <strong>Field Diagnostic:</strong> Can you listen to an unfair critique without interrupting?
+            </div>
+          </div>
+
+          <!-- E -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border border-parchment-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-2xl bg-emerald-900 text-gold-300 flex items-center justify-center font-mono font-bold text-lg">E</span>
+              <div>
+                <h3 class="text-lg font-bold font-amiri text-emerald-950">Endurance (الاستمرارية والثبات)</h3>
+                <span class="text-[11px] text-slate-500 font-semibold">Marathon Stamina & Burnout Prevention</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Da'wah is a lifelong commitment, not a short sprint. Protect your physical sleep, health, family rights, and secret prayers (*Ibadat al-Sirr*) so you do not burn out and abandon the work.
+            </p>
+            <div class="mt-4 pt-3 border-t border-parchment-200 text-[11px] text-emerald-900 font-medium">
+              &bull; <strong>Field Diagnostic:</strong> Have you recharged your spiritual battery before logging on?
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: TAXONOMY OF HARDSHIP ==================== -->
+    <div id="tab-content-hardship" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-parchment-200 p-6 sm:p-8">
+        <div class="max-w-3xl mb-6">
+          <span class="text-xs uppercase tracking-wider text-gold-600 font-bold block mb-1">Dawah Psychology Field Guide &bull; BCDC</span>
+          <h2 class="text-2xl sm:text-3xl font-bold font-amiri text-emerald-950">Taxonomy of Field Hardships</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+            Hardship in Dawah is divided into three distinct operational rings. Understanding where your internal pain originates is the first step toward curing it.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- EXTERNAL -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border border-parchment-300 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2 text-rose-700 font-bold text-base mb-2">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+                <span>1. External Frictions</span>
+              </div>
+              <ul class="text-xs text-slate-600 space-y-2 leading-relaxed list-disc list-inside">
+                <li><strong>Direct Rejection & Mockery:</strong> Scoffing, eye-rolling, dismissiveness.</li>
+                <li><strong>Apparent Lack of Results:</strong> Months of outreach with zero conversions.</li>
+                <li><strong>Harsh Criticism & Online Abuse:</strong> Coordinated harassment and viral outrage bait.</li>
+              </ul>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-parchment-200 text-[11px] text-slate-700 space-y-1">
+              <strong class="text-rose-900 block font-semibold">Prophetic Anchor:</strong>
+              <p>Nuh (AS) called for centuries with few followers (Surah Hud 11:40). Allah rewards sincere conveyance, not conversion metrics.</p>
+            </div>
+          </div>
+
+          <!-- INTERNAL -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border border-parchment-300 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2 text-amber-700 font-bold text-base mb-2">
+                <i data-lucide="user-x" class="w-5 h-5"></i>
+                <span>2. Internal Struggles</span>
+              </div>
+              <ul class="text-xs text-slate-600 space-y-2 leading-relaxed list-disc list-inside">
+                <li><strong>Imposter Syndrome:</strong> Feeling unqualified or fearing tough questions.</li>
+                <li><strong>Speech Anxiety:</strong> Fear of public speaking or approaching strangers.</li>
+                <li><strong>Heartbreak Over Loved Ones:</strong> Grief when family members reject Islam.</li>
+                <li><strong>The Solitude of the Caller:</strong> Feeling isolated on the path of truth.</li>
+              </ul>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-parchment-200 text-[11px] text-slate-700 space-y-1">
+              <strong class="text-amber-900 block font-semibold">Prophetic Anchor:</strong>
+              <p>Musa's (AS) prayer in Surah Taha (20:25–28): «رَبِّ اشْرَحْ لِي صَدْرِي» — convey what you know with humility, even if just one verse.</p>
+            </div>
+          </div>
+
+          <!-- SPIRITUAL -->
+          <div class="p-6 rounded-3xl bg-parchment-50 border border-parchment-300 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2 text-emerald-800 font-bold text-base mb-2">
+                <i data-lucide="zap-off" class="w-4 h-4"></i>
+                <span>3. Spiritual Pitfalls</span>
+              </div>
+              <ul class="text-xs text-slate-600 space-y-2 leading-relaxed list-disc list-inside">
+                <li><strong>Burnout:</strong> Exhaustion from non-stop field work without rest.</li>
+                <li><strong>The Creep of Arrogance:</strong> Pride in debate skills, followers, or praise.</li>
+                <li><strong>Anger in Argumentation:</strong> Retaliating to win, destroying the spirit of Dawah.</li>
+              </ul>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-parchment-200 text-[11px] text-slate-700 space-y-1">
+              <strong class="text-emerald-950 block font-semibold">Prophetic Anchor:</strong>
+              <p>The body and family have rights (Bukhari). Balance public engagement with hidden night prayers (*Qiyam al-Layl*) to renew the heart.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: THE 9 PROPHETIC MAXIMS ==================== -->
+    <div id="tab-content-maxims" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-parchment-200 p-6 sm:p-8">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs uppercase tracking-wider text-gold-600 font-bold block mb-1">Foundational Scriptural Canon</span>
+          <h2 class="text-2xl sm:text-3xl font-bold font-amiri text-emerald-950">The 9 Core Prophetic Maxims of Da'wah</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+            Culled from 23 years of Prophetic experience and the Noble Qur'an. In every field failure or emotional stumbling block, return to these unshakeable anchors.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Pillar 1 -->
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200 mb-3 flex items-center gap-2">
+              <i data-lucide="heart" class="w-4 h-4 text-emerald-700"></i>
+              <span>1. Internal & Spiritual Orientation (The Heart & Intent)</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200 text-xs space-y-1.5">
+                <strong class="text-slate-900 block font-bold">Maxim 1: Purify the intention; convey, do not convert.</strong>
+                <p class="italic text-emerald-850 font-amiri text-sm" dir="rtl">«فَإِنَّمَا عَلَيْكَ الْبَلَاغُ وَعَلَيْنَا الْحِسَابُ»</p>
+                <p class="text-slate-600">Heart Check: Are you hunting for numbers or acting as a sincere courier of divine guidance?</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200 text-xs space-y-1.5">
+                <strong class="text-slate-900 block font-bold">Maxim 2: Proactive Rahmah (Mercy) over intellectual victory.</strong>
+                <p class="italic text-emerald-850 font-amiri text-sm" dir="rtl">«وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ»</p>
+                <p class="text-slate-600">Heart Check: Do you see an opponent to defeat, or a soul deserving of eternal salvation?</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200 text-xs space-y-1.5">
+                <strong class="text-slate-900 block font-bold">Maxim 3: Embody before you articulate (Qudwah qabla Da'wah).</strong>
+                <p class="italic text-emerald-850 font-amiri text-sm" dir="rtl">«أَتَأْمُرُونَ النَّاسَ بِالْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ»</p>
+                <p class="text-slate-600">Heart Check: Does your composure, honesty, and calmness reflect Islam as beautifully as your words?</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200 mb-3 flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-emerald-700"></i>
+              <span>2. Methodological & Strategic Principles (The Delivery)</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200 text-xs space-y-1.5">
+                <strong class="text-slate-900 block font-bold">Maxim 4: Calibrate wisdom, gentle counsel, and constructive engagement.</strong>
+                <p class="italic text-emerald-850 font-amiri text-sm" dir="rtl">«ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ»</p>
+                <p class="text-slate-600">Heart Check: Are you matching speech to this individual's capacity, or using a blunt one-size formula?</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200 text-xs space-y-1.5">
+                <strong class="text-slate-900 block font-bold">Maxim 5: Maintain gentle speech under provocation.</strong>
+                <p class="italic text-emerald-850 font-amiri text-sm" dir="rtl">«فَقُولَا لَهُ قَوْلًا لَّيِّنًا لَّعَلَّهُ يَتَذَكَّرُ أَوْ يَخْشَىٰ»</p>
+                <p class="text-slate-600">Heart Check: When challenged, does your voice sharpen or do you de-escalate with serene dignity?</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200 text-xs space-y-1.5">
+                <strong class="text-slate-900 block font-bold">Maxim 6: Build common ground before addressing divergences.</strong>
+                <p class="italic text-emerald-850 font-amiri text-sm" dir="rtl">«تَعَالَوْا إِلَىٰ كَلِمَةٍ سَوَاءٍ بَيْنَنَا وَبَيْنَكُمْ»</p>
+                <p class="text-slate-600">Heart Check: Did you establish mutual human values first, or rush into points of dispute?</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200 mb-3 flex items-center gap-2">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-700"></i>
+              <span>3. Tactical Field Principles (The Engagement)</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200 text-xs space-y-1.5">
+                <strong class="text-slate-900 block font-bold">Maxim 7: Prioritize foundational theology (Tawheed) over auxiliary details.</strong>
+                <p class="italic text-emerald-850 font-amiri text-sm" dir="rtl">«فَلْيَكُنْ أَوَّلَ مَا تَدْعُوهُمْ إِلَيْهِ أَنْ يُوَحِّدُوا اللَّهَ»</p>
+                <p class="text-slate-600">Heart Check: Did auxiliary topics obscure the core question: Who created you?</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200 text-xs space-y-1.5">
+                <strong class="text-slate-900 block font-bold">Maxim 8: Simplify, do not burden; offer glad tidings, do not repel.</strong>
+                <p class="italic text-emerald-850 font-amiri text-sm" dir="rtl">«يَسِّرُوا وَلا تُعَسِّرُوا، وَبَشِّرُوا وَلا تُنَفِّرُوا»</p>
+                <p class="text-slate-600">Heart Check: Did you present Islam as an overwhelming list of taboos, or a liberating path to peace?</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200 text-xs space-y-1.5">
+                <strong class="text-slate-900 block font-bold">Maxim 9: Exit gracefully when dialogue decays into mockery.</strong>
+                <p class="italic text-emerald-850 font-amiri text-sm" dir="rtl">«وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا»</p>
+                <p class="text-slate-600">Heart Check: Are you still arguing just to have the final word? Offer Salam and step back.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== SUMMARY & PRINT MODAL ==================== -->
+  <div id="summary-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-parchment-300 overflow-hidden">
+      
+      <div class="bg-emerald-950 text-parchment-50 p-6 flex items-center justify-between border-b border-gold-600/30">
+        <div class="flex items-center gap-3">
+          <i data-lucide="clipboard-check" class="w-6 h-6 text-gold-400"></i>
+          <div>
+            <h3 class="text-lg font-bold font-amiri">Field Retrospection Audit Card</h3>
+            <span id="summary-date-display" class="text-xs text-parchment-300/80 font-mono"></span>
+          </div>
+        </div>
+        <button onclick="closeModal('summary-modal')" class="text-parchment-300 hover:text-white p-1 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- PRINTABLE AREA -->
+      <div id="print-area" class="p-6 sm:p-7 overflow-y-auto space-y-5 custom-scrollbar text-slate-800 text-xs sm:text-sm">
+        <div class="border-b border-parchment-200 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Field Medium</span>
+            <span id="card-medium-name" class="text-sm font-bold text-emerald-950">Street Corner / Public Table</span>
+          </div>
+          <div class="text-right">
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Audit Total</span>
+            <span id="card-score-total" class="text-xl font-mono font-extrabold text-emerald-900">15 / 25</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">5-Dimension Scoring Breakdown</h4>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between p-2.5 rounded-xl bg-parchment-50 border border-parchment-200">
+              <span>1. Ikhlas & Result Detachment</span>
+              <span id="card-d1" class="font-mono font-bold text-emerald-900">3/5</span>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-parchment-50 border border-parchment-200">
+              <span>2. Hilm & Composure Under Fire</span>
+              <span id="card-d2" class="font-mono font-bold text-emerald-900">3/5</span>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-parchment-50 border border-parchment-200">
+              <span>3. Tawheed-Centering Ratio</span>
+              <span id="card-d3" class="font-mono font-bold text-emerald-900">3/5</span>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-parchment-50 border border-parchment-200">
+              <span>4. Istima' & Deep Empathy</span>
+              <span id="card-d4" class="font-mono font-bold text-emerald-900">3/5</span>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-parchment-50 border border-parchment-200">
+              <span>5. Hikmah of Medium & COPE</span>
+              <span id="card-d5" class="font-mono font-bold text-emerald-900">3/5</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Da'ee Field Reflections</h4>
+          <p id="card-journal-notes" class="text-xs bg-parchment-50 p-3.5 rounded-2xl border border-parchment-200 text-slate-700 italic leading-relaxed">
+            No specific encounter notes recorded.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-2">
+          <span class="font-bold text-emerald-900 block">Prescribed Ego Reset & Anchor:</span>
+          <p id="card-prescription-text" class="leading-relaxed"></p>
+        </div>
+
+        <div class="text-[11px] text-slate-500 text-center pt-2 italic font-amiri text-sm" dir="rtl">
+          «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ»
+        </div>
+      </div>
+
+      <div class="p-4 bg-parchment-100 border-t border-parchment-200 flex justify-between items-center no-print">
+        <button onclick="copyFormattedAudit()" class="px-4 py-2.5 rounded-xl bg-white border border-parchment-300 text-xs font-bold text-slate-700 hover:bg-parchment-50">
+          Copy Text
+        </button>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-parchment-300 hover:bg-parchment-400 text-slate-900 text-xs font-bold">
+            Print
+          </button>
+          <button onclick="closeModal('summary-modal')" class="px-4 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold">
+            Close
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-emerald-950 text-parchment-50 border border-gold-500/40 px-5 py-3.5 rounded-2xl shadow-2xl text-xs flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+    <span id="toast-text">Summary copied to clipboard.</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 py-10 border-t border-parchment-300 bg-white text-center text-xs text-slate-500">
+    <div class="max-w-4xl mx-auto px-4 space-y-3">
+      <p class="font-amiri text-lg text-slate-700" dir="rtl">«وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ»</p>
+      <p class="italic text-slate-600">"And who is better in speech than one who invites to Allah and does righteousness and says, 'Indeed, I am of the Muslims'?" — Surah Fussilat (41:33)</p>
+      <p class="text-[11px] text-slate-400 pt-2">
+        Dedicated to field Da'ees worldwide — street teams, campus dialogues, and online counselors. In honor of Busaiteen Chat Dialogue Centre (BCDC) Bahrain & Eng. Abdul Hameed Essa.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPT ENGINE ==================== -->
+  <script>
+    // --- Application State ---
+    const appState = {
+      medium: 'street',        // 'street' or 'chat'
+      scores: [3, 3, 3, 3, 3], // Dimensions 1 to 5 (Index 0..4)
+      notes: ''
+    };
+
+    // --- Diagnostic Database: 5 Dimensions ---
+    const diagnosticDatabase = {
+      1: {
+        trap: "The Trophy-Hunting & Deal-Closer Syndrome",
+        quranArabic: "«فَإِنَّمَا عَلَيْكَ الْبَلَاغُ وَعَلَيْنَا الْحِسَابُ»",
+        quran: '"Your duty is only to convey the message, and upon Us is the reckoning." (Surah Ar-Ra'd 13:40)',
+        hadith: 'The Prophet ﷺ said: "A prophet will come on the Day of Resurrection with only one follower, and another with none." (Sahih al-Bukhari)',
+        question: "Did you feel personal validation depended on securing a conversion or winning agreement? You are a humble courier of divine truth, not the converter of hearts.",
+        resetSteps: [
+          "1. Make Istighfar immediately for any pride or attachment to metrics that crept into your chest.",
+          "2. Make a sincere private Du'a for the guidance of the inquirer in their absence.",
+          "3. Surrender the outcome entirely to Allah: you are rewarded for the fidelity of the conveyance, not the conversion headcount."
+        ],
+        rubrics: {
+          1: "High pressure, guilt-tripping, or feeling crushed when they walked away.",
+          2: "Visibly disappointed that they didn't accept Islam on the spot.",
+          3: "Courteous outwardly, but internally pushing to close a conversion.",
+          4: "Peaceful conveyance with only faint desires for immediate validation.",
+          5: "Complete spiritual detachment; purely focused on faithful, merciful conveyance."
+        }
+      },
+      2: {
+        trap: "Defensive Retaliation & Ego-Pride Under Fire",
+        quranArabic: "«ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ»",
+        quran: '"Repel [evil] by that which is better; and thereupon the one whom between you and him was enmity will become as though he was a devoted friend." (Surah Fussilat 41:34)',
+        hadith: 'The Prophet ﷺ said: "The strong man is not the good wrestler; the strong man is the one who controls himself when he is angry." (Sahih al-Bukhari)',
+        question: "Did an insult to your intelligence or beliefs provoke a stinging retaliatory retort? When anger took over, was your ego defending itself, or were you upholding the Prophetic standard of Hilm?",
+        resetSteps: [
+          "1. Seek refuge in Allah from Satan (A'udhu Billah) and consciously drop your shoulder tension.",
+          "2. Disarm toxicity with soft words; never mirror aggression with sarcasm or shouting.",
+          "3. If the environment is toxic bad-faith mockery, say words of peace (Salam) and walk away with dignity."
+        ],
+        rubrics: {
+          1: "Retaliatory rage, sarcasm, or defensive counter-attacks.",
+          2: "Noticeable irritation, sharp edge in tone, and tense posture.",
+          3: "Restrained outwardly, but guarded, rigid, and internally boiling.",
+          4: "Calm demeanor with minor defensive phrasing.",
+          5: "Pure Prophetic forbearance (Hilm), radiating warmth and dignity under insult."
+        }
+      },
+      3: {
+        trap: "The Auxiliary Rabbit Hole (Loss of Tawheed Center)",
+        quranArabic: "«فَلْيَكُنْ أَوَّلَ مَا تَدْعُوهُمْ إِلَيْهِ أَنْ يُوَحِّدُوا اللَّهَ»",
+        quran: '"Say, 'O People of the Scripture, come to a word that is equitable between us and you - that we will not worship except Allah...'" (Surah Ali 'Imran 3:64)',
+        hadith: 'The Prophet ﷺ advised Mu'adh: "Let the very first thing you invite them to be the Tawheed of Allah." (Sahih al-Bukhari)',
+        question: "Did you spend 40 minutes arguing about geopolitics, inheritance math, or social taboos without once touching the foundation of existence and who the Creator is?",
+        resetSteps: [
+          "1. Politely validate their curiosity: 'That is a fair inquiry about societal rules...'",
+          "2. Pivot firmly to the root: '...but rules only make sense once we know whether there is a Lawgiver who ordained them.'",
+          "3. Bring the dialogue back to Tawheed, the authenticity of the Qur'an, and the purpose of life."
+        ],
+        rubrics: {
+          1: "Completely lost in political or jurisprudential weeds with zero mention of God.",
+          2: "Drifted far into secondary debates before making a rushed mention of religion.",
+          3: "Answered branch controversies extensively, only pivoting to Tawheed at the very end.",
+          4: "Kept Tawheed in sight while addressing peripheral questions clearly.",
+          5: "Masterfully anchored every question back to Allah's wisdom, justice, and oneness."
+        }
+      },
+      4: {
+        trap: "The Cold Academic / Link-Dumper Syndrome",
+        quranArabic: "«وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ»",
+        quran: '"And We have not sent you, [O Muhammad], except as a mercy to the worlds." (Surah Al-Anbiya 21:107)',
+        hadith: 'When his son Ibrahim died, the Prophet ﷺ wept and said: "The eye weeps and the heart grieves, but we do not say anything except what pleases our Lord." (Sahih al-Bukhari)',
+        question: "Did you treat a hurting, lonely, or grieving soul like an academic research ticket by dropping syllogisms and links, rather than listening with sincere compassion?",
+        resetSteps: [
+          "1. Remove all article links, philosophical citations, and theological jargon from the discussion.",
+          "2. Acknowledge and validate their emotional hurt with authentic human warmth.",
+          "3. Be a compassionate companion first; do not rush into theological explanations until their heart feels heard."
+        ],
+        rubrics: {
+          1: "Treated pain with cold logic, intellectual dismissiveness, or raw link-dumping.",
+          2: "Gave clinical answers without recognizing the visitor's underlying distress.",
+          3: "Addressed the literal grammar of the question, bypassing emotional subtext.",
+          4: "Offered gentle empathy alongside clear, patient explanations.",
+          5: "Profound Istima': radiated deep Rahmah, making the seeker feel safe, valued, and comforted."
+        }
+      },
+      5: {
+        trap: "Medium Discordance & Abandoning the COPE Shield",
+        quranArabic: "«يَسِّرُوا وَلا تُعَسِّرُوا، وَبَشِّرُوا وَلا تُنَفِّرُوا»",
+        quran: '"Make things easy and do not make them difficult; give glad tidings and do not repel people." (Sahih al-Bukhari)',
+        hadith: 'Ibn Mas'ud (RA) said: "The Prophet ﷺ used to care for our states by spacing out reminders, fearing we would become bored." (Sahih al-Bukhari)',
+        question: "Did you overwhelm the seeker with a monolithic wall of text or physically corner someone in transit? Did you forget to stay Cool, Optimistic, Patient, and Enduring?",
+        resetSteps: [
+          "1. Street: Take a half-step back, lower your vocal volume, and release anyone showing rush-hour cues.",
+          "2. Chat: Stop pasting large walls of text; write concise, conversational 2-sentence turns with open questions.",
+          "3. Re-engage the COPE shield: Cool under fire, Optimistic about guidance, Patient with confusion, Enduring in stamina."
+        ],
+        rubrics: {
+          1: "Street: Blocked pedestrian path. Chat: Massive 8-paragraph copy-pasted wall.",
+          2: "Pacing was too fast, overwhelming the inquirer with too much dense data.",
+          3: "Adequate pacing, though slightly too long or somewhat mismatched to the context.",
+          4: "Good rhythm, responsive to conversational cues and time constraints.",
+          5: "Flawless medium mastery: crisp, elegant pacing with the complete COPE shield."
+        }
+      }
+    };
+
+    // --- Scenario Presets Database ---
+    const scenarioPresets = {
+      grieving: {
+        name: "1. The Grieving Seeker in Chat (Cold Academic Trap)",
+        medium: "chat",
+        scores: [3, 4, 2, 1, 1],
+        notes: "Visitor expressed deep pain over losing their 17-year-old sister in an accident. I immediately sent them a link on the Problem of Evil and explained the theological definition of Qadar. They stopped replying after I pasted the link."
+      },
+      troll: {
+        name: "2. The Online Troll & Provoker (The Keyboard Outrage Trap)",
+        medium: "chat",
+        scores: [2, 1, 1, 2, 2],
+        notes: "Visitor entered chat with hateful slurs and called Islam violent. I lost composure and typed back a sarcastic paragraph listing Western colonial atrocities and Crusades. Argument escalated until chat disconnected."
+      },
+      skeptic: {
+        name: "3. The Analytical Skeptic (The Endless Philosophy Rabbit Hole)",
+        medium: "chat",
+        scores: [4, 4, 2, 3, 3],
+        notes: "An agnostic college student asked about epistemology and quantum indeterminacy. I spent 45 minutes debating theoretical physics and forgot to bridge back to the Creator's existence and message."
+      },
+      heckler: {
+        name: "4. Street Corner Heckler (The Bystander & Theater Trap)",
+        medium: "street",
+        scores: [2, 1, 2, 2, 1],
+        notes: "While speaking to an interested young couple at the table, an aggressive passerby started shouting about sharia. I turned toward him, raised my voice, and tried to out-roast him in front of the crowd. The couple walked away."
+      },
+      hostage: {
+        name: "5. The Physical Hostage (Rush-Hour Hurry Trap)",
+        medium: "street",
+        scores: [2, 3, 3, 1, 1],
+        notes: "A commuter asked for a flyer. I started explaining the whole Quranic timeline while they checked their watch and backed away. I spoke faster instead of letting them catch their train."
+      },
+      controversy: {
+        name: "6. The Controversy Maze (Sidetracked into Geopolitics & Fiqh Branches)",
+        medium: "street",
+        scores: [3, 3, 1, 3, 2],
+        notes: "Inquirer asked about inheritance fractions. I spent 35 minutes drawing financial diagrams on a notepad without ever establishing whether the Quran was revelation from Allah."
+      },
+      empty_net: {
+        name: "7. The 'No-Shahadah' Letdown (Resentment after Long Conveyance)",
+        medium: "street",
+        scores: [1, 3, 4, 3, 3],
+        notes: "Had a cordial 2-hour discussion. Inquirer said, 'Thank you, I learned a lot, but I am still not convinced.' After they left, I felt empty, frustrated, and doubted the value of standing out here all day."
+      },
+      burnout: {
+        name: "8. Da'ee Burnout & Emotional Exhaustion",
+        medium: "street",
+        scores: [2, 2, 3, 2, 1],
+        notes: "Third consecutive weekend doing street dawah with no breaks. Felt irritable, emotionally drained, and lacked enthusiasm when answering sincere seekers. Need to recharge my spiritual battery."
+      },
+      imposter: {
+        name: "9. Self-Doubt, Speech Anxiety & Fear of Audiences",
+        medium: "street",
+        scores: [3, 3, 3, 2, 2],
+        notes: "Froze when a group of university students approached the table. Feared that I didn't know enough Arabic or philosophy. Kept hesitating instead of reciting Musa's (AS) prayer for ease and speaking with humble honesty."
+      },
+      loved_one: {
+        name: "10. Heartbreak Over a Loved One's Rejection",
+        medium: "chat",
+        scores: [2, 3, 3, 2, 2],
+        notes: "Spoke to someone whose story reminded me of a close relative who refused Islam. Felt a surge of deep personal grief and frustration that clouded my objectivity during the conversation."
+      },
+      prophetic: {
+        name: "Benchmark: The Prophetic Ideal (Radiant Balagh with Complete COPE)",
+        medium: "street",
+        scores: [5, 5, 5, 5, 5],
+        notes: "Encounter conducted with complete sincere humility, gentle speech under pushback, centered on Tawheed, deep active empathy, and total reliance upon Allah for the guidance of hearts."
+      }
+    };
+
+    // --- Core Logic & Event Handlers ---
+    function setMedium(mediumType) {
+      appState.medium = mediumType;
+      
+      const streetBtn = document.getElementById('mode-street-btn');
+      const chatBtn = document.getElementById('mode-chat-btn');
+      const badgeText = document.getElementById('active-medium-text');
+      const badgeIcon = document.getElementById('active-medium-badge').querySelector('i');
+      const bannerContent = document.getElementById('medium-banner-content');
+      const dim5Desc = document.getElementById('dim5-context-desc');
+
+      if (mediumType === 'street') {
+        streetBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-emerald-900 text-gold-300 shadow";
+        chatBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-parchment-300 hover:text-white";
+        badgeText.textContent = "Street Corner / Public Table";
+        bannerContent.innerHTML = '<span class="font-bold text-emerald-900">Street Corner Mode Active:</span> <span>Observe physical space, posture, and bystander dynamics. Never corner someone in transit or play to the crowd. Prioritize quiet, respectful warmth.</span>';
+        dim5Desc.textContent = "Street: Posture, physical space, respecting time limits, reading foot language, handling bystanders without theater.";
+      } else {
+        chatBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-emerald-900 text-gold-300 shadow";
+        streetBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-parchment-300 hover:text-white";
+        badgeText.textContent = "Online 1-on-1 Chat / Messaging";
+        bannerContent.innerHTML = '<span class="font-bold text-emerald-900">Online Chat Mode Active:</span> <span>Focus on conversational empathy, bite-sized messages (under 3 lines), avoiding link-dumps, and applying the COPE shield.</span>';
+        dim5Desc.textContent = "Online: Bite-sized human sentences, avoiding copypasta walls, practicing the COPE shield, prompt replies without clinical detachment.";
+      }
+
+      lucide.createIcons();
+      recalculateAudit();
+    }
+
+    function handleSliderChange(dimensionIndex, value) {
+      const val = parseInt(value, 10);
+      appState.scores[dimensionIndex - 1] = val;
+      
+      // Update badge
+      const badge = document.getElementById(`badge-dim-${dimensionIndex}`);
+      badge.textContent = `${val} / 5`;
+      
+      // Update badge color
+      if (val <= 2) {
+        badge.className = "text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 border border-rose-200";
+      } else if (val === 3) {
+        badge.className = "text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-200";
+      } else {
+        badge.className = "text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-200";
+      }
+
+      // Update rubric text
+      const rubricElem = document.getElementById(`rubric-dim-${dimensionIndex}`);
+      rubricElem.textContent = `"${diagnosticDatabase[dimensionIndex].rubrics[val]}"`;
+
+      recalculateAudit();
+    }
+
+    function recalculateAudit() {
+      const total = appState.scores.reduce((a, b) => a + b, 0);
+      const percentage = (total / 25) * 100;
+
+      // Update header & display scores
+      document.getElementById('score-pill-header').textContent = `Total: ${total} / 25`;
+      document.getElementById('score-total-display').textContent = total;
+      
+      const fillBar = document.getElementById('score-meter-fill');
+      fillBar.style.width = `${percentage}%`;
+
+      const headline = document.getElementById('verdict-tier-headline');
+      const explanation = document.getElementById('verdict-explanation');
+
+      if (total <= 15) {
+        headline.textContent = "Ego Trap Triggered";
+        headline.className = "text-2xl font-bold font-amiri tracking-wide text-rose-300";
+        explanation.textContent = "A critical spiritual or tactical friction occurred. The Ego Mirror has flagged your lowest-scoring dimension below for immediate retrospection and Istighfar.";
+      } else if (total <= 20) {
+        headline.textContent = "Sincere but Strained";
+        headline.className = "text-2xl font-bold font-amiri tracking-wide text-gold-300";
+        explanation.textContent = "Your core intention was sincere, but subtle defensive habits or tactical slips reduced the beauty and clarity of the message.";
+      } else {
+        headline.textContent = "Radiant Prophetic Balagh";
+        headline.className = "text-2xl font-bold font-amiri tracking-wide text-emerald-300";
+        explanation.textContent = "Masha'Allah. An encounter handled with deep humility, forbearance, Tawheed focus, active mercy, and adherence to Prophetic Hikmah.";
+      }
+
+      updateDiagnosticCard();
+    }
+
+    function updateDiagnosticCard() {
+      // Find lowest score
+      let minScore = 6;
+      let minDim = 1;
+      appState.scores.forEach((score, idx) => {
+        if (score < minScore) {
+          minScore = score;
+          minDim = idx + 1;
+        }
+      });
+
+      const data = diagnosticDatabase[minDim];
+      document.getElementById('diag-trap-title').textContent = data.trap;
+      document.getElementById('diag-mirror-question').textContent = `"${data.question}"`;
+      document.getElementById('diag-arabic').textContent = data.quranArabic;
+      document.getElementById('diag-quran').textContent = data.quran;
+      document.getElementById('diag-hadith').textContent = data.hadith;
+
+      const resetContainer = document.getElementById('diag-reset-protocol');
+      resetContainer.innerHTML = '';
+      data.resetSteps.forEach(step => {
+        const p = document.createElement('p');
+        p.className = 'text-xs text-emerald-950 font-medium';
+        p.textContent = step;
+        resetContainer.appendChild(p);
+      });
+
+      // Mirror card styling based on severity
+      const mirrorCard = document.getElementById('ego-mirror-card');
+      if (minScore <= 2) {
+        mirrorCard.className = "bg-white rounded-3xl shadow-md border-2 border-rose-400 p-6 sm:p-7 relative transition-all duration-300";
+      } else if (minScore === 3) {
+        mirrorCard.className = "bg-white rounded-3xl shadow-md border-2 border-amber-300 p-6 sm:p-7 relative transition-all duration-300";
+      } else {
+        mirrorCard.className = "bg-white rounded-3xl shadow-md border-2 border-emerald-400 p-6 sm:p-7 relative transition-all duration-300";
+      }
+    }
+
+    function applyScenarioPreset(presetKey) {
+      if (!presetKey || !scenarioPresets[presetKey]) return;
+      
+      const preset = scenarioPresets[presetKey];
+      setMedium(preset.medium);
+
+      preset.scores.forEach((val, idx) => {
+        const dimIndex = idx + 1;
+        document.getElementById(`slider-dim-${dimIndex}`).value = val;
+        handleSliderChange(dimIndex, val);
+      });
+
+      const journal = document.getElementById('journal-input');
+      journal.value = preset.notes;
+      handleJournalInput(preset.notes);
+
+      showToast(`Loaded: ${preset.name}`);
+    }
+
+    function handleJournalInput(val) {
+      appState.notes = val;
+      document.getElementById('journal-char-count').textContent = `${val.length} characters`;
+    }
+
+    function clearJournal() {
+      document.getElementById('journal-input').value = '';
+      handleJournalInput('');
+      showToast("Journal notes cleared.");
+    }
+
+    function resetAudit() {
+      document.getElementById('scenario-selector').value = '';
+      [1, 2, 3, 4, 5].forEach(i => {
+        document.getElementById(`slider-dim-${i}`).value = 3;
+        handleSliderChange(i, 3);
+      });
+      clearJournal();
+      showToast("Audit sliders reset to default (3/5).");
+    }
+
+    function switchTab(tabId) {
+      const tabs = ['audit', 'triage', 'cope', 'hardship', 'maxims'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`tab-content-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabId) {
+          content.classList.remove('hidden');
+          btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-emerald-900 text-gold-300 border border-gold-500/30";
+        } else {
+          content.classList.add('hidden');
+          btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap text-parchment-300 hover:text-white hover:bg-emerald-900/50";
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function openSummaryCard() {
+      const total = appState.scores.reduce((a, b) => a + b, 0);
+      document.getElementById('summary-date-display').textContent = new Date().toLocaleDateString(undefined, {
+        weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+      });
+      document.getElementById('card-medium-name').textContent = appState.medium === 'street' ? 'Street Corner / Public Table' : 'Online 1-on-1 Chat';
+      document.getElementById('card-score-total').textContent = `${total} / 25`;
+      
+      document.getElementById('card-d1').textContent = `${appState.scores[0]} / 5`;
+      document.getElementById('card-d2').textContent = `${appState.scores[1]} / 5`;
+      document.getElementById('card-d3').textContent = `${appState.scores[2]} / 5`;
+      document.getElementById('card-d4').textContent = `${appState.scores[3]} / 5`;
+      document.getElementById('card-d5').textContent = `${appState.scores[4]} / 5`;
+
+      const notes = appState.notes.trim();
+      document.getElementById('card-journal-notes').textContent = notes ? notes : "No specific encounter notes recorded.";
+
+      // Find lowest dim
+      let minScore = 6;
+      let minDim = 1;
+      appState.scores.forEach((score, idx) => {
+        if (score < minScore) {
+          minScore = score;
+          minDim = idx + 1;
+        }
+      });
+
+      const data = diagnosticDatabase[minDim];
+      document.getElementById('card-prescription-text').textContent = `${data.trap}: ${data.question}`;
+
+      document.getElementById('summary-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function copyFormattedAudit() {
+      const total = appState.scores.reduce((a, b) => a + b, 0);
+      let minScore = 6;
+      let minDim = 1;
+      appState.scores.forEach((score, idx) => {
+        if (score < minScore) {
+          minScore = score;
+          minDim = idx + 1;
+        }
+      });
+      const data = diagnosticDatabase[minDim];
+
+      const text = `=== THE EGO MIRROR: DA'EE FIELD RETROSPECTION ===
+Date: ${new Date().toLocaleDateString()}
+Medium: ${appState.medium === 'street' ? 'Street Corner' : 'Online Chat'}
+Total Audit Score: ${total} / 25
+
+1. Ikhlas & Result Detachment: ${appState.scores[0]}/5
+2. Hilm & Composure Under Fire: ${appState.scores[1]}/5
+3. Tawheed-Centering Ratio: ${appState.scores[2]}/5
+4. Istima' & Deep Empathy: ${appState.scores[3]}/5
+5. Hikmah of Medium & COPE: ${appState.scores[4]}/5
+
+PRIMARY VULNERABILITY DETECTED:
+${data.trap}
+Anchor: ${data.quran}
+Heart Check: ${data.question}
+
+DA'EE NOTES:
+${appState.notes || 'None recorded.'}
+=================================================`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Summary copied to clipboard!");
+      }).catch(() => {
+        showToast("Error copying to clipboard.");
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Initialize on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      recalculateAudit();
+    });
+  </script>
+</body>
+</html>
+The_Ego_Mirror_Field_Diagnostic_Engine.html
+Displaying The_Ego_Mirror_Field_Diagnostic_Engine.html.
