@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowUpRight, Compass, Network, Sprout } from "lucide-react"
 const featured=[
 {title:"Monitoring & Evaluation in Community-Led Development",type:"Book chapter",description:"A chapter on participatory monitoring and evaluation methodologies tailored to community-led development and sustainable assessment.",url:"https://tinyurl.com/y7sj9z4w"},
-{title:"Steps of Dream Building Using SALT",type:"Community learning",description:"An exploration of dream-building processes using SALT methodology and community-led learning.",url:"https://aidscompetence.ning.com/profiles/blogs/steps-of-dream-building-using-salt-amp-compared-to-wot"},
+{title:"🏡 Build a Better Village 🌱",type:"Community learning",description:"A community development and resource-prioritisation game. Can your village build a better future with limited resources?",url:"https://cvemrafi.vercel.app/reports/build-my-village.html"},
 {title:"The Constellation: Towards True Community Ownership",type:"Community story",description:"Reflections on community ownership and networks of communities learning and acting together.",url:"https://aidscompetence.ning.com/profiles/blogs/the-constellation-a-constellation-of-communities-towards-true"},
 {title:"Community Participation Simulator",type:"Practical tool",description:"Practically learn to accompany a community without taking over, using the Community Life Competence Process (CLCP)",url:"https://cvemrafi.vercel.app/reports/clcp-simulator.html"},
 {title:"SALT Facilitator Compass",type:"Facilitation resource",description:"A practical resource for facilitators, with maxims, reflective dilemmas and learning support.",url:"/reports/salt-facilitator-compass.html"},
