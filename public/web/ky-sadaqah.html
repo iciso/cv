@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYFCT Sadaqah &amp; Charitable Acts Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', 'Noto Sans Malayalam', system-ui, sans-serif; }
+    html[lang="ml"] body { line-height: 1.65; }
+    .tab-active { border-bottom: 3px solid #0f766e; color: #0f766e; font-weight: 600; }
+    .metric-card { transition: transform 0.15s ease; }
+    .metric-card:hover { transform: translateY(-2px); }
+    .chart-box { position: relative; width: 100%; overflow: hidden; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+      .tab-content { display: block !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-teal-800 to-emerald-700 text-white shadow-lg no-print">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="headerTitle">Kattoo-Yamani Family Charitable Trust</h1>
+        <p class="text-teal-100 text-sm mt-1" data-i18n="headerSubtitle">Sadaqah &amp; Charitable Acts Tracker · 2026</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 self-end md:self-auto">
+        <div role="group" aria-label="Language" class="inline-flex items-center bg-teal-950/50 p-1 rounded-xl border border-teal-400/30">
+          <button id="lang-btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-teal-900 shadow-sm">EN</button>
+          <button id="lang-btn-ml" onclick="setLanguage('ml')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-teal-100 hover:text-white">മലയാളം</button>
+        </div>
+        <button onclick="window.print()" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg text-sm font-medium" data-i18n="btnPrint">Print / PDF</button>
+        <button onclick="resetData()" class="bg-red-500/80 hover:bg-red-600 px-4 py-2 rounded-lg text-sm font-medium" data-i18n="btnReset">Reset Data</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="bg-white border-b sticky top-0 z-20 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 flex overflow-x-auto gap-1">
+      <button data-tab="dashboard" class="tab-btn tab-active px-4 py-3 text-sm whitespace-nowrap" data-i18n="tabDashboard">Dashboard</button>
+      <button data-tab="collect" class="tab-btn px-4 py-3 text-sm whitespace-nowrap text-slate-600 hover:text-teal-700" data-i18n="tabCollections">Collections</button>
+      <button data-tab="disburse" class="tab-btn px-4 py-3 text-sm whitespace-nowrap text-slate-600 hover:text-teal-700" data-i18n="tabDisbursement">Disbursement</button>
+      <button data-tab="notes" class="tab-btn px-4 py-3 text-sm whitespace-nowrap text-slate-600 hover:text-teal-700" data-i18n="tabNotes">Notes</button>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- ==================== DASHBOARD ==================== -->
+    <section id="dashboard" class="tab-content">
+      <div class="mb-6">
+        <h2 class="text-xl font-semibold mb-1" data-i18n="dashTitle">Sadaqah Dashboard · 2026</h2>
+        <p class="text-sm text-slate-500" data-i18n="dashSubtitle">Overview of voluntary charity, Qurbani and Annual Meet contributions</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+        <div class="metric-card bg-white rounded-xl p-4 shadow-sm border">
+          <p class="text-xs text-slate-500 uppercase" data-i18n="kpiGrandTotal">Grand Total</p>
+          <p class="text-xl font-bold text-teal-700 mt-1" id="kpi-grand">₹0</p>
+        </div>
+        <div class="metric-card bg-white rounded-xl p-4 shadow-sm border">
+          <p class="text-xs text-slate-500 uppercase" data-i18n="kpiSadaqah">Sadaqah</p>
+          <p class="text-xl font-bold text-emerald-600 mt-1" id="kpi-sadaqah">₹0</p>
+        </div>
+        <div class="metric-card bg-white rounded-xl p-4 shadow-sm border">
+          <p class="text-xs text-slate-500 uppercase" data-i18n="kpiQurbani">Qurbani</p>
+          <p class="text-xl font-bold text-amber-600 mt-1" id="kpi-qurbani">₹0</p>
+        </div>
+        <div class="metric-card bg-white rounded-xl p-4 shadow-sm border">
+          <p class="text-xs text-slate-500 uppercase" data-i18n="kpiAGM">KY Annual Meet</p>
+          <p class="text-xl font-bold text-indigo-600 mt-1" id="kpi-agm">₹0</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+        <div class="metric-card bg-white rounded-xl p-4 shadow-sm border">
+          <p class="text-xs text-slate-500 uppercase" data-i18n="kpiUniqueDonors">Unique Donors</p>
+          <p class="text-xl font-bold text-slate-800 mt-1" id="kpi-unique">0</p>
+        </div>
+        <div class="metric-card bg-white rounded-xl p-4 shadow-sm border">
+          <p class="text-xs text-slate-500 uppercase" data-i18n="kpiTransactions">Transactions</p>
+          <p class="text-xl font-bold text-slate-800 mt-1" id="kpi-txns">0</p>
+        </div>
+        <div class="metric-card bg-white rounded-xl p-4 shadow-sm border">
+          <p class="text-xs text-slate-500 uppercase" data-i18n="kpiAvgDonation">Avg Donation</p>
+          <p class="text-xl font-bold text-slate-800 mt-1" id="kpi-avg">₹0</p>
+        </div>
+        <div class="metric-card bg-white rounded-xl p-4 shadow-sm border">
+          <p class="text-xs text-slate-500 uppercase" data-i18n="kpiRecipients">Recipients (Sadaqah)</p>
+          <p class="text-xl font-bold text-slate-800 mt-1" id="kpi-recipients">0</p>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-sm border p-5">
+          <h3 class="font-semibold mb-3" data-i18n="chartByCategory">Funds by Category</h3>
+          <div class="chart-box" style="height: 260px;">
+            <canvas id="catChart"></canvas>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border p-5">
+          <h3 class="font-semibold mb-3" data-i18n="chartTopDonors">Top Contributors</h3>
+          <div class="chart-box" style="height: 260px;">
+            <canvas id="topChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Donors Table -->
+      <div class="bg-white rounded-xl shadow-sm border overflow-hidden mb-6">
+        <div class="px-5 py-3 border-b bg-slate-50">
+          <h3 class="font-semibold text-sm" data-i18n="topDonorsTitle">Donor Summary (All Categories)</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="text-left px-4 py-2" data-i18n="thName">Name</th>
+                <th class="text-right px-4 py-2" data-i18n="thSadaqah">Sadaqah</th>
+                <th class="text-right px-4 py-2" data-i18n="thQurbani">Qurbani</th>
+                <th class="text-right px-4 py-2" data-i18n="thAGM">AGM</th>
+                <th class="text-right px-4 py-2" data-i18n="thTotal">Total</th>
+              </tr>
+            </thead>
+            <tbody id="donor-summary" class="divide-y"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COLLECTIONS ==================== -->
+    <section id="collect" class="tab-content hidden">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-semibold" data-i18n="collectTitle">Collections</h2>
+          <p class="text-sm text-slate-500" data-i18n="collectSubtitle">Record Sadaqah, Qurbani and Annual Meet contributions</p>
+        </div>
+        <div class="flex gap-2 no-print">
+          <select id="add-category" class="border rounded-lg px-3 py-2 text-sm">
+            <option value="sadaqah">Sadaqah</option>
+            <option value="qurbani">Qurbani</option>
+            <option value="agm">KY Annual Meet</option>
+          </select>
+          <button onclick="addCollectionRow()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-sm font-medium" data-i18n="btnAdd">+ Add Entry</button>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="mb-4 flex flex-wrap gap-2 no-print">
+        <button onclick="filterCollect('all')" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-teal-600 text-white" data-filter="all">All</button>
+        <button onclick="filterCollect('sadaqah')" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700" data-filter="sadaqah">Sadaqah</button>
+        <button onclick="filterCollect('qurbani')" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700" data-filter="qurbani">Qurbani</button>
+        <button onclick="filterCollect('agm')" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700" data-filter="agm">AGM</button>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="text-left px-3 py-3 w-10">#</th>
+                <th class="text-left px-3 py-3" data-i18n="thCategory">Category</th>
+                <th class="text-left px-3 py-3" data-i18n="thName">Name</th>
+                <th class="text-left px-3 py-3" data-i18n="thDate">Date</th>
+                <th class="text-right px-3 py-3" data-i18n="thAmount">Amount (₹)</th>
+                <th class="text-center px-3 py-3 no-print w-16">Del</th>
+              </tr>
+            </thead>
+            <tbody id="collect-table" class="divide-y"></tbody>
+            <tfoot class="bg-teal-50 font-semibold">
+              <tr>
+                <td colspan="4" class="px-3 py-3 text-right" data-i18n="labelTotal">Total</td>
+                <td class="px-3 py-3 text-right text-teal-700" id="collect-total">₹0</td>
+                <td class="no-print"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DISBURSEMENT ==================== -->
+    <section id="disburse" class="tab-content hidden">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-semibold" data-i18n="disburseTitle">Disbursement (Sadaqah)</h2>
+          <p class="text-sm text-slate-500" data-i18n="disburseSubtitle">Record how general Sadaqah funds were distributed to recipients</p>
+        </div>
+        <button onclick="addRecipientRow()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-sm font-medium no-print" data-i18n="btnAddRecipient">+ Add Recipient</button>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900 mb-6">
+        <strong data-i18n="noteQurbani">Note:</strong>
+        <span data-i18n="noteQurbaniText">Qurbani contributions are typically used for the ritual sacrifice itself and are not listed here as general disbursements. This section is for voluntary Sadaqah distribution.</span>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4 mb-6">
+        <div class="bg-white rounded-xl border p-4">
+          <p class="text-xs text-slate-500" data-i18n="labelSadaqahAvailable">Sadaqah Available</p>
+          <p class="text-lg font-bold text-teal-700" id="sadaqah-available">₹0</p>
+        </div>
+        <div class="bg-white rounded-xl border p-4">
+          <p class="text-xs text-slate-500" data-i18n="labelDistributed">Distributed</p>
+          <p class="text-lg font-bold text-slate-800" id="sadaqah-distributed">₹0</p>
+        </div>
+        <div class="bg-white rounded-xl border p-4">
+          <p class="text-xs text-slate-500" data-i18n="labelBalance">Balance</p>
+          <p class="text-lg font-bold" id="sadaqah-balance">₹0</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="text-left px-3 py-3 w-10">#</th>
+                <th class="text-left px-3 py-3" data-i18n="thRecipient">Recipient</th>
+                <th class="text-left px-3 py-3" data-i18n="thPurpose">Purpose / Notes</th>
+                <th class="text-left px-3 py-3" data-i18n="thDate">Date</th>
+                <th class="text-right px-3 py-3" data-i18n="thAmount">Amount (₹)</th>
+                <th class="text-center px-3 py-3 no-print w-16">Del</th>
+              </tr>
+            </thead>
+            <tbody id="recipient-table" class="divide-y"></tbody>
+            <tfoot class="bg-teal-50 font-semibold">
+              <tr>
+                <td colspan="4" class="px-3 py-3 text-right" data-i18n="labelTotal">Total Distributed</td>
+                <td class="px-3 py-3 text-right text-teal-700" id="recipient-total">₹0</td>
+                <td class="no-print"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NOTES ==================== -->
+    <section id="notes" class="tab-content hidden">
+      <div class="bg-white rounded-xl shadow-sm border p-6 space-y-5">
+        <h2 class="text-xl font-semibold" data-i18n="notesTitle">About this Tracker</h2>
+        <p class="text-sm text-slate-700 leading-relaxed" data-i18n="notesIntro">
+          This page records voluntary charitable contributions (Sadaqah), Qurbani (Udhiyah) shares, and contributions related to the KY Family Annual Meet for the year 2026. It is designed for simple, transparent accounting within the Kattoo-Yamani Family Charitable Trust.
+        </p>
+        <div>
+          <h3 class="font-semibold text-teal-800 mb-2" data-i18n="notesIndicators">Relevant Indicators (This Year)</h3>
+          <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+            <li data-i18n="ind1">Grand Total &amp; Category-wise Totals</li>
+            <li data-i18n="ind2">Unique Donors (across all categories)</li>
+            <li data-i18n="ind3">Number of Transactions</li>
+            <li data-i18n="ind4">Average Donation size</li>
+            <li data-i18n="ind5">Top Contributors</li>
+            <li data-i18n="ind6">Sadaqah distribution balance (Available vs Distributed)</li>
+          </ul>
+        </div>
+        <div class="bg-slate-50 rounded-lg p-4 text-sm text-slate-600">
+          <p data-i18n="notesFiqh"><strong>Note:</strong> Sadaqah is voluntary charity. Qurbani is a specific ritual act. This tool is only for family-level accounting and does not replace individual religious obligations or scholarly guidance.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-8 no-print">
+    KYFCT Sadaqah Tracker · 2026 · Standalone local tool
+  </footer>
+
+  <script>
+    // ===================== i18n =====================
+    const i18n = {
+      en: {
+        headerTitle: "Kattoo-Yamani Family Charitable Trust",
+        headerSubtitle: "Sadaqah & Charitable Acts Tracker · 2026",
+        btnPrint: "Print / PDF",
+        btnReset: "Reset Data",
+        tabDashboard: "Dashboard",
+        tabCollections: "Collections",
+        tabDisbursement: "Disbursement",
+        tabNotes: "Notes",
+        dashTitle: "Sadaqah Dashboard · 2026",
+        dashSubtitle: "Overview of voluntary charity, Qurbani and Annual Meet contributions",
+        kpiGrandTotal: "Grand Total",
+        kpiSadaqah: "Sadaqah",
+        kpiQurbani: "Qurbani",
+        kpiAGM: "KY Annual Meet",
+        kpiUniqueDonors: "Unique Donors",
+        kpiTransactions: "Transactions",
+        kpiAvgDonation: "Avg Donation",
+        kpiRecipients: "Recipients (Sadaqah)",
+        chartByCategory: "Funds by Category",
+        chartTopDonors: "Top Contributors",
+        topDonorsTitle: "Donor Summary (All Categories)",
+        thName: "Name",
+        thSadaqah: "Sadaqah",
+        thQurbani: "Qurbani",
+        thAGM: "AGM",
+        thTotal: "Total",
+        thCategory: "Category",
+        thDate: "Date",
+        thAmount: "Amount (₹)",
+        thRecipient: "Recipient",
+        thPurpose: "Purpose / Notes",
+        collectTitle: "Collections",
+        collectSubtitle: "Record Sadaqah, Qurbani and Annual Meet contributions",
+        btnAdd: "+ Add Entry",
+        labelTotal: "Total",
+        disburseTitle: "Disbursement (Sadaqah)",
+        disburseSubtitle: "Record how general Sadaqah funds were distributed to recipients",
+        btnAddRecipient: "+ Add Recipient",
+        noteQurbani: "Note:",
+        noteQurbaniText: "Qurbani contributions are typically used for the ritual sacrifice itself and are not listed here as general disbursements. This section is for voluntary Sadaqah distribution.",
+        labelSadaqahAvailable: "Sadaqah Available",
+        labelDistributed: "Distributed",
+        labelBalance: "Balance",
+        notesTitle: "About this Tracker",
+        notesIntro: "This page records voluntary charitable contributions (Sadaqah), Qurbani (Udhiyah) shares, and contributions related to the KY Family Annual Meet for the year 2026. It is designed for simple, transparent accounting within the Kattoo-Yamani Family Charitable Trust.",
+        notesIndicators: "Relevant Indicators (This Year)",
+        ind1: "Grand Total & Category-wise Totals",
+        ind2: "Unique Donors (across all categories)",
+        ind3: "Number of Transactions",
+        ind4: "Average Donation size",
+        ind5: "Top Contributors",
+        ind6: "Sadaqah distribution balance (Available vs Distributed)",
+        notesFiqh: "Note: Sadaqah is voluntary charity. Qurbani is a specific ritual act. This tool is only for family-level accounting and does not replace individual religious obligations or scholarly guidance."
+      },
+      ml: {
+        headerTitle: "കട്ടൂ-യമനി കുടുംബ ചാരിറ്റബിൾ ട്രസ്റ്റ്",
+        headerSubtitle: "സദഖ & ദാനധർമ്മ ട്രാക്കർ · 2026",
+        btnPrint: "പ്രിന്റ് / PDF",
+        btnReset: "ഡാറ്റ റീസെറ്റ്",
+        tabDashboard: "ഡാഷ്ബോർഡ്",
+        tabCollections: "ശേഖരണങ്ങൾ",
+        tabDisbursement: "വിതരണം",
+        tabNotes: "കുറിപ്പുകൾ",
+        dashTitle: "സദഖ ഡാഷ്ബോർഡ് · 2026",
+        dashSubtitle: "സ്വമേധയാ ഉള്ള ദാനം, ഖുർബാനി, വാർഷിക യോഗ സംഭാവനകളുടെ അവലോകനം",
+        kpiGrandTotal: "ആകെ തുക",
+        kpiSadaqah: "സദഖ",
+        kpiQurbani: "ഖുർബാനി",
+        kpiAGM: "കെവൈ വാർഷിക യോഗം",
+        kpiUniqueDonors: "അദ്വിതീയ ദാതാക്കൾ",
+        kpiTransactions: "ഇടപാടുകൾ",
+        kpiAvgDonation: "ശരാശരി ദാനം",
+        kpiRecipients: "സ്വീകർത്താക്കൾ (സദഖ)",
+        chartByCategory: "വിഭാഗം അനുസരിച്ച് ഫണ്ട്",
+        chartTopDonors: "മുൻനിര സംഭാവകർ",
+        topDonorsTitle: "ദാതാവ് സംഗ്രഹം (എല്ലാ വിഭാഗങ്ങളും)",
+        thName: "പേര്",
+        thSadaqah: "സദഖ",
+        thQurbani: "ഖുർബാനി",
+        thAGM: "AGM",
+        thTotal: "ആകെ",
+        thCategory: "വിഭാഗം",
+        thDate: "തീയതി",
+        thAmount: "തുക (₹)",
+        thRecipient: "സ്വീകർത്താവ്",
+        thPurpose: "ഉദ്ദേശ്യം / കുറിപ്പ്",
+        collectTitle: "ശേഖരണങ്ങൾ",
+        collectSubtitle: "സദഖ, ഖുർബാനി, വാർഷിക യോഗ സംഭാവനകൾ രേഖപ്പെടുത്തുക",
+        btnAdd: "+ എൻട്രി ചേർക്കുക",
+        labelTotal: "ആകെ",
+        disburseTitle: "വിതരണം (സദഖ)",
+        disburseSubtitle: "പൊതു സദഖ ഫണ്ടുകൾ സ്വീകർത്താക്കൾക്ക് എങ്ങനെ വിതരണം ചെയ്തുവെന്ന് രേഖപ്പെടുത്തുക",
+        btnAddRecipient: "+ സ്വീകർത്താവിനെ ചേർക്കുക",
+        noteQurbani: "കുറിപ്പ്:",
+        noteQurbaniText: "ഖുർബാനി സംഭാവനകൾ സാധാരണയായി ബലിയർപ്പണത്തിന് തന്നെ ഉപയോഗിക്കുന്നു. ഈ വിഭാഗം സ്വമേധയാ ഉള്ള സദഖ വിതരണത്തിന് മാത്രമാണ്.",
+        labelSadaqahAvailable: "ലഭ്യമായ സദഖ",
+        labelDistributed: "വിതരണം ചെയ്തത്",
+        labelBalance: "ബാക്കി",
+        notesTitle: "ഈ ട്രാക്കറിനെക്കുറിച്ച്",
+        notesIntro: "ഈ പേജ് 2026-ലെ സ്വമേധയാ ഉള്ള ദാനധർമ്മങ്ങൾ (സദഖ), ഖുർബാനി (ഉദ്ഹിയ) ഷെയറുകൾ, കെവൈ കുടുംബ വാർഷിക യോഗവുമായി ബന്ധപ്പെട്ട സംഭാവനകൾ എന്നിവ രേഖപ്പെടുത്തുന്നു. കട്ടൂ-യമനി കുടുംബ ചാരിറ്റബിൾ ട്രസ്റ്റിനുള്ളിൽ ലളിതവും സുതാര്യവുമായ അക്കൗണ്ടിംഗിനായി രൂപകൽപ്പന ചെയ്തതാണ്.",
+        notesIndicators: "പ്രസക്തമായ സൂചകങ്ങൾ (ഈ വർഷം)",
+        ind1: "ആകെ തുകയും വിഭാഗം അനുസരിച്ചുള്ള തുകകളും",
+        ind2: "അദ്വിതീയ ദാതാക്കൾ (എല്ലാ വിഭാഗങ്ങളിലും)",
+        ind3: "ഇടപാടുകളുടെ എണ്ണം",
+        ind4: "ശരാശരി ദാനത്തിന്റെ വലുപ്പം",
+        ind5: "മുൻനിര സംഭാവകർ",
+        ind6: "സദഖ വിതരണ ബാലൻസ് (ലഭ്യം vs വിതരണം ചെയ്തത്)",
+        notesFiqh: "കുറിപ്പ്: സദഖ സ്വമേധയാ ഉള്ള ദാനമാണ്. ഖുർബാനി ഒരു പ്രത്യേക ആചാരപരമായ പ്രവൃത്തിയാണ്. ഈ ടൂൾ കുടുംബ തലത്തിലുള്ള അക്കൗണ്ടിംഗിന് മാത്രമുള്ളതാണ്; വ്യക്തിഗത മതപരമായ ബാധ്യതകളോ പണ്ഡിതോപദേശങ്ങളോ ഇത് മാറ്റിസ്ഥാപിക്കുന്നില്ല."
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      // Update language buttons
+      const enBtn = document.getElementById('lang-btn-en');
+      const mlBtn = document.getElementById('lang-btn-ml');
+      if (lang === 'en') {
+        enBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-teal-900 shadow-sm';
+        mlBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-teal-100 hover:text-white';
+      } else {
+        mlBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-teal-900 shadow-sm';
+        enBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-teal-100 hover:text-white';
+      }
+      renderAll();
+    }
+
+    // ===================== DATA =====================
+    const DEFAULT_COLLECTIONS = [
+      // Sadaqah
+      { cat: 'sadaqah', name: 'Roshini Harshad', date: '2026-06-17', amount: 500 },
+      { cat: 'sadaqah', name: 'Feroza-Rafique', date: '2026-06-17', amount: 1000 },
+      { cat: 'sadaqah', name: 'Feroza-Rafique', date: '2026-06-20', amount: 1000 },
+      { cat: 'sadaqah', name: 'Feroza-Rafique', date: '2026-07-01', amount: 1000 },
+      { cat: 'sadaqah', name: 'Feroza-Rafique', date: '2026-07-14', amount: 2000 },
+      { cat: 'sadaqah', name: 'Feroza-Rafique', date: '2026-07-23', amount: 1000 },
+      { cat: 'sadaqah', name: 'Roshini Harshad', date: '2026-09-14', amount: 1000 },
+      { cat: 'sadaqah', name: 'Feroza-Rafique', date: '2026-09-14', amount: 1000 },
+      { cat: 'sadaqah', name: 'Hasina-Aijaz', date: '2026-09-15', amount: 1000 },
+      { cat: 'sadaqah', name: 'Anonymous', date: '2026-09-17', amount: 2000 },
+      { cat: 'sadaqah', name: 'Anonymous', date: '2026-09-17', amount: 2000 },
+      { cat: 'sadaqah', name: 'Feroza-Rafique', date: '2026-09-29', amount: 2000 },
+      { cat: 'sadaqah', name: 'Roshini Harshad', date: '2026-09-29', amount: 1000 },
+      { cat: 'sadaqah', name: 'Feroza-Rafique', date: '2026-09-29', amount: 2000 },
+      { cat: 'sadaqah', name: 'Roshini Harshad', date: '2026-09-29', amount: 1000 },
+      { cat: 'sadaqah', name: 'Roshini Harshad', date: '2026-09-29', amount: 1000 },
+      { cat: 'sadaqah', name: 'Feroza-Rafique', date: '2026-09-29', amount: 1000 },
+      { cat: 'sadaqah', name: 'Raehaan S/o HJ', date: '2026-12-14', amount: 500 },
+      { cat: 'sadaqah', name: 'Roshini Harshad', date: '2026-12-14', amount: 1000 },
+      { cat: 'sadaqah', name: 'Hasina-Aijaz', date: '2026-12-14', amount: 8000 },
+      // Qurbani
+      { cat: 'qurbani', name: 'Feroza-Rafique', date: '2026-02-14', amount: 11571.43 },
+      { cat: 'qurbani', name: 'Beema-Jaffer', date: '2026-02-14', amount: 11571.43 },
+      { cat: 'qurbani', name: 'Roshini Harshad', date: '2026-02-14', amount: 11571.43 },
+      { cat: 'qurbani', name: 'Ayesha Waseem', date: '2026-02-14', amount: 11571.43 },
+      { cat: 'qurbani', name: 'Akram Naeem', date: '2026-02-14', amount: 11571.43 },
+      { cat: 'qurbani', name: 'Khayrunissa Kattoos', date: '2026-02-14', amount: 11571.43 },
+      { cat: 'qurbani', name: 'Nihaal Harshad', date: '2026-02-14', amount: 11571.43 },
+      // AGM
+      { cat: 'agm', name: 'Feroza-Rafique', date: '2026-12-14', amount: 5000 },
+      { cat: 'agm', name: 'Beema-Jaffer', date: '2026-12-14', amount: 5000 },
+      { cat: 'agm', name: 'Khayrunissa Kattoos', date: '2026-12-14', amount: 2000 },
+      { cat: 'agm', name: 'Hasina-Aijaz', date: '2026-12-14', amount: 5000 },
+      { cat: 'agm', name: 'Roshini Harshad', date: '2026-12-14', amount: 6500 },
+      { cat: 'agm', name: 'Hasina-Aijaz', date: '2026-12-14', amount: 6500 },
+      { cat: 'agm', name: 'Feroza-Rafique', date: '2026-12-14', amount: 6500 }
+    ];
+
+    let collections = [];
+    let recipients = [];   // for Sadaqah disbursement
+    let currentFilter = 'all';
+    let catChart = null;
+    let topChart = null;
+
+    // ===================== PERSISTENCE =====================
+    function save() {
+      localStorage.setItem('kyfct_sadaqah_collections', JSON.stringify(collections));
+      localStorage.setItem('kyfct_sadaqah_recipients', JSON.stringify(recipients));
+    }
+    function load() {
+      const c = localStorage.getItem('kyfct_sadaqah_collections');
+      const r = localStorage.getItem('kyfct_sadaqah_recipients');
+      collections = c ? JSON.parse(c) : JSON.parse(JSON.stringify(DEFAULT_COLLECTIONS));
+      recipients = r ? JSON.parse(r) : [];
+    }
+    function resetData() {
+      if (confirm(currentLang === 'ml' ? '2026 സാമ്പിൾ ഡാറ്റയിലേക്ക് റീസെറ്റ് ചെയ്യണോ?' : 'Reset to 2026 sample data?')) {
+        localStorage.removeItem('kyfct_sadaqah_collections');
+        localStorage.removeItem('kyfct_sadaqah_recipients');
+        load();
+        renderAll();
+      }
+    }
+
+    // ===================== HELPERS =====================
+    function fmt(n) {
+      return '₹' + (Math.round(n * 100) / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+    }
+    function fmtDec(n) {
+      return '₹' + (Math.round(n * 100) / 100).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+    function catLabel(c) {
+      if (c === 'sadaqah') return currentLang === 'ml' ? 'സദഖ' : 'Sadaqah';
+      if (c === 'qurbani') return currentLang === 'ml' ? 'ഖുർബാനി' : 'Qurbani';
+      if (c === 'agm') return currentLang === 'ml' ? 'AGM' : 'AGM';
+      return c;
+    }
+    function sumByCat(cat) {
+      return collections.filter(x => x.cat === cat).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+    }
+    function totalCollected() {
+      return collections.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+    }
+    function uniqueDonors() {
+      return new Set(collections.map(x => (x.name || '').trim().toLowerCase()).filter(Boolean)).size;
+    }
+    function totalDistributed() {
+      return recipients.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+    }
+
+    // ===================== RENDER =====================
+    function renderDashboard() {
+      const sadaqah = sumByCat('sadaqah');
+      const qurbani = sumByCat('qurbani');
+      const agm = sumByCat('agm');
+      const grand = totalCollected();
+      const uniq = uniqueDonors();
+      const txns = collections.length;
+      const avg = txns ? grand / txns : 0;
+      const recCount = recipients.length;
+
+      document.getElementById('kpi-grand').textContent = fmt(grand);
+      document.getElementById('kpi-sadaqah').textContent = fmt(sadaqah);
+      document.getElementById('kpi-qurbani').textContent = fmtDec(qurbani);
+      document.getElementById('kpi-agm').textContent = fmt(agm);
+      document.getElementById('kpi-unique').textContent = uniq;
+      document.getElementById('kpi-txns').textContent = txns;
+      document.getElementById('kpi-avg').textContent = fmt(avg);
+      document.getElementById('kpi-recipients').textContent = recCount;
+
+      // Donor summary
+      const map = {};
+      collections.forEach(x => {
+        const key = (x.name || 'Unknown').trim();
+        if (!map[key]) map[key] = { sadaqah: 0, qurbani: 0, agm: 0 };
+        map[key][x.cat] = (map[key][x.cat] || 0) + (parseFloat(x.amount) || 0);
+      });
+      const rows = Object.entries(map).map(([name, v]) => ({
+        name,
+        sadaqah: v.sadaqah || 0,
+        qurbani: v.qurbani || 0,
+        agm: v.agm || 0,
+        total: (v.sadaqah || 0) + (v.qurbani || 0) + (v.agm || 0)
+      })).sort((a, b) => b.total - a.total);
+
+      const tbody = document.getElementById('donor-summary');
+      tbody.innerHTML = '';
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-4 py-2 font-medium">${r.name}</td>
+          <td class="px-4 py-2 text-right">${r.sadaqah ? fmt(r.sadaqah) : '—'}</td>
+          <td class="px-4 py-2 text-right">${r.qurbani ? fmtDec(r.qurbani) : '—'}</td>
+          <td class="px-4 py-2 text-right">${r.agm ? fmt(r.agm) : '—'}</td>
+          <td class="px-4 py-2 text-right font-semibold text-teal-700">${fmt(r.total)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Charts
+      if (catChart) catChart.destroy();
+      const catCanvas = document.getElementById('catChart');
+      if (catCanvas) {
+        catChart = new Chart(catCanvas, {
+          type: 'doughnut',
+          data: {
+            labels: [catLabel('sadaqah'), catLabel('qurbani'), catLabel('agm')],
+            datasets: [{
+              data: [sadaqah, qurbani, agm],
+              backgroundColor: ['#059669', '#d97706', '#4f46e5'],
+              borderWidth: 2,
+              borderColor: '#fff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12 } },
+              tooltip: { callbacks: { label: ctx => `${ctx.label}: ${fmt(ctx.raw)}` } }
+            }
+          }
+        });
+      }
+
+      if (topChart) topChart.destroy();
+      const topCanvas = document.getElementById('topChart');
+      if (topCanvas && rows.length) {
+        const top5 = rows.slice(0, 6);
+        topChart = new Chart(topCanvas, {
+          type: 'bar',
+          data: {
+            labels: top5.map(r => r.name.length > 14 ? r.name.slice(0, 12) + '…' : r.name),
+            datasets: [{
+              data: top5.map(r => r.total),
+              backgroundColor: '#0f766e',
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => fmt(ctx.raw) } } },
+            scales: {
+              x: { beginAtZero: true, ticks: { callback: v => '₹' + (v/1000).toFixed(0) + 'k' }, grid: { color: '#f1f5f9' } },
+              y: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderCollections() {
+      const tbody = document.getElementById('collect-table');
+      tbody.innerHTML = '';
+      let list = currentFilter === 'all' ? collections : collections.filter(x => x.cat === currentFilter);
+      let sum = 0;
+      list.forEach((x, idx) => {
+        // Find real index for edit/delete
+        const realIdx = collections.indexOf(x);
+        sum += parseFloat(x.amount) || 0;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-3 py-2 text-slate-500">${idx + 1}</td>
+          <td class="px-3 py-2">
+            <select class="border border-slate-200 rounded px-1 py-1 text-xs" onchange="collections[${realIdx}].cat=this.value;save();renderAll()">
+              <option value="sadaqah" ${x.cat==='sadaqah'?'selected':''}>Sadaqah</option>
+              <option value="qurbani" ${x.cat==='qurbani'?'selected':''}>Qurbani</option>
+              <option value="agm" ${x.cat==='agm'?'selected':''}>AGM</option>
+            </select>
+          </td>
+          <td class="px-3 py-2"><input type="text" value="${x.name || ''}" class="w-full border-0 bg-transparent focus:ring-1 focus:ring-teal-500 rounded px-1 text-sm" onchange="collections[${realIdx}].name=this.value;save();renderAll()" /></td>
+          <td class="px-3 py-2"><input type="date" value="${x.date || ''}" class="border-0 bg-transparent focus:ring-1 focus:ring-teal-500 rounded px-1 text-sm" onchange="collections[${realIdx}].date=this.value;save();renderAll()" /></td>
+          <td class="px-3 py-2 text-right"><input type="number" step="0.01" value="${x.amount || 0}" class="w-28 text-right border-0 bg-transparent focus:ring-1 focus:ring-teal-500 rounded px-1" onchange="collections[${realIdx}].amount=parseFloat(this.value)||0;save();renderAll()" /></td>
+          <td class="px-3 py-2 text-center no-print"><button onclick="collections.splice(${realIdx},1);save();renderAll()" class="text-red-500 hover:text-red-700 text-xs">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('collect-total').textContent = fmtDec(sum);
+    }
+
+    function renderDisbursement() {
+      const sadaqahAvail = sumByCat('sadaqah');
+      const dist = totalDistributed();
+      const bal = sadaqahAvail - dist;
+
+      document.getElementById('sadaqah-available').textContent = fmt(sadaqahAvail);
+      document.getElementById('sadaqah-distributed').textContent = fmt(dist);
+      const balEl = document.getElementById('sadaqah-balance');
+      balEl.textContent = fmt(bal);
+      balEl.className = 'text-lg font-bold ' + (bal < 0 ? 'text-rose-600' : 'text-emerald-600');
+
+      const tbody = document.getElementById('recipient-table');
+      tbody.innerHTML = '';
+      let sum = 0;
+      recipients.forEach((r, i) => {
+        sum += parseFloat(r.amount) || 0;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-3 py-2 text-slate-500">${i + 1}</td>
+          <td class="px-3 py-2"><input type="text" value="${r.name || ''}" class="w-full border-0 bg-transparent focus:ring-1 focus:ring-teal-500 rounded px-1 text-sm" onchange="recipients[${i}].name=this.value;save();renderAll()" /></td>
+          <td class="px-3 py-2"><input type="text" value="${r.purpose || ''}" class="w-full border-0 bg-transparent focus:ring-1 focus:ring-teal-500 rounded px-1 text-sm" onchange="recipients[${i}].purpose=this.value;save()" /></td>
+          <td class="px-3 py-2"><input type="date" value="${r.date || ''}" class="border-0 bg-transparent focus:ring-1 focus:ring-teal-500 rounded px-1 text-sm" onchange="recipients[${i}].date=this.value;save()" /></td>
+          <td class="px-3 py-2 text-right"><input type="number" value="${r.amount || 0}" class="w-28 text-right border-0 bg-transparent focus:ring-1 focus:ring-teal-500 rounded px-1" onchange="recipients[${i}].amount=parseFloat(this.value)||0;save();renderAll()" /></td>
+          <td class="px-3 py-2 text-center no-print"><button onclick="recipients.splice(${i},1);save();renderAll()" class="text-red-500 hover:text-red-700 text-xs">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('recipient-total').textContent = fmt(sum);
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderCollections();
+      renderDisbursement();
+    }
+
+    // ===================== ACTIONS =====================
+    function addCollectionRow() {
+      const cat = document.getElementById('add-category').value;
+      collections.push({ cat, name: '', date: new Date().toISOString().slice(0, 10), amount: 0 });
+      save();
+      currentFilter = 'all';
+      updateFilterButtons();
+      renderAll();
+    }
+    function addRecipientRow() {
+      recipients.push({ name: '', purpose: '', date: new Date().toISOString().slice(0, 10), amount: 0 });
+      save();
+      renderAll();
+    }
+    function filterCollect(cat) {
+      currentFilter = cat;
+      updateFilterButtons();
+      renderCollections();
+    }
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === currentFilter) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-teal-600 text-white';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700';
+        }
+      });
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-slate-600');
+        document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+        if (btn.dataset.tab === 'dashboard') renderDashboard();
+      });
+    });
+
+    // Init
+    load();
+    setLanguage('en');
+  </script>
+</body>
+</html>
