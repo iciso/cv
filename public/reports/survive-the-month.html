@@ -16,11 +16,16 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-s
 button,select{font:inherit}
 a{color:inherit}
 .topbar{background:var(--deep);color:#eff8f1;padding:14px 22px}
-.top-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
 .brand-mark{width:42px;height:42px;border:1px solid #7eb4a2;border-radius:50%;display:grid;place-items:center;font-size:23px;color:#d9eddf}
 .brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.15em;color:#b9d4c9;text-transform:uppercase}
+.top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .top-tag{font-size:12px;color:#c8ded4;border:1px solid #527a70;border-radius:99px;padding:6px 11px}
+.lang-tabs{display:flex;background:rgba(255,255,255,.08);border:1px solid #527a70;border-radius:99px;padding:3px;gap:2px}
+.lang-tab{border:0;background:transparent;color:#c8ded4;font-size:12px;font-weight:750;padding:6px 12px;border-radius:99px;cursor:pointer;letter-spacing:.06em}
+.lang-tab.active{background:#eff8f1;color:var(--deep)}
+.lang-tab:hover:not(.active){color:#fff}
 .hero{background:linear-gradient(120deg,#123b3b 0%,#1c625b 62%,#397b55 100%);color:white;padding:42px 22px 48px}
 .hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center}
 .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.19em;color:#b8d9c9;font-weight:800}
@@ -124,10 +129,11 @@ h3{font-size:17px;margin:0 0 7px}
 .km-box{background:#f4f8f4;border-radius:12px;padding:14px}
 .km-box b{display:block;font-size:13px;margin-bottom:4px;color:var(--teal)}
 .km-box span{font-size:12px;color:var(--muted)}
-.footer{background:#0f172a;color:#e2e8f0;text-align:center;padding:25px 15px;margin-top:35px}
-.footer a{color:#99f6e4;font-weight:bold}
 .note{font-size:11px;color:var(--muted);margin-top:10px}
 .hidden{display:none!important}
+.footer{background:var(--deep);color:#d8e9e0;padding:25px 22px}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+.footer strong{color:#fff}
 @media(max-width:850px){
  .hero-inner{grid-template-columns:1fr}.hero-note{max-width:520px}
  .budget-layout{grid-template-columns:1fr}.pathways{grid-template-columns:1fr}
@@ -145,7 +151,7 @@ h3{font-size:17px;margin:0 0 7px}
 }
 @media print{
  .topbar,.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .actions,.controls .actions{display:none}
+ .actions,.controls .actions,.lang-tabs{display:none}
  body{background:white}.card{box-shadow:none;break-inside:avoid}
 }
 </style>
@@ -153,197 +159,383 @@ h3{font-size:17px;margin:0 0 7px}
 <body>
 <header class="topbar">
  <div class="top-inner">
-  <div class="brand"><div class="brand-mark">👨‍👩‍👧‍👦</div><div><small>SALT • CLCP • Community-led development</small>The Constellation 🧑‍🧑‍🧒</div></div>
-  <div class="top-tag">FIELD SIMULATION · HOUSEHOLD RESILIENCE</div>
+  <div class="brand"><div class="brand-mark">⌖</div><div><small data-i18n="brandSmall">SALT • CLCP • Community-led development</small><span data-i18n="brandTitle">FACILITATOR COMPASS</span></div></div>
+  <div class="top-right">
+   <div class="top-tag" data-i18n="topTag">FIELD SIMULATION · HOUSEHOLD RESILIENCE</div>
+   <div class="lang-tabs" role="tablist" aria-label="Language">
+    <button type="button" class="lang-tab active" data-lang="en" role="tab" aria-selected="true">EN</button>
+    <button type="button" class="lang-tab" data-lang="fr" role="tab" aria-selected="false">FR</button>
+   </div>
+  </div>
  </div>
 </header>
 <section class="hero">
  <div class="hero-inner">
   <div>
-   <div class="eyebrow">An experiential learning game</div>
-   <h1>🏡 Survive the Month 💫</h1>
-   <p>A household budget simulation about poverty, competing needs and financial insecurity — and how community strengths, SALT and CLCP can change the way a family experiences a crisis.</p>
+   <div class="eyebrow" data-i18n="heroEyebrow">An experiential learning game</div>
+   <h1 data-i18n="heroTitle">Survive the Month</h1>
+   <p data-i18n="heroLead">A household budget simulation about poverty, competing needs and financial insecurity — and how community strengths, SALT and CLCP can change the way a family experiences a crisis.</p>
   </div>
   <div class="hero-note">
    <div class="compass">🧭 🌱</div>
-   <strong>Look beyond the numbers.</strong>
-   <span>Follow the same household through six months. Compare coping alone, discovering community support through SALT, and building preparedness through SALT + the CLCP journey.</span>
+   <strong data-i18n="heroNoteStrong">Look beyond the numbers.</strong>
+   <span data-i18n="heroNoteSpan">Follow the same household through six months. Compare coping alone, discovering community support through SALT, and building preparedness through SALT + the CLCP journey.</span>
   </div>
  </div>
 </section>
 <main class="wrap">
  <section class="section">
-  <div class="section-head"><div><div class="kicker">01 · The household</div><h2>Meet the Kumar family</h2><p class="sub">A fictional rural household in Tamil Nadu. All amounts are illustrative.</p></div></div>
+  <div class="section-head"><div><div class="kicker" data-i18n="s01Kicker">01 · The household</div><h2 data-i18n="s01Title">Meet the Kumar family</h2><p class="sub" data-i18n="s01Sub">A fictional rural household in Tamil Nadu. All amounts are illustrative.</p></div></div>
   <div class="family-intro">
    <div class="family-icon">🏡</div>
    <div>
-    <h3>Four generations, one household budget</h3>
-    <p>Two parents, two school-going children and a grandmother. The father earns daily wages; the mother does home-based tailoring.</p>
+    <h3 data-i18n="familyH3">Four generations, one household budget</h3>
+    <p data-i18n="familyP">Two parents, two school-going children and a grandmother. The father earns daily wages; the mother does home-based tailoring.</p>
    </div>
   </div>
   <div class="card budget-card">
-   <h3>Monthly household budget</h3>
+   <h3 data-i18n="budgetH3">Monthly household budget</h3>
    <div class="budget-layout">
     <div class="budget-grid">
-     <div class="metric"><span>Income</span><b>₹18,000</b><small>per month</small></div>
-     <div class="metric"><span>Expenses</span><b>₹17,500</b><small>per month</small></div>
-     <div class="metric"><span>Surplus</span><b style="color:var(--leaf)">₹500</b><small>2.8% of income</small></div>
-     <div class="metric"><span>Safety net</span><b>Thin</b><small>little spare cash</small></div>
+     <div class="metric"><span data-i18n="mIncome">Income</span><b>₹18,000</b><small data-i18n="perMonth">per month</small></div>
+     <div class="metric"><span data-i18n="mExpenses">Expenses</span><b>₹17,500</b><small data-i18n="perMonth">per month</small></div>
+     <div class="metric"><span data-i18n="mSurplus">Surplus</span><b style="color:var(--leaf)">₹500</b><small data-i18n="surplusPct">2.8% of income</small></div>
+     <div class="metric"><span data-i18n="mSafety">Safety net</span><b data-i18n="mThin">Thin</b><small data-i18n="mSpare">little spare cash</small></div>
     </div>
     <table class="budget-table" aria-label="Monthly household expenses">
-     <tr><td>Food</td><td>₹6,000</td></tr>
-     <tr><td>Rent</td><td>₹3,000</td></tr>
-     <tr><td>Education</td><td>₹1,500</td></tr>
-     <tr><td>Transport</td><td>₹1,500</td></tr>
-     <tr><td>Healthcare</td><td>₹1,000</td></tr>
-     <tr><td>Utilities and essentials</td><td>₹2,500</td></tr>
-     <tr><td>Clothing and miscellaneous</td><td>₹2,000</td></tr>
-     <tr><td>Total monthly expenses</td><td>₹17,500</td></tr>
+     <tr><td data-i18n="expFood">Food</td><td>₹6,000</td></tr>
+     <tr><td data-i18n="expRent">Rent</td><td>₹3,000</td></tr>
+     <tr><td data-i18n="expEdu">Education</td><td>₹1,500</td></tr>
+     <tr><td data-i18n="expTrans">Transport</td><td>₹1,500</td></tr>
+     <tr><td data-i18n="expHealth">Healthcare</td><td>₹1,000</td></tr>
+     <tr><td data-i18n="expUtil">Utilities and essentials</td><td>₹2,500</td></tr>
+     <tr><td data-i18n="expCloth">Clothing and miscellaneous</td><td>₹2,000</td></tr>
+     <tr><td data-i18n="expTotal">Total monthly expenses</td><td>₹17,500</td></tr>
     </table>
    </div>
   </div>
  </section>
 
  <section class="section">
-  <div class="section-head"><div><div class="kicker">02 · Choose a pathway</div><h2>Three ways of facing the same circumstances</h2><p class="sub">The events are the same. What differs is the household's preparation, relationships and ability to mobilise resources. <strong>Click a pathway</strong> to focus on it as you run the simulation.</p></div></div>
+  <div class="section-head"><div><div class="kicker" data-i18n="s02Kicker">02 · Choose a pathway</div><h2 data-i18n="s02Title">Three ways of facing the same circumstances</h2><p class="sub" data-i18n="s02Sub">The events are the same. What differs is the household's preparation, relationships and ability to mobilise resources. <strong>Click a pathway</strong> to focus on it as you run the simulation.</p></div></div>
   <div class="pathways" role="radiogroup" aria-label="Choose a pathway">
    <article class="card path-card" data-path="A" role="radio" tabindex="0" aria-checked="false">
-    <div class="path-label">Pathway A</div><h3>Managing alone</h3><p>No SALT process and no prior CLCP plan. The family reacts to each shock, relying mainly on borrowing and last-minute cuts.</p><span class="status">⚠ Reactive coping</span>
-    <div class="path-stat"><div><span>Debt by month 6</span><br><b id="debtA">₹0</b></div><div><span>Preparedness</span><br><b>Low</b></div></div>
-    <span class="choose-hint">Click to choose this pathway →</span>
+    <div class="path-label" data-i18n="pathALabel">Pathway A</div><h3 data-i18n="pathAH3">Managing alone</h3><p data-i18n="pathAP">No SALT process and no prior CLCP plan. The family reacts to each shock, relying mainly on borrowing and last-minute cuts.</p><span class="status" data-i18n="pathAStatus">⚠ Reactive coping</span>
+    <div class="path-stat"><div><span data-i18n="debtByM6">Debt by month 6</span><br><b id="debtA">₹0</b></div><div><span data-i18n="preparedness">Preparedness</span><br><b data-i18n="prepLow">Low</b></div></div>
+    <span class="choose-hint" data-i18n="chooseHint">Click to choose this pathway →</span>
    </article>
    <article class="card path-card salt" data-path="B" role="radio" tabindex="0" aria-checked="false">
-    <div class="path-label">Pathway B</div><h3>SALT, without a prior CLCP plan</h3><p>The facilitator helps the family appreciate strengths and find support. The response is more connected, but still improvised.</p><span class="status">◈ Strengths discovered</span>
-    <div class="path-stat"><div><span>Debt by month 6</span><br><b id="debtB">₹0</b></div><div><span>Preparedness</span><br><b>Emerging</b></div></div>
-    <span class="choose-hint">Click to choose this pathway →</span>
+    <div class="path-label" data-i18n="pathBLabel">Pathway B</div><h3 data-i18n="pathBH3">SALT, without a prior CLCP plan</h3><p data-i18n="pathBP">The facilitator helps the family appreciate strengths and find support. The response is more connected, but still improvised.</p><span class="status" data-i18n="pathBStatus">◈ Strengths discovered</span>
+    <div class="path-stat"><div><span data-i18n="debtByM6">Debt by month 6</span><br><b id="debtB">₹0</b></div><div><span data-i18n="preparedness">Preparedness</span><br><b data-i18n="prepEmerging">Emerging</b></div></div>
+    <span class="choose-hint" data-i18n="chooseHint">Click to choose this pathway →</span>
    </article>
    <article class="card path-card clcp" data-path="C" role="radio" tabindex="0" aria-checked="false">
-    <div class="path-label">Pathway C</div><h3>SALT + CLCP preparation</h3><p>The community has identified strengths, shared a dream, made a plan and taken action before the emergency.</p><span class="status">✓ Collective resilience</span>
-    <div class="path-stat"><div><span>Debt by month 6</span><br><b id="debtC">₹0</b></div><div><span>Preparedness</span><br><b>Stronger</b></div></div>
-    <span class="choose-hint">Click to choose this pathway →</span>
+    <div class="path-label" data-i18n="pathCLabel">Pathway C</div><h3 data-i18n="pathCH3">SALT + CLCP preparation</h3><p data-i18n="pathCP">The community has identified strengths, shared a dream, made a plan and taken action before the emergency.</p><span class="status" data-i18n="pathCStatus">✓ Collective resilience</span>
+    <div class="path-stat"><div><span data-i18n="debtByM6">Debt by month 6</span><br><b id="debtC">₹0</b></div><div><span data-i18n="preparedness">Preparedness</span><br><b data-i18n="prepStronger">Stronger</b></div></div>
+    <span class="choose-hint" data-i18n="chooseHint">Click to choose this pathway →</span>
    </article>
   </div>
-  <p class="note" id="pathChoiceNote" style="margin-top:12px">No pathway selected yet — all three will be shown side by side. Choose one to highlight its story, or leave unselected to compare all three.</p>
+  <p class="note" id="pathChoiceNote" style="margin-top:12px"></p>
  </section>
 
  <section class="section">
   <div class="card controls">
-   <div class="control-copy"><div class="kicker">03 · Run the simulation</div><h2 style="font-size:21px">Move through the six months</h2><p>Advance one month at a time. Watch how a small monthly surplus can be overwhelmed by shocks — and how prior collective action changes the response.</p><div class="progress" id="progress"><span class="month-dot current"></span><span class="month-dot"></span><span class="month-dot"></span><span class="month-dot"></span><span class="month-dot"></span><span class="month-dot"></span></div></div>
-   <div class="actions"><button class="btn btn-primary" id="nextBtn">Begin · Month 1 →</button><button class="btn btn-secondary" id="resetBtn">↺ Reset game</button></div>
+   <div class="control-copy"><div class="kicker" data-i18n="s03Kicker">03 · Run the simulation</div><h2 style="font-size:21px" data-i18n="s03Title">Move through the six months</h2><p data-i18n="s03P">Advance one month at a time. Watch how a small monthly surplus can be overwhelmed by shocks — and how prior collective action changes the response.</p><div class="progress" id="progress"><span class="month-dot current"></span><span class="month-dot"></span><span class="month-dot"></span><span class="month-dot"></span><span class="month-dot"></span><span class="month-dot"></span></div></div>
+   <div class="actions"><button class="btn btn-primary" id="nextBtn">Begin · Month 1 →</button><button class="btn btn-secondary" id="resetBtn" data-i18n="resetBtn">↺ Reset game</button></div>
   </div>
  </section>
 
  <section class="section" id="monthSection">
-  <div class="section-head"><div><div class="kicker">04 · The unfolding story</div><h2 id="monthHeading">Month 1 · A fragile balance</h2><p class="sub" id="monthSub">The household is managing, but has very little room for error.</p></div></div>
+  <div class="section-head"><div><div class="kicker" data-i18n="s04Kicker">04 · The unfolding story</div><h2 id="monthHeading">Month 1</h2><p class="sub" id="monthSub"></p></div></div>
   <div class="card month-panel">
-   <div class="month-top"><div><span class="pill" id="monthPill">Starting position</span></div><div class="sub" id="monthCounter">Month 1 of 6</div></div>
-   <div class="shock" id="eventBox"><b>Nothing unusual — yet.</b><span>Income is ₹18,000 and essential household expenditure is ₹17,500.</span></div>
+   <div class="month-top"><div><span class="pill" id="monthPill"></span></div><div class="sub" id="monthCounter"></div></div>
+   <div class="shock" id="eventBox"></div>
    <div class="results" id="monthResults"></div>
-   <p class="note">Model note: monthly balances are simplified teaching assumptions, not a financial forecast. Debt interest and support arrangements are illustrative. No pathway assumes that essential food, healthcare or children's education should be sacrificed.</p>
+   <p class="note" data-i18n="modelNote">Model note: monthly balances are simplified teaching assumptions, not a financial forecast. Debt interest and support arrangements are illustrative. No pathway assumes that essential food, healthcare or children's education should be sacrificed.</p>
   </div>
  </section>
 
  <section class="section">
-  <div class="section-head"><div><div class="kicker">05 · The cumulative effect</div><h2>What happens to the debt burden?</h2><p class="sub">The graph updates as you advance. Debt includes the assumed interest on unpaid borrowing.</p></div></div>
+  <div class="section-head"><div><div class="kicker" data-i18n="s05Kicker">05 · The cumulative effect</div><h2 data-i18n="s05Title">What happens to the debt burden?</h2><p class="sub" data-i18n="s05Sub">The graph updates as you advance. Debt includes the assumed interest on unpaid borrowing.</p></div></div>
   <div class="card chart-wrap">
-   <div class="chart" id="debtChart">
-    <div class="chart-row"><b>Managing alone</b><div class="track"><div class="fill a" style="width:0%"></div></div><div class="chart-value">₹0</div></div>
-    <div class="chart-row"><b>SALT, improvised</b><div class="track"><div class="fill b" style="width:0%"></div></div><div class="chart-value">₹0</div></div>
-    <div class="chart-row"><b>SALT + CLCP</b><div class="track"><div class="fill c" style="width:0%"></div></div><div class="chart-value">₹0</div></div>
-   </div>
-   <p class="note">The chart is deliberately about debt, not a complete measure of wellbeing. Social support, dignity, nutrition, school attendance, stress and recovery also matter.</p>
+   <div class="chart" id="debtChart"></div>
+   <p class="note" data-i18n="chartNote">The chart is deliberately about debt, not a complete measure of wellbeing. Social support, dignity, nutrition, school attendance, stress and recovery also matter.</p>
   </div>
  </section>
 
  <section class="section hidden" id="debriefSection">
-  <div class="section-head"><div><div class="kicker">06 · Your journey, replayed</div><h2 id="debriefTitle">What the path you walked meant for this household</h2><p class="sub" id="debriefSub">The simulation is complete. Here is a playback of the choices, shocks and outcomes — and what they teach.</p></div></div>
+  <div class="section-head"><div><div class="kicker" data-i18n="s06Kicker">06 · Your journey, replayed</div><h2 id="debriefTitle"></h2><p class="sub" id="debriefSub" data-i18n="s06Sub">The simulation is complete. Here is a playback of the choices, shocks and outcomes — and what they teach.</p></div></div>
 
   <div class="card month-panel" style="margin-bottom:16px">
    <div class="month-top">
-    <div><span class="pill" id="debriefPathPill">Pathway</span></div>
-    <div class="sub" id="debriefPathMeta">Six months · final position</div>
+    <div><span class="pill" id="debriefPathPill"></span></div>
+    <div class="sub" id="debriefPathMeta"></div>
    </div>
    <div id="debriefSummary" style="margin-top:12px"></div>
   </div>
 
   <div class="card chart-wrap" style="margin-bottom:16px">
-   <h3 style="margin:0 0 6px;font-size:16px">Month-by-month path you followed</h3>
-   <p class="sub" style="margin:0 0 12px">Each shock, how the household responded, and the debt position after that month.</p>
+   <h3 style="margin:0 0 6px;font-size:16px" data-i18n="timelineH3">Month-by-month path you followed</h3>
+   <p class="sub" style="margin:0 0 12px" data-i18n="timelineSub">Each shock, how the household responded, and the debt position after that month.</p>
    <div id="debriefTimeline" class="chart" style="gap:10px"></div>
   </div>
 
   <div class="results" id="debriefOutcomes" style="margin-bottom:16px"></div>
 
   <div class="card learning" style="margin-bottom:16px">
-   <span class="pill">Lessons from this path</span>
+   <span class="pill" data-i18n="lessonsPill">Lessons from this path</span>
    <div id="debriefLessons" style="margin-top:10px"></div>
   </div>
 
   <div class="card learning" style="background:#edf5ef;border-color:#d4e5d8">
-   <span class="pill">Knowledge to carry forward</span>
+   <span class="pill" data-i18n="kmPill">Knowledge to carry forward</span>
    <div id="debriefKM" style="margin-top:10px"></div>
-   <p style="font-weight:800;color:var(--leaf);margin-top:14px">Do not rush to solve the community's problem. First help the community discover what it can do.</p>
+   <p style="font-weight:800;color:var(--leaf);margin-top:14px" data-i18n="centralLine">Do not rush to solve the community's problem. First help the community discover what it can do.</p>
   </div>
 
   <div class="actions" style="margin-top:16px">
-   <button class="btn btn-primary" id="printBtn">Print / Save this debrief</button>
-   <button class="btn btn-secondary" id="resetBtn2">↺ Play another pathway</button>
+   <button class="btn btn-primary" id="printBtn" data-i18n="printBtn">Print / Save this debrief</button>
+   <button class="btn btn-secondary" id="resetBtn2" data-i18n="playAnother">↺ Play another pathway</button>
   </div>
-  <p class="note">Facilitator guidance: This is a fictional, simplified learning model. Actual household budgets, wages, public entitlements, credit costs and community resources vary. SALT and CLCP do not create money or replace social protection, decent work, accessible healthcare or responsive public services. Community funds should have transparent rules, inclusive access and accountable governance.</p>
+  <p class="note" data-i18n="facilitatorNote">Facilitator guidance: This is a fictional, simplified learning model. Actual household budgets, wages, public entitlements, credit costs and community resources vary. SALT and CLCP do not create money or replace social protection, decent work, accessible healthcare or responsive public services. Community funds should have transparent rules, inclusive access and accountable governance.</p>
  </section>
 </main>
-<footer class="footer"><b>The Constellation 🧑‍🧑</b><br>
-  <span id="t-foot-tagline">•🙌 Together we are striving for Life Competence 🌱•</span>
-  <p><a href="https://chat.whatsapp.com/GS7KNHGBsOBCi9vL4Liefk" target="_blank" rel="noopener" id="t-foot-link">Join the CLCP WhatsApp Group</a></p>
-  <small id="t-foot-small">🏡 Survive the Month 💫 Community Learning Game 👨‍👩‍👧‍👦</small></footer>
+<footer class="footer"><div class="footer-inner"><div><strong data-i18n="footerBrand">🧭 SALT Facilitator Compass</strong><br data-i18n-html="footerBrandSub">CLCP & Community-Led Development</div><div data-i18n-html="footerRight">Survive the Month · Household Budget Simulation<br>For facilitators, NGOs, SHGs and development practitioners</div></div></footer>
 
 <script>
-const months = [
+const I18N = {
+en: {
+ brandSmall:"SALT • CLCP • Community-led development",
+ brandTitle:"FACILITATOR COMPASS",
+ topTag:"FIELD SIMULATION · HOUSEHOLD RESILIENCE",
+ heroEyebrow:"An experiential learning game",
+ heroTitle:"Survive the Month",
+ heroLead:"A household budget simulation about poverty, competing needs and financial insecurity — and how community strengths, SALT and CLCP can change the way a family experiences a crisis.",
+ heroNoteStrong:"Look beyond the numbers.",
+ heroNoteSpan:"Follow the same household through six months. Compare coping alone, discovering community support through SALT, and building preparedness through SALT + the CLCP journey.",
+ s01Kicker:"01 · The household", s01Title:"Meet the Kumar family", s01Sub:"A fictional rural household in Tamil Nadu. All amounts are illustrative.",
+ familyH3:"Four generations, one household budget",
+ familyP:"Two parents, two school-going children and a grandmother. The father earns daily wages; the mother does home-based tailoring.",
+ budgetH3:"Monthly household budget",
+ mIncome:"Income", mExpenses:"Expenses", mSurplus:"Surplus", mSafety:"Safety net",
+ perMonth:"per month", surplusPct:"2.8% of income", mThin:"Thin", mSpare:"little spare cash",
+ expFood:"Food", expRent:"Rent", expEdu:"Education", expTrans:"Transport", expHealth:"Healthcare",
+ expUtil:"Utilities and essentials", expCloth:"Clothing and miscellaneous", expTotal:"Total monthly expenses",
+ s02Kicker:"02 · Choose a pathway", s02Title:"Three ways of facing the same circumstances",
+ s02Sub:"The events are the same. What differs is the household's preparation, relationships and ability to mobilise resources. <strong>Click a pathway</strong> to focus on it as you run the simulation.",
+ pathALabel:"Pathway A", pathAH3:"Managing alone",
+ pathAP:"No SALT process and no prior CLCP plan. The family reacts to each shock, relying mainly on borrowing and last-minute cuts.",
+ pathAStatus:"⚠ Reactive coping",
+ pathBLabel:"Pathway B", pathBH3:"SALT, without a prior CLCP plan",
+ pathBP:"The facilitator helps the family appreciate strengths and find support. The response is more connected, but still improvised.",
+ pathBStatus:"◈ Strengths discovered",
+ pathCLabel:"Pathway C", pathCH3:"SALT + CLCP preparation",
+ pathCP:"The community has identified strengths, shared a dream, made a plan and taken action before the emergency.",
+ pathCStatus:"✓ Collective resilience",
+ debtByM6:"Debt by month 6", preparedness:"Preparedness", prepLow:"Low", prepEmerging:"Emerging", prepStronger:"Stronger",
+ chooseHint:"Click to choose this pathway →",
+ chooseSelected:"✓ Selected — click again to compare all",
+ pathNoteNone:"No pathway selected yet — all three are shown side by side. Choose one to focus its story, or leave unselected to compare all three.",
+ pathNoteFocus:function(n,name){return "Focused on <strong>Pathway "+n+" · "+name+"</strong>. Month results and the debt chart now emphasise this pathway. Click it again to return to comparing all three.";},
+ s03Kicker:"03 · Run the simulation", s03Title:"Move through the six months",
+ s03P:"Advance one month at a time. Watch how a small monthly surplus can be overwhelmed by shocks — and how prior collective action changes the response.",
+ resetBtn:"↺ Reset game",
+ beginBtn:"Begin · Month 1 →",
+ advanceBtn:function(n){return "Advance to month "+n+" →";},
+ completeBtn:"Simulation complete ✓",
+ s04Kicker:"04 · The unfolding story",
+ monthOf:function(c,t){return "Month "+c+" of "+t;},
+ monthHeading:function(n,name){return "Month "+n+" · "+name;},
+ focusNotePath:function(p){return "You are following Pathway "+p+". The same event occurs; the response depends on preparation and support.";},
+ focusNoteStart:"The household is managing, but has very little room for error.",
+ focusNoteAll:"The same event is experienced by all three pathways. Their responses differ.",
+ modelNote:"Model note: monthly balances are simplified teaching assumptions, not a financial forecast. Debt interest and support arrangements are illustrative. No pathway assumes that essential food, healthcare or children's education should be sacrificed.",
+ s05Kicker:"05 · The cumulative effect", s05Title:"What happens to the debt burden?",
+ s05Sub:"The graph updates as you advance. Debt includes the assumed interest on unpaid borrowing.",
+ chartNote:"The chart is deliberately about debt, not a complete measure of wellbeing. Social support, dignity, nutrition, school attendance, stress and recovery also matter.",
+ chartLabels:["Managing alone","SALT, improvised","SALT + CLCP"],
+ resultLabels:{A:"A · Managing alone",B:"B · SALT, improvised",C:"C · SALT + CLCP"},
+ rowSupport:"New support mobilised", rowBorrow:"New borrowing", rowInterest:"Debt interest this month", rowDebt:"Debt after this month",
+ s06Kicker:"06 · Your journey, replayed",
+ s06Sub:"The simulation is complete. Here is a playback of the choices, shocks and outcomes — and what they teach.",
+ debriefTitleFocus:"What the path you walked meant for this household",
+ debriefTitleMulti:"What the three paths meant for this household",
+ debriefMetaFocus:"Six months complete · focused pathway",
+ debriefMetaMulti:"Six months complete · comparison view",
+ pathFull:{A:"Pathway A · Managing alone",B:"Pathway B · SALT, without a prior CLCP plan",C:"Pathway C · SALT + CLCP preparation"},
+ pathNames:{A:"Managing alone",B:"SALT, improvised",C:"SALT + CLCP"},
+ timelineH3:"Month-by-month path you followed",
+ timelineSub:"Each shock, how the household responded, and the debt position after that month.",
+ lessonsPill:"Lessons from this path", kmPill:"Knowledge to carry forward",
+ centralLine:"Do not rush to solve the community's problem. First help the community discover what it can do.",
+ printBtn:"Print / Save this debrief", playAnother:"↺ Play another pathway",
+ facilitatorNote:"Facilitator guidance: This is a fictional, simplified learning model. Actual household budgets, wages, public entitlements, credit costs and community resources vary. SALT and CLCP do not create money or replace social protection, decent work, accessible healthcare or responsive public services. Community funds should have transparent rules, inclusive access and accountable governance.",
+ footerBrand:"🧭 SALT Facilitator Compass",
+ footerBrandSub:"CLCP & Community-Led Development",
+ footerRight:"Survive the Month · Household Budget Simulation<br>For facilitators, NGOs, SHGs and development practitioners",
+ monthWord:"Month",
+ overSix:"Over six months",
+ totalSupport:"Support mobilised", totalBorrowed:"Total borrowed", interestAccrued:"Interest accrued", debtM6:"Debt at month 6",
+ totalSupportShort:"Total support", interestPaid:"Interest paid/accrued",
+ multiIntro:"You completed the simulation <strong>comparing all three pathways</strong>. The same six months and the same shocks produced very different endings.",
+ supportLbl:"Support", borrowedLbl:"Borrowed", interestLbl:"Interest",
+},
+fr: {
+ brandSmall:"SALT • CLCP • Développement mené par la communauté",
+ brandTitle:"BOUSSOLE DU FACILITATEUR",
+ topTag:"SIMULATION DE TERRAIN · RÉSILIENCE DES MÉNAGES",
+ heroEyebrow:"Un jeu d'apprentissage expérientiel",
+ heroTitle:"Survivre le mois",
+ heroLead:"Une simulation de budget familial sur la pauvreté, les besoins concurrents et l'insécurité financière — et comment les forces de la communauté, le SALT et le CLCP peuvent changer la façon dont une famille vit une crise.",
+ heroNoteStrong:"Regardez au-delà des chiffres.",
+ heroNoteSpan:"Suivez le même ménage pendant six mois. Comparez le fait de faire face seul, la découverte du soutien communautaire grâce au SALT, et la préparation construite par le parcours SALT + CLCP.",
+ s01Kicker:"01 · Le ménage", s01Title:"La famille Kumar", s01Sub:"Un ménage rural fictif au Tamil Nadu. Tous les montants sont illustratifs.",
+ familyH3:"Quatre générations, un seul budget",
+ familyP:"Deux parents, deux enfants scolarisés et une grand-mère. Le père gagne un salaire journalier ; la mère fait de la couture à domicile.",
+ budgetH3:"Budget mensuel du ménage",
+ mIncome:"Revenus", mExpenses:"Dépenses", mSurplus:"Excédent", mSafety:"Filet de sécurité",
+ perMonth:"par mois", surplusPct:"2,8 % des revenus", mThin:"Mince", mSpare:"peu d'argent de côté",
+ expFood:"Alimentation", expRent:"Loyer", expEdu:"Éducation", expTrans:"Transport", expHealth:"Santé",
+ expUtil:"Services et essentiels", expCloth:"Vêtements et divers", expTotal:"Total des dépenses mensuelles",
+ s02Kicker:"02 · Choisir un parcours", s02Title:"Trois façons de faire face aux mêmes circonstances",
+ s02Sub:"Les événements sont les mêmes. Ce qui change, c'est la préparation du ménage, ses relations et sa capacité à mobiliser des ressources. <strong>Cliquez sur un parcours</strong> pour le suivre pendant la simulation.",
+ pathALabel:"Parcours A", pathAH3:"Faire face seul",
+ pathAP:"Aucun processus SALT ni plan CLCP préalable. La famille réagit à chaque choc, surtout en empruntant et en coupant dans les dépenses au dernier moment.",
+ pathAStatus:"⚠ Réponse réactive",
+ pathBLabel:"Parcours B", pathBH3:"SALT, sans plan CLCP préalable",
+ pathBP:"Le facilitateur aide la famille à apprécier ses forces et à trouver du soutien. La réponse est plus connectée, mais encore improvisée.",
+ pathBStatus:"◈ Forces découvertes",
+ pathCLabel:"Parcours C", pathCH3:"Préparation SALT + CLCP",
+ pathCP:"La communauté a identifié ses forces, partagé un rêve, élaboré un plan et agi avant l'urgence.",
+ pathCStatus:"✓ Résilience collective",
+ debtByM6:"Dette au mois 6", preparedness:"Préparation", prepLow:"Faible", prepEmerging:"Émergente", prepStronger:"Plus forte",
+ chooseHint:"Cliquez pour choisir ce parcours →",
+ chooseSelected:"✓ Sélectionné — recliquez pour tout comparer",
+ pathNoteNone:"Aucun parcours sélectionné — les trois s'affichent côte à côte. Choisissez-en un pour suivre son histoire, ou laissez non sélectionné pour comparer les trois.",
+ pathNoteFocus:function(n,name){return "Focalisé sur le <strong>Parcours "+n+" · "+name+"</strong>. Les résultats mensuels et le graphique de dette mettent ce parcours en avant. Recliquez pour revenir à la comparaison des trois.";},
+ s03Kicker:"03 · Lancer la simulation", s03Title:"Parcourir les six mois",
+ s03P:"Avancez un mois à la fois. Observez comment un petit excédent mensuel peut être submergé par les chocs — et comment l'action collective préalable change la réponse.",
+ resetBtn:"↺ Recommencer",
+ beginBtn:"Commencer · Mois 1 →",
+ advanceBtn:function(n){return "Passer au mois "+n+" →";},
+ completeBtn:"Simulation terminée ✓",
+ s04Kicker:"04 · L'histoire qui se déroule",
+ monthOf:function(c,t){return "Mois "+c+" sur "+t;},
+ monthHeading:function(n,name){return "Mois "+n+" · "+name;},
+ focusNotePath:function(p){return "Vous suivez le Parcours "+p+". Le même événement se produit ; la réponse dépend de la préparation et du soutien.";},
+ focusNoteStart:"Le ménage s'en sort, mais dispose de très peu de marge d'erreur.",
+ focusNoteAll:"Le même événement est vécu par les trois parcours. Leurs réponses diffèrent.",
+ modelNote:"Note du modèle : les soldes mensuels sont des hypothèses pédagogiques simplifiées, pas une prévision financière. Les intérêts de la dette et les dispositifs de soutien sont illustratifs. Aucun parcours ne suppose que l'alimentation essentielle, les soins ou l'éducation des enfants doivent être sacrifiés.",
+ s05Kicker:"05 · L'effet cumulatif", s05Title:"Que devient le fardeau de la dette ?",
+ s05Sub:"Le graphique se met à jour au fur et à mesure. La dette inclut les intérêts assumés sur les emprunts non remboursés.",
+ chartNote:"Le graphique porte volontairement sur la dette, pas sur une mesure complète du bien-être. Le soutien social, la dignité, la nutrition, la scolarité, le stress et le rétablissement comptent aussi.",
+ chartLabels:["Faire face seul","SALT, improvisé","SALT + CLCP"],
+ resultLabels:{A:"A · Faire face seul",B:"B · SALT, improvisé",C:"C · SALT + CLCP"},
+ rowSupport:"Nouveau soutien mobilisé", rowBorrow:"Nouvel emprunt", rowInterest:"Intérêts de la dette ce mois", rowDebt:"Dette après ce mois",
+ s06Kicker:"06 · Votre parcours, rejoué",
+ s06Sub:"La simulation est terminée. Voici le replay des choix, des chocs et des résultats — et ce qu'ils enseignent.",
+ debriefTitleFocus:"Ce que le parcours que vous avez suivi a signifié pour ce ménage",
+ debriefTitleMulti:"Ce que les trois parcours ont signifié pour ce ménage",
+ debriefMetaFocus:"Six mois terminés · parcours focalisé",
+ debriefMetaMulti:"Six mois terminés · vue comparative",
+ pathFull:{A:"Parcours A · Faire face seul",B:"Parcours B · SALT, sans plan CLCP préalable",C:"Parcours C · Préparation SALT + CLCP"},
+ pathNames:{A:"Faire face seul",B:"SALT, improvisé",C:"SALT + CLCP"},
+ timelineH3:"Parcours mois par mois que vous avez suivi",
+ timelineSub:"Chaque choc, la réponse du ménage, et la position de dette après ce mois.",
+ lessonsPill:"Leçons de ce parcours", kmPill:"Savoirs à emporter",
+ centralLine:"Ne vous précipitez pas pour résoudre le problème de la communauté. Aidez d'abord la communauté à découvrir ce qu'elle peut faire.",
+ printBtn:"Imprimer / Enregistrer ce bilan", playAnother:"↺ Jouer un autre parcours",
+ facilitatorNote:"Guide du facilitateur : Ceci est un modèle d'apprentissage fictif et simplifié. Les budgets réels, salaires, prestations publiques, coûts du crédit et ressources communautaires varient. Le SALT et le CLCP ne créent pas d'argent et ne remplacent pas la protection sociale, le travail décent, les soins accessibles ou des services publics réactifs. Les fonds communautaires doivent avoir des règles transparentes, un accès inclusif et une gouvernance responsable.",
+ footerBrand:"🧭 Boussole du facilitateur SALT",
+ footerBrandSub:"CLCP & Développement mené par la communauté",
+ footerRight:"Survivre le mois · Simulation de budget familial<br>Pour facilitateurs, ONG, groupes d'épargne et praticiens du développement",
+ monthWord:"Mois",
+ overSix:"Sur six mois",
+ totalSupport:"Soutien mobilisé", totalBorrowed:"Total emprunté", interestAccrued:"Intérêts accumulés", debtM6:"Dette au mois 6",
+ totalSupportShort:"Soutien total", interestPaid:"Intérêts payés/accumulés",
+ multiIntro:"Vous avez terminé la simulation en <strong>comparant les trois parcours</strong>. Les mêmes six mois et les mêmes chocs ont produit des fins très différentes.",
+ supportLbl:"Soutien", borrowedLbl:"Emprunté", interestLbl:"Intérêts",
+}
+};
+
+const MONTHS = {
+en:[
  {name:"A fragile balance",pill:"Starting position",event:"Nothing unusual — yet.",detail:"Income is ₹18,000 and essential household expenditure is ₹17,500. The family has only ₹500 left.",net:500},
  {name:"The double shock",pill:"Health + income shock",event:"The father is injured and cannot work for two weeks. The family loses ₹4,000 in wages and faces ₹4,000 in unexpected treatment costs.",detail:"Income falls to ₹14,000 and expenses rise to ₹21,500. The household faces a ₹7,500 gap.",net:-7500},
  {name:"Recovery is not automatic",pill:"Fragile recovery",event:"The father returns to work. The family resumes its usual income and spending.",detail:"The monthly surplus is only ₹500. It may be absorbed by interest, repayments or replenishing depleted savings.",net:500},
  {name:"The livelihood asset breaks",pill:"Livelihood shock",event:"The mother's sewing machine breaks. Repair and replacement costs are ₹3,000, and reduced tailoring income creates a further ₹1,500 gap.",detail:"The household faces a total ₹4,500 cash gap this month.",net:-4500},
  {name:"A seasonal interruption",pill:"Income volatility",event:"Work is irregular for a period. The household experiences a further ₹1,500 shortfall.",detail:"A small new shock arrives before the family has fully recovered from the earlier ones.",net:-1500},
  {name:"The next month begins",pill:"Looking ahead",event:"Income returns to its usual level. The family has a ₹500 operating surplus.",detail:"The question is whether the household can rebuild its buffer — or whether debt and depleted assets continue to shape its choices.",net:500}
-];
-// Balances are illustrative. Positive debt means unpaid borrowing. A = high-cost informal debt;
-// B = lower-cost SHG borrowing; C = pre-arranged reserves, solidarity and mutual support.
-const pathways = {
- A:{label:"Managing alone",rate:.05,initial:0,rows:[
+],
+fr:[
+ {name:"Un équilibre fragile",pill:"Position de départ",event:"Rien d'inhabituel — pour l'instant.",detail:"Les revenus sont de ₹18 000 et les dépenses essentielles de ₹17 500. Il ne reste que ₹500 à la famille.",net:500},
+ {name:"Le double choc",pill:"Choc santé + revenus",event:"Le père se blesse et ne peut pas travailler pendant deux semaines. La famille perd ₹4 000 de salaire et fait face à ₹4 000 de frais de traitement imprévus.",detail:"Les revenus tombent à ₹14 000 et les dépenses montent à ₹21 500. Le ménage affronte un écart de ₹7 500.",net:-7500},
+ {name:"La reprise n'est pas automatique",pill:"Reprise fragile",event:"Le père reprend le travail. La famille retrouve ses revenus et dépenses habituels.",detail:"L'excédent mensuel n'est que de ₹500. Il peut être absorbé par les intérêts, les remboursements ou la reconstitution de l'épargne.",net:500},
+ {name:"L'outil de subsistance tombe en panne",pill:"Choc de moyens d'existence",event:"La machine à coudre de la mère tombe en panne. Réparation et remplacement coûtent ₹3 000, et la baisse des revenus de couture crée un écart supplémentaire de ₹1 500.",detail:"Le ménage fait face à un écart de trésorerie total de ₹4 500 ce mois-ci.",net:-4500},
+ {name:"Une interruption saisonnière",pill:"Volatilité des revenus",event:"Le travail est irrégulier pendant une période. Le ménage subit un manque de ₹1 500 supplémentaire.",detail:"Un nouveau petit choc arrive avant que la famille se soit pleinement remise des précédents.",net:-1500},
+ {name:"Le mois suivant commence",pill:"Regard vers l'avant",event:"Les revenus reviennent à leur niveau habituel. La famille dispose d'un excédent d'exploitation de ₹500.",detail:"La question est de savoir si le ménage peut reconstituer son coussin — ou si la dette et les actifs épuisés continuent de façonner ses choix.",net:500}
+]
+};
+
+const PATHWAY_ROWS = {
+en:{
+ A:[
   {support:0,borrow:0,repay:0,detail:"The family retains its small ₹500 surplus."},
   {support:0,borrow:7500,repay:0,detail:"The ₹7,500 gap is met through high-interest informal borrowing."},
   {support:0,borrow:0,repay:500,detail:"The ₹500 surplus goes towards debt, but interest continues to accumulate."},
   {support:0,borrow:4500,repay:0,detail:"The family borrows again for the repair and lost tailoring income."},
   {support:0,borrow:1500,repay:0,detail:"Another shortfall is borrowed. The debt burden is now much larger than the original emergency."},
   {support:0,borrow:0,repay:500,detail:"The small surplus barely reduces the accumulated borrowing."}
- ]},
- B:{label:"SALT, improvised",rate:.01,initial:0,rows:[
+ ],
+ B:[
   {support:0,borrow:0,repay:0,detail:"The family has not yet made a collective plan."},
   {support:5000,borrow:2500,repay:0,detail:"SALT conversations reveal neighbour support, an SHG loan and savings. ₹5,000 is support/savings and ₹2,500 is low-cost SHG borrowing."},
   {support:0,borrow:0,repay:500,detail:"The family uses its ₹500 surplus to begin repaying the SHG loan."},
   {support:1500,borrow:3000,repay:0,detail:"A neighbour helps, but the response is improvised. The remaining ₹3,000 is borrowed for the livelihood repair."},
   {support:0,borrow:1500,repay:0,detail:"The family borrows again to manage the seasonal shortfall."},
   {support:0,borrow:0,repay:500,detail:"The ₹500 surplus is used to reduce the SHG borrowing."}
- ]},
- C:{label:"SALT + CLCP",rate:0,initial:0,rows:[
+ ],
+ C:[
   {support:0,borrow:0,repay:0,detail:"The community has already built an emergency buffer through its agreed plan."},
   {support:7500,borrow:0,repay:0,detail:"The gap is met through a ₹1,500 household emergency reserve, ₹2,000 solidarity fund, ₹1,500 community support and ₹2,500 additional tailoring/temporary income and adjustments."},
   {support:0,borrow:0,repay:0,detail:"The family resumes normal work. The community reviews what was used and plans to replenish the buffer."},
   {support:4500,borrow:0,repay:0,detail:"A repair cooperative/shared machine, resilience fund and mutual support address the livelihood shock without high-interest debt."},
   {support:1500,borrow:0,repay:0,detail:"The community's agreed buffer and mutual support absorb the temporary income interruption."},
   {support:0,borrow:0,repay:0,detail:"The family has a small operating surplus and can begin replenishing its emergency reserve."}
- ]}
+ ]
+},
+fr:{
+ A:[
+  {support:0,borrow:0,repay:0,detail:"La famille conserve son petit excédent de ₹500."},
+  {support:0,borrow:7500,repay:0,detail:"L'écart de ₹7 500 est comblé par un emprunt informel à taux élevé."},
+  {support:0,borrow:0,repay:500,detail:"Les ₹500 d'excédent vont vers la dette, mais les intérêts continuent de s'accumuler."},
+  {support:0,borrow:4500,repay:0,detail:"La famille emprunte à nouveau pour la réparation et la perte de revenus de couture."},
+  {support:0,borrow:1500,repay:0,detail:"Un autre manque est emprunté. Le fardeau de la dette est maintenant bien plus lourd que l'urgence initiale."},
+  {support:0,borrow:0,repay:500,detail:"Le petit excédent réduit à peine l'emprunt accumulé."}
+ ],
+ B:[
+  {support:0,borrow:0,repay:0,detail:"La famille n'a pas encore élaboré de plan collectif."},
+  {support:5000,borrow:2500,repay:0,detail:"Les conversations SALT révèlent le soutien des voisins, un prêt et une épargne de groupe. ₹5 000 en soutien/épargne et ₹2 500 en emprunt à faible coût."},
+  {support:0,borrow:0,repay:500,detail:"La famille utilise ses ₹500 d'excédent pour commencer à rembourser le prêt du groupe."},
+  {support:1500,borrow:3000,repay:0,detail:"Un voisin aide, mais la réponse est improvisée. Les ₹3 000 restants sont empruntés pour la réparation."},
+  {support:0,borrow:1500,repay:0,detail:"La famille emprunte encore pour gérer le manque saisonnier."},
+  {support:0,borrow:0,repay:500,detail:"Les ₹500 d'excédent servent à réduire l'emprunt du groupe."}
+ ],
+ C:[
+  {support:0,borrow:0,repay:0,detail:"La communauté a déjà constitué un coussin d'urgence grâce à son plan convenu."},
+  {support:7500,borrow:0,repay:0,detail:"L'écart est comblé par une réserve d'urgence du ménage de ₹1 500, un fonds de solidarité de ₹2 000, un soutien communautaire de ₹1 500 et ₹2 500 de revenus temporaires/ajustements."},
+  {support:0,borrow:0,repay:0,detail:"La famille reprend le travail normal. La communauté examine ce qui a été utilisé et prévoit de reconstituer le coussin."},
+  {support:4500,borrow:0,repay:0,detail:"Une coopérative de réparation/machine partagée, un fonds de résilience et le soutien mutuel traitent le choc sans dette à taux élevé."},
+  {support:1500,borrow:0,repay:0,detail:"Le coussin convenu et le soutien mutuel absorbent l'interruption temporaire de revenus."},
+  {support:0,borrow:0,repay:0,detail:"La famille a un petit excédent d'exploitation et peut commencer à reconstituer sa réserve d'urgence."}
+ ]
+}
 };
-let current=0;
-let selectedPath=null; // "A" | "B" | "C" | null (show all)
-let state={A:[],B:[],C:[]};
-const pathNames={A:"Managing alone",B:"SALT, improvised",C:"SALT + CLCP"};
-const pathFull={
- A:"Pathway A · Managing alone",
- B:"Pathway B · SALT, without a prior CLCP plan",
- C:"Pathway C · SALT + CLCP preparation"
-};
-const debriefContent={
+
+const PATH_RATES={A:.05,B:.01,C:0};
+
+const DEBRIEF = {
+en:{
  A:{
   summary:"You walked the path of <strong>reactive coping</strong>. Each shock was met with high-interest informal borrowing. By month 6 the household carries a heavy debt burden that continues to grow through interest, even when income returns to normal.",
   outcomes:[
@@ -406,216 +598,332 @@ const debriefContent={
    {title:"Governance matters",text:"Transparent rules, inclusive access and accountable management of community funds."},
    {title:"Boundary of community action",text:"SALT and CLCP mobilise local competence; they do not replace social protection, healthcare or decent work."}
   ]
- }
+ },
+ multiLessons:[
+  "<strong>Same shocks, different endings.</strong> Preparation and relationships changed the cost of the crisis more than the size of the crisis itself.",
+  "<strong>Isolation is expensive.</strong> Pathway A shows how high-interest credit turns a short gap into a long burden.",
+  "<strong>SALT opens doors.</strong> Pathway B shows that appreciating strengths and mobilising support reduces harm even without a full prior plan.",
+  "<strong>CLCP builds the buffer in advance.</strong> Pathway C shows that agreed reserves and mutual support can absorb shocks without debt.",
+  "<strong>The goal is collective competence.</strong> Not only surviving this month, but facing unpredictable circumstances with more shared strength."
+ ],
+ multiKm:[
+  {title:"From the comparison",text:"Debt, interest and support totals make the difference between pathways visible and discussable."},
+  {title:"SALT contribution",text:"Support, Appreciate, Learn, Transfer — surface capacities and relationships that deficit approaches miss."},
+  {title:"CLCP contribution",text:"Strengths → Dream → Plan → Action turns discovery into preparedness before the next shock."},
+  {title:"Knowledge to transfer",text:"Document local mechanisms that worked (funds, shared assets, solidarity rules) so other groups can adapt them."}
+ ]
+},
+fr:{
+ A:{
+  summary:"Vous avez suivi le parcours de la <strong>réponse réactive</strong>. Chaque choc a été affronté par un emprunt informel à taux élevé. Au mois 6, le ménage porte une lourde dette qui continue de croître avec les intérêts, même lorsque les revenus reviennent à la normale.",
+  outcomes:[
+   {title:"Risque de piège de la dette",text:"Des emprunts coûteux répétés ont transformé des écarts temporaires en passif durable. Les intérêts continuent de s'accumuler même les mois de reprise."},
+   {title:"Filet de sécurité mince exposé",text:"Avec seulement ₹500 d'excédent mensuel, la famille n'avait presque aucun coussin. Un seul choc de santé a suffi à forcer un crédit coûteux."},
+   {title:"Pression sur l'essentiel",text:"Bien que le modèle ne coupe pas l'alimentation ni la scolarité, dans la réalité la pression tombe souvent sur la nutrition, les soins et la présence scolaire."},
+   {title:"Réponse isolée",text:"Aucun soutien de voisin, solidarité de groupe ou fonds communautaire convenu n'a été mobilisé. Le ménage a absorbé chaque choc seul."}
+  ],
+  lessons:[
+   "<strong>La vulnérabilité était structurelle, pas seulement le choc.</strong> Un minuscule excédent et aucune disposition collective ont fait que la première urgence a dicté les cinq mois suivants.",
+   "<strong>Le crédit informel est une résilience coûteuse.</strong> Il comble l'écart aujourd'hui mais réduit les choix de demain.",
+   "<strong>La reprise n'est pas automatique.</strong> Reprendre le travail n'efface pas les intérêts ni ne restaure les actifs épuisés.",
+   "<strong>Quand on fait face seul, les pièges de pauvreté se forment plus vite.</strong> Dette, soins retardés et perte d'actifs se renforcent mutuellement."
+  ],
+  km:[
+   {title:"Quoi observer",text:"Repérer les ménages qui n'ont presque aucun coussin et dépendent du crédit coûteux quand les chocs frappent."},
+   {title:"Ce que le SALT peut ouvrir",text:"Des conversations qui font émerger l'aide des voisins, les options de groupes d'épargne et les compétences cachées avant la prochaine crise."},
+   {title:"Ce que le CLCP peut construire",text:"Un fonds d'urgence, des règles de solidarité claires et des actifs partagés pour que la réponse soit planifiée, non improvisée."},
+   {title:"Ce qui relève encore des systèmes",text:"Soins accessibles, travail décent et protection sociale — l'action communautaire ne remplace pas la responsabilité publique."}
+  ]
+ },
+ B:{
+  summary:"Vous avez suivi le parcours des <strong>forces découvertes grâce au SALT</strong>. Le soutien des voisins et l'emprunt à moindre coût auprès du groupe ont réduit le besoin de crédit prédateur. La dette est apparue, mais plus petite, moins chère et plus gérable qu'en faisant face seul.",
+  outcomes:[
+   {title:"Le soutien est devenu visible",text:"Les conversations SALT ont mobilisé l'aide des voisins et l'épargne/prêts de groupe absents du Parcours A."},
+   {title:"Crédit à moindre coût",text:"L'emprunt auprès du groupe portait bien moins d'intérêts que les prêteurs informels, donc la dette a grandi plus lentement."},
+   {title:"Encore en partie improvisé",text:"Sans plan communautaire préalable, chaque choc exigeait une nouvelle négociation. Certains écarts ont encore nécessité un emprunt."},
+   {title:"De la place pour se remettre",text:"Une dette plus petite et des relations communautaires laissent plus d'espace pour reconstruire que des prêts informels à taux élevé."}
+  ],
+  lessons:[
+   "<strong>Le SALT change ce qui est disponible en crise.</strong> Apprécier les forces et les relations débloque des ressources que les approches centrées sur les déficits manquent.",
+   "<strong>Les réponses connectées réduisent les dommages.</strong> Le soutien et un crédit plus équitable protègent la dignité et limitent le piège de la dette.",
+   "<strong>L'improvisation a des limites.</strong> Trouver de l'aide après un choc vaut mieux que l'isolement, mais c'est plus lent et moins fiable que la préparation.",
+   "<strong>Le transfert d'apprentissages compte.</strong> Ce qu'un ménage découvre par le SALT peut se propager si le facilitateur aide les autres à en tirer des leçons."
+  ],
+  km:[
+   {title:"Le SALT en pratique",text:"Soutenir · Apprécier · Apprendre · Transférer — créer l'espace, remarquer les capacités, explorer ce qui marche, partager entre ménages."},
+   {title:"Gains immédiats",text:"Solidarité de voisinage, prêts de groupe et épargne locale réduisent la dépendance au crédit informel à taux élevé."},
+   {title:"Prochaine étape pour la communauté",text:"Passer du soutien ponctuel à des mécanismes convenus : règles de fonds d'urgence, cartes d'actifs, revue régulière."},
+   {title:"Posture du facilitateur",text:"Ne pas prescrire de solutions. Aider les gens à voir et mobiliser ce qu'ils ont déjà, puis transférer l'apprentissage."}
+  ]
+ },
+ C:{
+  summary:"Vous avez suivi le parcours de la <strong>préparation collective</strong>. Avant tout choc, la communauté avait identifié ses forces, partagé un rêve, élaboré un plan et agi. Réserves d'urgence, fonds de solidarité et soutien mutuel ont absorbé les écarts — sans dette à taux élevé.",
+  outcomes:[
+   {title:"Zéro dette à taux élevé",text:"Les écarts ont été comblés par la réserve du ménage, le fonds de solidarité, le soutien communautaire et des ajustements de revenus — pas par l'emprunt informel."},
+   {title:"La préparation a payé",text:"Le plan existait avant la crise. La réponse a été organisée, transparente et plus rapide qu'une aide improvisée."},
+   {title:"Le coussin peut être reconstitué",text:"Sans fardeau d'intérêts, la famille et la communauté peuvent reconstruire la réserve d'urgence avec le petit excédent mensuel."},
+   {title:"Dignité et choix",text:"Éviter la dette et la vente d'actifs protège les options futures du ménage et réduit le stress à long terme."}
+  ],
+  lessons:[
+   "<strong>La préparation multiplie la valeur des forces.</strong> Le SALT fait émerger les capacités ; le CLCP les transforme en plans et actions partagés avant l'urgence.",
+   "<strong>Les mécanismes collectifs battent l'improvisation individuelle.</strong> Fonds convenus, actifs partagés et soutien mutuel absorbent les chocs plus équitablement et plus fiablement.",
+   "<strong>Pas de dette, c'est une trajectoire différente.</strong> Les mêmes chocs laissent le ménage capable de se remettre au lieu d'être piégé par les intérêts.",
+   "<strong>La compétence collective est le but.</strong> Il ne s'agit pas seulement de survivre le mois présent, mais d'affronter l'imprévisible avec plus de force partagée."
+  ],
+  km:[
+   {title:"Séquence CLCP",text:"Nos forces → Notre rêve → Notre plan → Action. Construire le mécanisme avant que la crise n'arrive."},
+   {title:"Dispositifs concrets",text:"Règles d'épargne d'urgence, soutien de solidarité, cartes de compétences/actifs, outils ou transport partagés, revue régulière."},
+   {title:"La gouvernance compte",text:"Règles transparentes, accès inclusif et gestion responsable des fonds communautaires."},
+   {title:"Limite de l'action communautaire",text:"Le SALT et le CLCP mobilisent la compétence locale ; ils ne remplacent pas la protection sociale, les soins ou le travail décent."}
+  ]
+ },
+ multiLessons:[
+  "<strong>Mêmes chocs, fins différentes.</strong> La préparation et les relations ont changé le coût de la crise plus que la taille de la crise elle-même.",
+  "<strong>L'isolement est coûteux.</strong> Le Parcours A montre comment le crédit à taux élevé transforme un écart court en fardeau long.",
+  "<strong>Le SALT ouvre des portes.</strong> Le Parcours B montre qu'apprécier les forces et mobiliser le soutien réduit les dommages même sans plan préalable complet.",
+  "<strong>Le CLCP construit le coussin à l'avance.</strong> Le Parcours C montre que réserves convenues et soutien mutuel peuvent absorber les chocs sans dette.",
+  "<strong>Le but est la compétence collective.</strong> Non seulement survivre ce mois-ci, mais affronter l'imprévisible avec plus de force partagée."
+ ],
+ multiKm:[
+  {title:"De la comparaison",text:"Les totaux de dette, d'intérêts et de soutien rendent la différence entre parcours visible et discutable."},
+  {title:"Contribution du SALT",text:"Soutenir, Apprécier, Apprendre, Transférer — faire émerger les capacités et relations que les approches par déficits manquent."},
+  {title:"Contribution du CLCP",text:"Forces → Rêve → Plan → Action transforme la découverte en préparation avant le prochain choc."},
+  {title:"Savoir à transférer",text:"Documenter les mécanismes locaux qui ont fonctionné (fonds, actifs partagés, règles de solidarité) pour que d'autres groupes puissent les adapter."}
+ ]
+}
 };
-function money(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+
+let lang = localStorage.getItem("stm_lang") || "en";
+let current = 0;
+let selectedPath = null;
+let state = {A:[],B:[],C:[]};
+
+function t(){ return I18N[lang]; }
+function months(){ return MONTHS[lang]; }
+function pathwayRows(){ return PATHWAY_ROWS[lang]; }
+function debrief(){ return DEBRIEF[lang]; }
+
+function money(n){
+ return "₹"+Math.round(n).toLocaleString(lang==="fr"?"fr-FR":"en-IN");
+}
+
+function applyStaticI18n(){
+ const dict = t();
+ document.documentElement.lang = lang;
+ document.title = dict.heroTitle + " | SALT & CLCP";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key = el.getAttribute("data-i18n");
+  const val = dict[key];
+  if(typeof val === "string") el.innerHTML = val;
+ });
+ document.querySelectorAll("[data-i18n-html]").forEach(el=>{
+  const key = el.getAttribute("data-i18n-html");
+  if(dict[key]) el.innerHTML = dict[key];
+ });
+ document.querySelectorAll(".lang-tab").forEach(btn=>{
+  const on = btn.getAttribute("data-lang")===lang;
+  btn.classList.toggle("active", on);
+  btn.setAttribute("aria-selected", on?"true":"false");
+ });
+}
+
 function compute(){
  state={A:[],B:[],C:[]};
- Object.keys(pathways).forEach(key=>{
-  let debt=pathways[key].initial;
-  for(let i=0;i<months.length;i++){
-   const row=pathways[key].rows[i];
-   const interest=debt*pathways[key].rate;
+ const rows = pathwayRows();
+ ["A","B","C"].forEach(key=>{
+  let debt=0;
+  for(let i=0;i<months().length;i++){
+   const row=rows[key][i];
+   const interest=debt*PATH_RATES[key];
    debt=Math.max(0,debt+interest+row.borrow-row.repay);
    state[key].push({debt,interest,...row});
   }
  });
 }
-function pathKeys(){
- return selectedPath ? [selectedPath] : ["A","B","C"];
-}
+
+function pathKeys(){ return selectedPath ? [selectedPath] : ["A","B","C"]; }
+
 function updatePathChoiceUI(){
+ const dict=t();
  document.querySelectorAll(".path-card").forEach(card=>{
   const key=card.getAttribute("data-path");
   const isSel=selectedPath===key;
   card.classList.toggle("selected",isSel);
   card.setAttribute("aria-checked",isSel?"true":"false");
   const hint=card.querySelector(".choose-hint");
-  if(hint) hint.textContent=isSel?"✓ Selected — click again to compare all":"Click to choose this pathway →";
+  if(hint) hint.textContent=isSel?dict.chooseSelected:dict.chooseHint;
  });
  const note=document.getElementById("pathChoiceNote");
  if(note){
-  if(!selectedPath) note.textContent="No pathway selected yet — all three are shown side by side. Choose one to focus its story, or leave unselected to compare all three.";
-  else {
-   note.innerHTML="Focused on <strong>Pathway "+selectedPath+" · "+pathNames[selectedPath]+"</strong>. Month results and the debt chart now emphasise this pathway. Click it again to return to comparing all three.";
-  }
+  if(!selectedPath) note.textContent=dict.pathNoteNone;
+  else note.innerHTML=dict.pathNoteFocus(selectedPath, dict.pathNames[selectedPath]);
  }
 }
+
 function selectPath(key){
  if(selectedPath===key) selectedPath=null;
  else selectedPath=key;
  updatePathChoiceUI();
  update();
 }
+
 function totalsFor(key){
  const rows=state[key];
  let support=0,borrow=0,interest=0;
  rows.forEach(r=>{support+=r.support;borrow+=r.borrow;interest+=r.interest;});
  return {support,borrow,interest,finalDebt:rows[rows.length-1].debt};
 }
+
 function renderDebrief(){
  const sec=document.getElementById("debriefSection");
- if(current<5){
-  sec.classList.add("hidden");
-  return;
- }
+ if(current<5){ sec.classList.add("hidden"); return; }
  sec.classList.remove("hidden");
- const focus=selectedPath || "A"; // if comparing all, still pick a primary story — prefer selected, else show comparison note with A as base narrative + comparison cards
+ const dict=t();
+ const deb=debrief();
  const multi=!selectedPath;
- const primary=selectedPath || null;
+ const focus=selectedPath||"A";
 
- document.getElementById("debriefPathPill").textContent=multi?"All pathways compared":pathFull[focus];
- document.getElementById("debriefPathMeta").textContent=multi?"Six months complete · comparison view":"Six months complete · focused pathway";
- document.getElementById("debriefTitle").textContent=multi
-  ?"What the three paths meant for this household"
-  :"What the path you walked meant for this household";
+ document.getElementById("debriefPathPill").textContent=multi?(lang==="fr"?"Tous les parcours comparés":"All pathways compared"):dict.pathFull[focus];
+ document.getElementById("debriefPathMeta").textContent=multi?dict.debriefMetaMulti:dict.debriefMetaFocus;
+ document.getElementById("debriefTitle").textContent=multi?dict.debriefTitleMulti:dict.debriefTitleFocus;
 
- // Summary
  const sumEl=document.getElementById("debriefSummary");
  if(multi){
   const tA=totalsFor("A"),tB=totalsFor("B"),tC=totalsFor("C");
-  sumEl.innerHTML=`<p style="margin:0 0 10px;font-size:14px">You completed the simulation <strong>comparing all three pathways</strong>. The same six months and the same shocks produced very different endings.</p>
+  sumEl.innerHTML=`<p style="margin:0 0 10px;font-size:14px">${dict.multiIntro}</p>
    <div class="results">
-    <div class="result"><h4>A · Managing alone</h4>
-     <div class="result-row"><span>Total support</span><b>${money(tA.support)}</b></div>
-     <div class="result-row"><span>Total borrowed</span><b>${money(tA.borrow)}</b></div>
-     <div class="result-row"><span>Interest paid/accrued</span><b>${money(tA.interest)}</b></div>
-     <div class="result-row"><span>Debt at month 6</span><b style="color:var(--coral)">${money(tA.finalDebt)}</b></div></div>
-    <div class="result"><h4>B · SALT, improvised</h4>
-     <div class="result-row"><span>Total support</span><b>${money(tB.support)}</b></div>
-     <div class="result-row"><span>Total borrowed</span><b>${money(tB.borrow)}</b></div>
-     <div class="result-row"><span>Interest paid/accrued</span><b>${money(tB.interest)}</b></div>
-     <div class="result-row"><span>Debt at month 6</span><b style="color:${tB.finalDebt>0?'var(--coral)':'var(--leaf)'}">${money(tB.finalDebt)}</b></div></div>
-    <div class="result"><h4>C · SALT + CLCP</h4>
-     <div class="result-row"><span>Total support</span><b>${money(tC.support)}</b></div>
-     <div class="result-row"><span>Total borrowed</span><b>${money(tC.borrow)}</b></div>
-     <div class="result-row"><span>Interest paid/accrued</span><b>${money(tC.interest)}</b></div>
-     <div class="result-row"><span>Debt at month 6</span><b style="color:var(--leaf)">${money(tC.finalDebt)}</b></div></div>
+    <div class="result"><h4>${dict.resultLabels.A}</h4>
+     <div class="result-row"><span>${dict.totalSupportShort}</span><b>${money(tA.support)}</b></div>
+     <div class="result-row"><span>${dict.totalBorrowed}</span><b>${money(tA.borrow)}</b></div>
+     <div class="result-row"><span>${dict.interestPaid}</span><b>${money(tA.interest)}</b></div>
+     <div class="result-row"><span>${dict.debtM6}</span><b style="color:var(--coral)">${money(tA.finalDebt)}</b></div></div>
+    <div class="result"><h4>${dict.resultLabels.B}</h4>
+     <div class="result-row"><span>${dict.totalSupportShort}</span><b>${money(tB.support)}</b></div>
+     <div class="result-row"><span>${dict.totalBorrowed}</span><b>${money(tB.borrow)}</b></div>
+     <div class="result-row"><span>${dict.interestPaid}</span><b>${money(tB.interest)}</b></div>
+     <div class="result-row"><span>${dict.debtM6}</span><b style="color:${tB.finalDebt>0?'var(--coral)':'var(--leaf)'}">${money(tB.finalDebt)}</b></div></div>
+    <div class="result"><h4>${dict.resultLabels.C}</h4>
+     <div class="result-row"><span>${dict.totalSupportShort}</span><b>${money(tC.support)}</b></div>
+     <div class="result-row"><span>${dict.totalBorrowed}</span><b>${money(tC.borrow)}</b></div>
+     <div class="result-row"><span>${dict.interestPaid}</span><b>${money(tC.interest)}</b></div>
+     <div class="result-row"><span>${dict.debtM6}</span><b style="color:var(--leaf)">${money(tC.finalDebt)}</b></div></div>
    </div>`;
  } else {
-  const t=totalsFor(focus);
-  const d=debriefContent[focus];
+  const tot=totalsFor(focus);
+  const d=deb[focus];
   sumEl.innerHTML=`<p style="margin:0 0 12px;font-size:14px">${d.summary}</p>
    <div class="results">
-    <div class="result"><h4>Over six months</h4>
-     <div class="result-row"><span>Support mobilised</span><b>${money(t.support)}</b></div>
-     <div class="result-row"><span>Total borrowed</span><b>${money(t.borrow)}</b></div>
-     <div class="result-row"><span>Interest accrued</span><b>${money(t.interest)}</b></div>
-     <div class="result-row"><span>Debt at month 6</span><b style="color:${t.finalDebt>0?'var(--coral)':'var(--leaf)'}">${money(t.finalDebt)}</b></div></div>
+    <div class="result"><h4>${dict.overSix}</h4>
+     <div class="result-row"><span>${dict.totalSupport}</span><b>${money(tot.support)}</b></div>
+     <div class="result-row"><span>${dict.totalBorrowed}</span><b>${money(tot.borrow)}</b></div>
+     <div class="result-row"><span>${dict.interestAccrued}</span><b>${money(tot.interest)}</b></div>
+     <div class="result-row"><span>${dict.debtM6}</span><b style="color:${tot.finalDebt>0?'var(--coral)':'var(--leaf)'}">${money(tot.finalDebt)}</b></div></div>
    </div>`;
  }
 
- // Timeline
  const tl=document.getElementById("debriefTimeline");
- const keysForTimeline=multi?["A","B","C"]:[focus];
+ const mlist=months();
  if(multi){
-  tl.innerHTML=months.map((m,i)=>{
-   const cells=keysForTimeline.map(k=>{
+  tl.innerHTML=mlist.map((m,i)=>{
+   const cells=["A","B","C"].map(k=>{
     const r=state[k][i];
-    return `<span style="display:inline-block;margin-right:10px"><b>${k}</b> debt ${money(r.debt)}</span>`;
+    return `<span style="display:inline-block;margin-right:10px"><b>${k}</b> ${money(r.debt)}</span>`;
    }).join("");
-   return `<div class="timeline-row"><div class="timeline-month">Month ${i+1}</div><div class="timeline-body"><b>${m.pill}</b><span>${m.event}</span><div style="margin-top:6px">${cells}</div></div><div class="timeline-debt"></div></div>`;
+   return `<div class="timeline-row"><div class="timeline-month">${dict.monthWord} ${i+1}</div><div class="timeline-body"><b>${m.pill}</b><span>${m.event}</span><div style="margin-top:6px">${cells}</div></div><div class="timeline-debt"></div></div>`;
   }).join("");
  } else {
-  tl.innerHTML=months.map((m,i)=>{
+  tl.innerHTML=mlist.map((m,i)=>{
    const r=state[focus][i];
    return `<div class="timeline-row">
-    <div class="timeline-month">Month ${i+1}</div>
+    <div class="timeline-month">${dict.monthWord} ${i+1}</div>
     <div class="timeline-body"><b>${m.pill}</b><span>${m.event}</span>
-     <div style="margin-top:6px;font-size:12px;color:var(--muted)">Support ${money(r.support)} · Borrowed ${money(r.borrow)} · Interest ${money(r.interest)} · ${r.detail}</div>
+     <div style="margin-top:6px;font-size:12px;color:var(--muted)">${dict.supportLbl} ${money(r.support)} · ${dict.borrowedLbl} ${money(r.borrow)} · ${dict.interestLbl} ${money(r.interest)} · ${r.detail}</div>
     </div>
     <div class="timeline-debt" style="color:${r.debt>0?'var(--coral)':'var(--leaf)'}">${money(r.debt)}</div>
    </div>`;
   }).join("");
  }
 
- // Outcomes
  const outEl=document.getElementById("debriefOutcomes");
  if(multi){
   outEl.innerHTML=`
-   <div class="outcome-card"><h4>Pathway A outcome</h4><p>${debriefContent.A.summary}</p></div>
-   <div class="outcome-card"><h4>Pathway B outcome</h4><p>${debriefContent.B.summary}</p></div>
-   <div class="outcome-card"><h4>Pathway C outcome</h4><p>${debriefContent.C.summary}</p></div>`;
+   <div class="outcome-card"><h4>${dict.pathFull.A}</h4><p>${deb.A.summary}</p></div>
+   <div class="outcome-card"><h4>${dict.pathFull.B}</h4><p>${deb.B.summary}</p></div>
+   <div class="outcome-card"><h4>${dict.pathFull.C}</h4><p>${deb.C.summary}</p></div>`;
  } else {
-  outEl.innerHTML=debriefContent[focus].outcomes.map(o=>
+  outEl.innerHTML=deb[focus].outcomes.map(o=>
    `<div class="outcome-card"><h4>${o.title}</h4><p>${o.text}</p></div>`
   ).join("");
  }
 
- // Lessons
  const lesEl=document.getElementById("debriefLessons");
  if(multi){
-  lesEl.innerHTML=`
-   <div class="lesson-item"><strong>Same shocks, different endings.</strong> Preparation and relationships changed the cost of the crisis more than the size of the crisis itself.</div>
-   <div class="lesson-item"><strong>Isolation is expensive.</strong> Pathway A shows how high-interest credit turns a short gap into a long burden.</div>
-   <div class="lesson-item"><strong>SALT opens doors.</strong> Pathway B shows that appreciating strengths and mobilising support reduces harm even without a full prior plan.</div>
-   <div class="lesson-item"><strong>CLCP builds the buffer in advance.</strong> Pathway C shows that agreed reserves and mutual support can absorb shocks without debt.</div>
-   <div class="lesson-item"><strong>The goal is collective competence.</strong> Not only surviving this month, but facing unpredictable circumstances with more shared strength.</div>`;
+  lesEl.innerHTML=deb.multiLessons.map(l=>`<div class="lesson-item">${l}</div>`).join("");
  } else {
-  lesEl.innerHTML=debriefContent[focus].lessons.map(l=>
-   `<div class="lesson-item">${l}</div>`
-  ).join("");
+  lesEl.innerHTML=deb[focus].lessons.map(l=>`<div class="lesson-item">${l}</div>`).join("");
  }
 
- // KM
  const kmEl=document.getElementById("debriefKM");
- const kmSource=multi?{
-  items:[
-   {title:"From the comparison",text:"Debt, interest and support totals make the difference between pathways visible and discussable."},
-   {title:"SALT contribution",text:"Support, Appreciate, Learn, Transfer — surface capacities and relationships that deficit approaches miss."},
-   {title:"CLCP contribution",text:"Strengths → Dream → Plan → Action turns discovery into preparedness before the next shock."},
-   {title:"Knowledge to transfer",text:"Document local mechanisms that worked (funds, shared assets, solidarity rules) so other groups can adapt them."}
-  ]
- }:{items:debriefContent[focus].km};
- kmEl.innerHTML=`<div class="km-grid">${kmSource.items.map(k=>
+ const kmItems=multi?deb.multiKm:deb[focus].km;
+ kmEl.innerHTML=`<div class="km-grid">${kmItems.map(k=>
   `<div class="km-box"><b>${k.title}</b><span>${k.text}</span></div>`
  ).join("")}</div>`;
 
- // Scroll into view once when unlocked
  if(!sec.dataset.shown){
   sec.dataset.shown="1";
   setTimeout(()=>sec.scrollIntoView({behavior:"smooth",block:"start"}),200);
  }
 }
+
 function update(){
- const m=months[current];
- document.getElementById("monthHeading").textContent=`Month ${current+1} · ${m.name}`;
+ const dict=t();
+ const m=months()[current];
+ document.getElementById("monthHeading").textContent=dict.monthHeading(current+1,m.name);
  const focusNote=selectedPath
-  ? "You are following Pathway "+selectedPath+". The same event occurs; the response depends on preparation and support."
-  : (current===0?"The household is managing, but has very little room for error.":"The same event is experienced by all three pathways. Their responses differ.");
+  ? dict.focusNotePath(selectedPath)
+  : (current===0?dict.focusNoteStart:dict.focusNoteAll);
  document.getElementById("monthSub").textContent=focusNote;
  document.getElementById("monthPill").textContent=m.pill;
- document.getElementById("monthCounter").textContent=`Month ${current+1} of 6`;
+ document.getElementById("monthCounter").textContent=dict.monthOf(current+1,6);
  document.getElementById("eventBox").innerHTML=`<b>${m.event}</b><span>${m.detail}</span>`;
- const labels={A:"A · Managing alone",B:"B · SALT, improvised",C:"C · SALT + CLCP"};
+ const labels=dict.resultLabels;
  const keys=pathKeys();
  document.getElementById("monthResults").innerHTML=keys.map(k=>{
   const r=state[k][current];
   const highlight=selectedPath===k?' style="border-color:var(--teal);background:#f4faf7"':'';
   return `<div class="result"${highlight}><h4>${labels[k]}</h4>
-   <div class="result-row"><span>New support mobilised</span><b>${money(r.support)}</b></div>
-   <div class="result-row"><span>New borrowing</span><b>${money(r.borrow)}</b></div>
-   <div class="result-row"><span>Debt interest this month</span><b>${money(r.interest)}</b></div>
-   <div class="result-row"><span>Debt after this month</span><b style="color:${r.debt>0?'var(--coral)':'var(--leaf)'}">${money(r.debt)}</b></div>
+   <div class="result-row"><span>${dict.rowSupport}</span><b>${money(r.support)}</b></div>
+   <div class="result-row"><span>${dict.rowBorrow}</span><b>${money(r.borrow)}</b></div>
+   <div class="result-row"><span>${dict.rowInterest}</span><b>${money(r.interest)}</b></div>
+   <div class="result-row"><span>${dict.rowDebt}</span><b style="color:${r.debt>0?'var(--coral)':'var(--leaf)'}">${money(r.debt)}</b></div>
    <div class="note">${r.detail}</div></div>`;
  }).join("");
  ["A","B","C"].forEach(k=>document.getElementById("debt"+k).textContent=money(state[k][current].debt));
  const max=Math.max(1,...["A","B","C"].map(k=>state[k][current].debt));
- const chart=document.getElementById("debtChart");
- chart.innerHTML=["A","B","C"].map((k,i)=>{
+ document.getElementById("debtChart").innerHTML=["A","B","C"].map((k,i)=>{
   const val=state[k][current].debt;
   const cls=k.toLowerCase();
-  const label=["Managing alone","SALT, improvised","SALT + CLCP"][i];
+  const label=dict.chartLabels[i];
   const dim=selectedPath && selectedPath!==k?' style="opacity:.38"':'';
   return `<div class="chart-row"${dim}><b>${label}</b><div class="track"><div class="fill ${cls}" style="width:${Math.max(val===0?0:2,val/max*100)}%"></div></div><div class="chart-value">${money(val)}</div></div>`;
  }).join("");
  document.querySelectorAll(".month-dot").forEach((el,i)=>{el.className="month-dot"+(i<current?" done":i===current?" current":"")});
  const btn=document.getElementById("nextBtn");
- btn.textContent=current===5?"Simulation complete ✓":(current===0?"Begin · Month 1 →":"Advance to month "+(current+2)+" →");
+ btn.textContent=current===5?dict.completeBtn:(current===0?dict.beginBtn:dict.advanceBtn(current+2));
  btn.disabled=current===5;
  btn.style.opacity=current===5?".55":"1";
  renderDebrief();
 }
+
+function setLang(next){
+ lang=next;
+ localStorage.setItem("stm_lang",lang);
+ applyStaticI18n();
+ compute();
+ updatePathChoiceUI();
+ update();
+}
+
 function reset(){
  current=0;
  selectedPath=null;
@@ -627,7 +935,8 @@ function reset(){
  update();
  document.getElementById("nextBtn").disabled=false;
 }
-document.getElementById("nextBtn").addEventListener("click",()=>{if(current<5){current++;update()}});
+
+document.getElementById("nextBtn").addEventListener("click",()=>{if(current<5){current++;update();}});
 document.getElementById("resetBtn").addEventListener("click",reset);
 document.getElementById("resetBtn2").addEventListener("click",reset);
 document.getElementById("printBtn").addEventListener("click",()=>window.print());
@@ -637,6 +946,11 @@ document.querySelectorAll(".path-card").forEach(card=>{
   if(e.key==="Enter"||e.key===" "){e.preventDefault();selectPath(card.getAttribute("data-path"));}
  });
 });
+document.querySelectorAll(".lang-tab").forEach(btn=>{
+ btn.addEventListener("click",()=>setLang(btn.getAttribute("data-lang")));
+});
+
+applyStaticI18n();
 compute();
 updatePathChoiceUI();
 update();
