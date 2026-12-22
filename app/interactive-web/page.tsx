@@ -107,6 +107,7 @@ const interactiveWebPages = [
   { title: "Arabic Idafah I", category: "Arabic Grammar", description: "interactive dropdown challenge in Arabic possessive construct", url: "/web/arabic-idafah-i.html" },
   { title: "Arabic Idafah II", category: "Arabic Grammar", description: "Drag-and-drop puzzle that trains you to instantly flip possession and owner", url: "/web/arabic-idafah-ii.html" },
   { title: "Arabic Idafah III", category: "Arabic Grammar", description: "Case Ending, Fill in the Blank Selector that teaches everyday phrases", url: "/web/arabic-idafah-iii.html" },
+  { title: "Arabic Irab", category: "Arabic Grammar", description: "Case Ending, Choose from the three case endings for 50 sentences", url: "/web/irab.html" }, 
   { title: "Arabic Pronouns", category: "Language Tool", description: "Interactive pronoun-learning exercise by clicking the right card.", url: "/web/arabic-pronouns.html" },
   { title: "Arabic Quiz", category: "Language Tool", description: "Interactive linguistic quiz engine for Arabic language learners.", url: "/web/arabic-quiz.html" },
   { title: "Arabic Wordfind", category: "Language Tool", description: "Find Quranic Arabic words in a grid by tapping or dragging.", url: "/web/arabic-wordfind.html" },
