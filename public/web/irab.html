@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic Cases · I'rab Game · Full Sentence</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f7f9fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1.5rem;
+        }
+        .game-container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08), 0 6px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem 1.8rem;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            color: #2d3748;
+            background: #edf2f7;
+            padding: 0.9rem 1.5rem;
+            border-radius: 60px;
+        }
+        .score, .streak {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.2rem;
+        }
+        .score span, .streak span {
+            background: #2b6cb0;
+            color: white;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            min-width: 3rem;
+            text-align: center;
+        }
+        .streak span {
+            background: #c05621;
+        }
+        .english-prompt {
+            background: #f0f4fa;
+            padding: 1.4rem 1.8rem;
+            border-radius: 1.8rem;
+            font-size: 1.5rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+            text-align: center;
+            word-break: break-word;
+        }
+        .highlight {
+            background: #fde68a;
+            padding: 0.1rem 0.4rem;
+            border-radius: 10px;
+            font-weight: 700;
+            color: #92400e;
+        }
+        .arabic-display {
+            font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            direction: rtl;
+            margin: 0.8rem 0 1rem;
+            line-height: 1.5;
+            color: #0b2b4a;
+            background: #ffffff;
+            padding: 0.5rem 0.2rem;
+            border-radius: 30px;
+            letter-spacing: 0.02em;
+            word-break: break-word;
+            font-weight: 500;
+            min-height: 6rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .arabic-transliteration {
+            font-size: 1.2rem;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            color: #475569;
+            margin-top: -0.5rem;
+            margin-bottom: 1.2rem;
+            direction: ltr;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        .options-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.8rem 0 1.2rem;
+            flex-wrap: wrap;
+        }
+        .option-btn {
+            flex: 1 1 0;
+            min-width: 130px;
+            background: #ffffff;
+            border: 3px solid #cbd5e0;
+            border-radius: 50px;
+            padding: 1.2rem 0.5rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+            font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            direction: rtl;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #cbd5e0;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #cbd5e0;
+        }
+        .option-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            box-shadow: 0 3px 0 #e2e8f0;
+            transform: translateY(3px);
+        }
+        .option-btn.correct {
+            border-color: #2f855a;
+            background: #f0fff4;
+            box-shadow: 0 6px 0 #9ae6b4;
+            color: #22543d;
+        }
+        .option-btn.wrong {
+            border-color: #c53030;
+            background: #fff5f5;
+            box-shadow: 0 6px 0 #feb2b2;
+            color: #742a2a;
+            animation: shake 0.3s ease;
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+            100% { transform: translateX(0); }
+        }
+        .feedback-area {
+            min-height: 110px;
+            margin: 1.5rem 0 1rem;
+            background: #f8fafc;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            font-size: 1.1rem;
+            color: #1e293b;
+            border-left: 6px solid #cbd5e0;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .feedback-area.correct-fb {
+            border-left-color: #2f855a;
+            background: #f0fff4;
+        }
+        .feedback-area.wrong-fb {
+            border-left-color: #c53030;
+            background: #fff5f5;
+        }
+        .explanation-text {
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        .full-sentence-arabic {
+            font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+            font-size: 1.8rem;
+            direction: rtl;
+            color: #0b2b4a;
+            margin-top: 0.4rem;
+            padding: 0.4rem 0.6rem;
+            background: #e6f0fa;
+            border-radius: 16px;
+            display: inline-block;
+            align-self: flex-start;
+        }
+        .full-sentence-translit {
+            font-size: 1rem;
+            color: #475569;
+            font-style: italic;
+            margin-top: 0.2rem;
+        }
+        .next-btn {
+            background: #1e293b;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            width: 100%;
+            letter-spacing: 0.3px;
+            border: 2px solid #0f172a;
+        }
+        .next-btn:hover {
+            background: #0f172a;
+            transform: scale(1.01);
+        }
+        .next-btn:active {
+            transform: scale(0.98);
+        }
+        .key-hint {
+            text-align: center;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+        .key-hint kbd {
+            background: #e2e8f0;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin: 0 0.2rem;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .next-wrapper {
+            margin-top: 0.5rem;
+        }
+        .sentence-toggle {
+            font-size: 0.95rem;
+            color: #2b6cb0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 0.3rem;
+            align-self: flex-start;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="stats-bar">
+            <div class="score">🎯 Score <span id="scoreDisplay">0</span></div>
+            <div class="streak">🔥 Streak <span id="streakDisplay">0</span></div>
+        </div>
+
+        <div class="english-prompt" id="englishPrompt">
+            The <span class="highlight">teacher</span> arrived.
+        </div>
+
+        <div class="arabic-display" id="arabicDisplay">المعلّم</div>
+        <div class="arabic-transliteration" id="arabicTranslit"></div>
+
+        <div class="options-grid" id="optionsContainer">
+            <button class="option-btn" data-value="u">-u</button>
+            <button class="option-btn" data-value="a">-a</button>
+            <button class="option-btn" data-value="i">-i</button>
+        </div>
+
+        <div class="feedback-area" id="feedbackArea">
+            <div id="feedbackMessage" class="explanation-text">Click an ending above to test your knowledge.</div>
+            <div id="fullSentenceContainer" class="hidden">
+                <div class="full-sentence-arabic" id="fullSentenceArabic"></div>
+                <div class="full-sentence-translit" id="fullSentenceTranslit"></div>
+            </div>
+            <div id="nextButtonContainer" class="next-wrapper hidden">
+                <button class="next-btn" id="nextButton">➡️ Next Question <kbd>Enter</kbd></button>
+            </div>
+        </div>
+        <div class="key-hint">
+            <kbd>1</kbd> / <kbd>U</kbd> → -u &nbsp;|&nbsp; <kbd>2</kbd> / <kbd>A</kbd> → -a &nbsp;|&nbsp; <kbd>3</kbd> / <kbd>I</kbd> → -i &nbsp;|&nbsp; <kbd>Enter</kbd> → Next
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- QUESTION BANK (25 sentences with full Arabic + transliteration) ----------
+            const questions = [
+                // 1
+                { english: "The <span class='highlight'>teacher</span> arrived.", 
+                  arabicStem: "المعلّم", 
+                  fullArabic: "الْمُعَلِّمُ وَصَلَ", 
+                  fullTranslit: "al-muʿallimu waṣala",
+                  options: [ { text: "المعلّمُ (-u)", value: "u", correct: true }, { text: "المعلّمَ (-a)", value: "a", correct: false }, { text: "المعلّمِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The teacher' is the subject doing the action." },
+                // 2
+                { english: "I thanked the <span class='highlight'>teacher</span>.", 
+                  arabicStem: "المعلّم", 
+                  fullArabic: "شَكَرْتُ الْمُعَلِّمَ", 
+                  fullTranslit: "shakartu l-muʿallima",
+                  options: [ { text: "المعلّمُ (-u)", value: "u", correct: false }, { text: "المعلّمَ (-a)", value: "a", correct: true }, { text: "المعلّمِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The teacher' is the direct object receiving the thanks." },
+                // 3
+                { english: "I spoke with the <span class='highlight'>teacher</span>.", 
+                  arabicStem: "المعلّم", 
+                  fullArabic: "تَكَلَّمْتُ مَعَ الْمُعَلِّمِ", 
+                  fullTranslit: "takallamtu maʿa l-muʿallimi",
+                  options: [ { text: "المعلّمُ (-u)", value: "u", correct: false }, { text: "المعلّمَ (-a)", value: "a", correct: false }, { text: "المعلّمِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): 'The teacher' comes directly after a preposition ('with')." },
+                // 4
+                { english: "The <span class='highlight'>book</span> is new.", 
+                  arabicStem: "الكتاب", 
+                  fullArabic: "الْكِتَابُ جَدِيدٌ", 
+                  fullTranslit: "al-kitābu jadīdun",
+                  options: [ { text: "الكتابُ (-u)", value: "u", correct: true }, { text: "الكتابَ (-a)", value: "a", correct: false }, { text: "الكتابِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The book' is the subject described as new." },
+                // 5
+                { english: "I read the <span class='highlight'>book</span>.", 
+                  arabicStem: "الكتاب", 
+                  fullArabic: "قَرَأْتُ الْكِتَابَ", 
+                  fullTranslit: "qaraʾtu l-kitāba",
+                  options: [ { text: "الكتابُ (-u)", value: "u", correct: false }, { text: "الكتابَ (-a)", value: "a", correct: true }, { text: "الكتابِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The book' is the direct object of 'read'." },
+                // 6
+                { english: "I learned from the <span class='highlight'>book</span>.", 
+                  arabicStem: "الكتاب", 
+                  fullArabic: "تَعَلَّمْتُ مِنَ الْكِتَابِ", 
+                  fullTranslit: "taʿallamtu mina l-kitābi",
+                  options: [ { text: "الكتابُ (-u)", value: "u", correct: false }, { text: "الكتابَ (-a)", value: "a", correct: false }, { text: "الكتابِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after the preposition 'from' (min)." },
+                // 7
+                { english: "The <span class='highlight'>house</span> is big.", 
+                  arabicStem: "البيت", 
+                  fullArabic: "الْبَيْتُ كَبِيرٌ", 
+                  fullTranslit: "al-baytu kabīrun",
+                  options: [ { text: "البيتُ (-u)", value: "u", correct: true }, { text: "البيتَ (-a)", value: "a", correct: false }, { text: "البيتِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The house' is the subject." },
+                // 8
+                { english: "I entered the <span class='highlight'>house</span>.", 
+                  arabicStem: "البيت", 
+                  fullArabic: "دَخَلْتُ الْبَيْتَ", 
+                  fullTranslit: "dakhaltu l-bayta",
+                  options: [ { text: "البيتُ (-u)", value: "u", correct: false }, { text: "البيتَ (-a)", value: "a", correct: true }, { text: "البيتِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The house' is the direct object of entered." },
+                // 9
+                { english: "I live in the <span class='highlight'>house</span>.", 
+                  arabicStem: "البيت", 
+                  fullArabic: "أَسْكُنُ فِي الْبَيْتِ", 
+                  fullTranslit: "askunu fī l-bayti",
+                  options: [ { text: "البيتُ (-u)", value: "u", correct: false }, { text: "البيتَ (-a)", value: "a", correct: false }, { text: "البيتِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after the preposition 'in' (fī)." },
+                // 10
+                { english: "The <span class='highlight'>student</span> wrote a letter.", 
+                  arabicStem: "الطالب", 
+                  fullArabic: "الطَّالِبُ كَتَبَ رِسَالَةً", 
+                  fullTranslit: "aṭ-ṭālibu kataba risālatan",
+                  options: [ { text: "الطالبُ (-u)", value: "u", correct: true }, { text: "الطالبَ (-a)", value: "a", correct: false }, { text: "الطالبِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The student' is the subject." },
+                // 11
+                { english: "I saw the <span class='highlight'>student</span>.", 
+                  arabicStem: "الطالب", 
+                  fullArabic: "رَأَيْتُ الطَّالِبَ", 
+                  fullTranslit: "raʾaytu ṭ-ṭāliba",
+                  options: [ { text: "الطالبُ (-u)", value: "u", correct: false }, { text: "الطالبَ (-a)", value: "a", correct: true }, { text: "الطالبِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The student' is the direct object." },
+                // 12
+                { english: "I gave the pen to the <span class='highlight'>student</span>.", 
+                  arabicStem: "الطالب", 
+                  fullArabic: "أَعْطَيْتُ الْقَلَمَ لِلطَّالِبِ", 
+                  fullTranslit: "aʿṭaytu l-qalama liṭ-ṭālibi",
+                  options: [ { text: "الطالبُ (-u)", value: "u", correct: false }, { text: "الطالبَ (-a)", value: "a", correct: false }, { text: "الطالبِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after the preposition 'to' (li)." },
+                // 13
+                { english: "The <span class='highlight'>messenger</span> came.", 
+                  arabicStem: "الرسول", 
+                  fullArabic: "الرَّسُولُ جَاءَ", 
+                  fullTranslit: "ar-rasūlu jāʾa",
+                  options: [ { text: "الرسولُ (-u)", value: "u", correct: true }, { text: "الرسولَ (-a)", value: "a", correct: false }, { text: "الرسولِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): subject." },
+                // 14
+                { english: "I believed the <span class='highlight'>messenger</span>.", 
+                  arabicStem: "الرسول", 
+                  fullArabic: "صَدَّقْتُ الرَّسُولَ", 
+                  fullTranslit: "ṣaddaqtu r-rasūla",
+                  options: [ { text: "الرسولُ (-u)", value: "u", correct: false }, { text: "الرسولَ (-a)", value: "a", correct: true }, { text: "الرسولِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): direct object." },
+                // 15
+                { english: "I sent peace upon the <span class='highlight'>messenger</span>.", 
+                  arabicStem: "الرسول", 
+                  fullArabic: "أَرْسَلْتُ السَّلَامَ عَلَى الرَّسُولِ", 
+                  fullTranslit: "arsaltu s-salāma ʿalā r-rasūli",
+                  options: [ { text: "الرسولُ (-u)", value: "u", correct: false }, { text: "الرسولَ (-a)", value: "a", correct: false }, { text: "الرسولِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after preposition 'upon' (ʿalā)." },
+                // 16
+                { english: "The <span class='highlight'>mosque</span> is clean.", 
+                  arabicStem: "المسجد", 
+                  fullArabic: "الْمَسْجِدُ نَظِيفٌ", 
+                  fullTranslit: "al-masjidu naẓīfun",
+                  options: [ { text: "المسجدُ (-u)", value: "u", correct: true }, { text: "المسجدَ (-a)", value: "a", correct: false }, { text: "المسجدِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): subject." },
+                // 17
+                { english: "I visited the <span class='highlight'>mosque</span>.", 
+                  arabicStem: "المسجد", 
+                  fullArabic: "زُرْتُ الْمَسْجِدَ", 
+                  fullTranslit: "zurtu l-masjida",
+                  options: [ { text: "المسجدُ (-u)", value: "u", correct: false }, { text: "المسجدَ (-a)", value: "a", correct: true }, { text: "المسجدِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): direct object." },
+                // 18
+                { english: "I prayed in the <span class='highlight'>mosque</span>.", 
+                  arabicStem: "المسجد", 
+                  fullArabic: "صَلَّيْتُ فِي الْمَسْجِدِ", 
+                  fullTranslit: "ṣallaytu fī l-masjidi",
+                  options: [ { text: "المسجدُ (-u)", value: "u", correct: false }, { text: "المسجدَ (-a)", value: "a", correct: false }, { text: "المسجدِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after preposition 'in' (fī)." },
+                // 19
+                { english: "The door of the <span class='highlight'>house</span> is open.", 
+                  arabicStem: "البيت", 
+                  fullArabic: "بَابُ الْبَيْتِ مَفْتُوحٌ", 
+                  fullTranslit: "bābu l-bayti maftūḥun",
+                  options: [ { text: "البيتُ (-u)", value: "u", correct: false }, { text: "البيتَ (-a)", value: "a", correct: false }, { text: "البيتِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): second term of idafa (possessor) is always genitive." },
+                // 20
+                { english: "The key of the <span class='highlight'>car</span> is lost.", 
+                  arabicStem: "السيارة", 
+                  fullArabic: "مِفْتَاحُ السَّيَّارَةِ مَفْقُودٌ", 
+                  fullTranslit: "miftāḥu s-sayyārati mafqūdun",
+                  options: [ { text: "السيارةُ (-u)", value: "u", correct: false }, { text: "السيارةَ (-a)", value: "a", correct: false }, { text: "السيارةِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): second term of idafa." },
+                // 21
+                { english: "The teacher of the <span class='highlight'>school</span> arrived.", 
+                  arabicStem: "المدرسة", 
+                  fullArabic: "مُعَلِّمُ الْمَدْرَسَةِ وَصَلَ", 
+                  fullTranslit: "muʿallimu l-madrasati waṣala",
+                  options: [ { text: "المدرسةُ (-u)", value: "u", correct: false }, { text: "المدرسةَ (-a)", value: "a", correct: false }, { text: "المدرسةِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): second term of idafa." },
+                // 22
+                { english: "The son of the <span class='highlight'>king</span> is brave.", 
+                  arabicStem: "الملك", 
+                  fullArabic: "ابْنُ الْمَلِكِ شُجَاعٌ", 
+                  fullTranslit: "ibnu l-maliki shujāʿun",
+                  options: [ { text: "الملكُ (-u)", value: "u", correct: false }, { text: "الملكَ (-a)", value: "a", correct: false }, { text: "الملكِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): second term of idafa." },
+                // 23
+                { english: "The book of the <span class='highlight'>student</span> is thick.", 
+                  arabicStem: "الطالب", 
+                  fullArabic: "كِتَابُ الطَّالِبِ سَمِيكٌ", 
+                  fullTranslit: "kitābu ṭ-ṭālibi samīkun",
+                  options: [ { text: "الطالبُ (-u)", value: "u", correct: false }, { text: "الطالبَ (-a)", value: "a", correct: false }, { text: "الطالبِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): second term of idafa." },
+                // 24
+                { english: "I read a <span class='highlight'>new</span> book.", 
+                  arabicStem: "جديد", 
+                  fullArabic: "قَرَأْتُ كِتَابًا جَدِيدًا", 
+                  fullTranslit: "qaraʾtu kitāban jadīdan",
+                  options: [ { text: "جديدٌ (-u)", value: "u", correct: false }, { text: "جديدًا (-a)", value: "a", correct: true }, { text: "جديدٍ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): adjective matches the noun 'book' (object) in case." },
+                // 25
+                { english: "The <span class='highlight'>new</span> book is useful.", 
+                  arabicStem: "جديد", 
+                  fullArabic: "الْكِتَابُ الْجَدِيدُ مُفِيدٌ", 
+                  fullTranslit: "al-kitābu l-jadīdu mufīdun",
+                  options: [ { text: "جديدٌ (-u)", value: "u", correct: true }, { text: "جديدًا (-a)", value: "a", correct: false }, { text: "جديدٍ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): adjective matches the subject noun." },
+                // 26 — Subject + object + verb
+                { english: "The <span class='highlight'>man</span> opened the door.", 
+                  arabicStem: "الرجل", 
+                  fullArabic: "الرَّجُلُ فَتَحَ الْبَابَ", 
+                  fullTranslit: "ar-rajulu fataḥa l-bāba",
+                  options: [ { text: "الرجلُ (-u)", value: "u", correct: true }, { text: "الرجلَ (-a)", value: "a", correct: false }, { text: "الرجلِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The man' is the subject performing the action." },
+                // 27 — Direct object
+                { english: "I saw the <span class='highlight'>man</span> in the market.", 
+                  arabicStem: "الرجل", 
+                  fullArabic: "رَأَيْتُ الرَّجُلَ فِي السُّوقِ", 
+                  fullTranslit: "raʾaytu r-rajula fī s-sūqi",
+                  options: [ { text: "الرجلُ (-u)", value: "u", correct: false }, { text: "الرجلَ (-a)", value: "a", correct: true }, { text: "الرجلِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The man' is the direct object of 'saw'." },
+                // 28 — Preposition
+                { english: "I passed by the <span class='highlight'>man</span>.", 
+                  arabicStem: "الرجل", 
+                  fullArabic: "مَرَرْتُ بِالرَّجُلِ", 
+                  fullTranslit: "marartu bi-r-rajuli",
+                  options: [ { text: "الرجلُ (-u)", value: "u", correct: false }, { text: "الرجلَ (-a)", value: "a", correct: false }, { text: "الرجلِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after the preposition 'by' (bi)." },
+                // 29 — Subject (feminine)
+                { english: "The <span class='highlight'>woman</span> cooked the food.", 
+                  arabicStem: "المرأة", 
+                  fullArabic: "الْمَرْأَةُ طَبَخَتِ الطَّعَامَ", 
+                  fullTranslit: "al-marʾatu ṭabakhati ṭ-ṭaʿāma",
+                  options: [ { text: "المرأةُ (-u)", value: "u", correct: true }, { text: "المرأةَ (-a)", value: "a", correct: false }, { text: "المرأةِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The woman' is the subject." },
+                // 30 — Object
+                { english: "I helped the <span class='highlight'>woman</span>.", 
+                  arabicStem: "المرأة", 
+                  fullArabic: "سَاعَدْتُ الْمَرْأَةَ", 
+                  fullTranslit: "sāʿadtu l-marʾata",
+                  options: [ { text: "المرأةُ (-u)", value: "u", correct: false }, { text: "المرأةَ (-a)", value: "a", correct: true }, { text: "المرأةِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The woman' is the direct object of 'helped'." },
+                // 31 — Preposition
+                { english: "I spoke to the <span class='highlight'>woman</span>.", 
+                  arabicStem: "المرأة", 
+                  fullArabic: "تَحَدَّثْتُ إِلَى الْمَرْأَةِ", 
+                  fullTranslit: "taḥaddathtu ilā l-marʾati",
+                  options: [ { text: "المرأةُ (-u)", value: "u", correct: false }, { text: "المرأةَ (-a)", value: "a", correct: false }, { text: "المرأةِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after the preposition 'to' (ilā)." },
+                // 32 — Subject + verb (dual role)
+                { english: "The <span class='highlight'>sun</span> rises in the east.", 
+                  arabicStem: "الشمس", 
+                  fullArabic: "الشَّمْسُ تَطْلُعُ فِي الشَّرْقِ", 
+                  fullTranslit: "ash-shamsu taṭluʿu fī sh-sharqi",
+                  options: [ { text: "الشمسُ (-u)", value: "u", correct: true }, { text: "الشمسَ (-a)", value: "a", correct: false }, { text: "الشمسِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The sun' is the subject." },
+                // 33 — Object
+                { english: "I see the <span class='highlight'>sun</span> every morning.", 
+                  arabicStem: "الشمس", 
+                  fullArabic: "أَرَى الشَّمْسَ كُلَّ صَبَاحٍ", 
+                  fullTranslit: "arā sh-shamsa kulla ṣabāḥin",
+                  options: [ { text: "الشمسُ (-u)", value: "u", correct: false }, { text: "الشمسَ (-a)", value: "a", correct: true }, { text: "الشمسِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The sun' is the direct object of 'see'." },
+                // 34 — Preposition
+                { english: "We talked about the <span class='highlight'>sun</span>.", 
+                  arabicStem: "الشمس", 
+                  fullArabic: "تَحَدَّثْنَا عَنِ الشَّمْسِ", 
+                  fullTranslit: "taḥaddathnā ʿani sh-shamsi",
+                  options: [ { text: "الشمسُ (-u)", value: "u", correct: false }, { text: "الشمسَ (-a)", value: "a", correct: false }, { text: "الشمسِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after the preposition 'about' (ʿan)." },
+                // 35 — Idafa (possession)
+                { english: "The light of the <span class='highlight'>moon</span> is beautiful.", 
+                  arabicStem: "القمر", 
+                  fullArabic: "نُورُ الْقَمَرِ جَمِيلٌ", 
+                  fullTranslit: "nūru l-qamari jamīlun",
+                  options: [ { text: "القمرُ (-u)", value: "u", correct: false }, { text: "القمرَ (-a)", value: "a", correct: false }, { text: "القمرِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): second term of idafa (possessor) is always genitive." },
+                // 36 — Idafa
+                { english: "The prayer of the <span class='highlight'>believer</span> is strong.", 
+                  arabicStem: "المؤمن", 
+                  fullArabic: "صَلَاةُ الْمُؤْمِنِ قَوِيَّةٌ", 
+                  fullTranslit: "ṣalātu l-muʾmini qawiyyatun",
+                  options: [ { text: "المؤمنُ (-u)", value: "u", correct: false }, { text: "المؤمنَ (-a)", value: "a", correct: false }, { text: "المؤمنِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): second term of idafa." },
+                // 37 — Idafa with adjective
+                { english: "The door of the <span class='highlight'>new</span> house is open.", 
+                  arabicStem: "جديد", 
+                  fullArabic: "بَابُ الْبَيْتِ الْجَدِيدِ مَفْتُوحٌ", 
+                  fullTranslit: "bābu l-bayti l-jadīdi maftūḥun",
+                  options: [ { text: "جديدٌ (-u)", value: "u", correct: false }, { text: "جديدًا (-a)", value: "a", correct: false }, { text: "جديدٍ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): adjective matches the noun (house) which is genitive." },
+                // 38 — Adjective in nominative
+                { english: "The <span class='highlight'>beautiful</span> garden is wide.", 
+                  arabicStem: "جميل", 
+                  fullArabic: "الْحَدِيقَةُ الْجَمِيلَةُ وَاسِعَةٌ", 
+                  fullTranslit: "al-ḥadīqatu l-jamīlatu wāsiʿatun",
+                  options: [ { text: "جميلٌ (-u)", value: "u", correct: true }, { text: "جميلًا (-a)", value: "a", correct: false }, { text: "جميلٍ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): adjective matches the subject noun." },
+                // 39 — Adjective in accusative
+                { english: "She has a <span class='highlight'>beautiful</span> smile.", 
+                  arabicStem: "جميل", 
+                  fullArabic: "لَدَيْهَا ابْتِسَامَةٌ جَمِيلَةٌ", 
+                  fullTranslit: "ladayhā ibtisāmatun jamīlatun",
+                  options: [ { text: "جميلٌ (-u)", value: "u", correct: true }, { text: "جميلًا (-a)", value: "a", correct: false }, { text: "جميلٍ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): adjective matches the predicate noun." },
+                // 40 — Adjective in accusative (object)
+                { english: "I bought a <span class='highlight'>beautiful</span> dress.", 
+                  arabicStem: "جميل", 
+                  fullArabic: "اشْتَرَيْتُ فُسْتَانًا جَمِيلًا", 
+                  fullTranslit: "ishtaraytu fustānan jamīlan",
+                  options: [ { text: "جميلٌ (-u)", value: "u", correct: false }, { text: "جميلًا (-a)", value: "a", correct: true }, { text: "جميلٍ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): adjective matches the object noun 'dress'." },
+                // 41 — Subject (friend)
+                { english: "The <span class='highlight'>friend</span> helped me.", 
+                  arabicStem: "الصديق", 
+                  fullArabic: "الصَّدِيقُ سَاعَدَنِي", 
+                  fullTranslit: "aṣ-ṣadīqu sāʿadanī",
+                  options: [ { text: "الصديقُ (-u)", value: "u", correct: true }, { text: "الصديقَ (-a)", value: "a", correct: false }, { text: "الصديقِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The friend' is the subject." },
+                // 42 — Object (friend)
+                { english: "I met the <span class='highlight'>friend</span> at the mosque.", 
+                  arabicStem: "الصديق", 
+                  fullArabic: "قَابَلْتُ الصَّدِيقَ فِي الْمَسْجِدِ", 
+                  fullTranslit: "qābaltu ṣ-ṣadīqa fī l-masjidi",
+                  options: [ { text: "الصديقُ (-u)", value: "u", correct: false }, { text: "الصديقَ (-a)", value: "a", correct: true }, { text: "الصديقِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The friend' is the direct object of 'met'." },
+                // 43 — Preposition (friend)
+                { english: "I went with the <span class='highlight'>friend</span>.", 
+                  arabicStem: "الصديق", 
+                  fullArabic: "ذَهَبْتُ مَعَ الصَّدِيقِ", 
+                  fullTranslit: "dhahabtu maʿa ṣ-ṣadīqi",
+                  options: [ { text: "الصديقُ (-u)", value: "u", correct: false }, { text: "الصديقَ (-a)", value: "a", correct: false }, { text: "الصديقِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after the preposition 'with' (maʿa)." },
+                // 44 — Subject (water)
+                { english: "The <span class='highlight'>water</span> is cold.", 
+                  arabicStem: "الماء", 
+                  fullArabic: "الْمَاءُ بَارِدٌ", 
+                  fullTranslit: "al-māʾu bāridun",
+                  options: [ { text: "الماءُ (-u)", value: "u", correct: true }, { text: "الماءَ (-a)", value: "a", correct: false }, { text: "الماءِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The water' is the subject." },
+                // 45 — Object (water)
+                { english: "I drank the <span class='highlight'>water</span>.", 
+                  arabicStem: "الماء", 
+                  fullArabic: "شَرِبْتُ الْمَاءَ", 
+                  fullTranslit: "sharibtu l-māʾa",
+                  options: [ { text: "الماءُ (-u)", value: "u", correct: false }, { text: "الماءَ (-a)", value: "a", correct: true }, { text: "الماءِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The water' is the direct object of 'drank'." },
+                // 46 — Preposition (water)
+                { english: "I poured from the <span class='highlight'>water</span>.", 
+                  arabicStem: "الماء", 
+                  fullArabic: "صَبَبْتُ مِنَ الْمَاءِ", 
+                  fullTranslit: "ṣababtu mina l-māʾi",
+                  options: [ { text: "الماءُ (-u)", value: "u", correct: false }, { text: "الماءَ (-a)", value: "a", correct: false }, { text: "الماءِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): after the preposition 'from' (min)." },
+                // 47 — Subject (tree)
+                { english: "The <span class='highlight'>tree</span> is tall.", 
+                  arabicStem: "الشجرة", 
+                  fullArabic: "الشَّجَرَةُ طَوِيلَةٌ", 
+                  fullTranslit: "ash-shajaratu ṭawīlatun",
+                  options: [ { text: "الشجرةُ (-u)", value: "u", correct: true }, { text: "الشجرةَ (-a)", value: "a", correct: false }, { text: "الشجرةِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Nominative (-u): 'The tree' is the subject." },
+                // 48 — Object (tree)
+                { english: "I saw the <span class='highlight'>tree</span>.", 
+                  arabicStem: "الشجرة", 
+                  fullArabic: "رَأَيْتُ الشَّجَرَةَ", 
+                  fullTranslit: "raʾaytu sh-shajarata",
+                  options: [ { text: "الشجرةُ (-u)", value: "u", correct: false }, { text: "الشجرةَ (-a)", value: "a", correct: true }, { text: "الشجرةِ (-i)", value: "i", correct: false } ], 
+                  explanation: "Accusative (-a): 'The tree' is the direct object of 'saw'." },
+                // 49 — Idafa (tree)
+                { english: "The leaves of the <span class='highlight'>tree</span> fell.", 
+                  arabicStem: "الشجرة", 
+                  fullArabic: "أَوْرَاقُ الشَّجَرَةِ سَقَطَتْ", 
+                  fullTranslit: "awrāqu sh-shajarati saqaṭat",
+                  options: [ { text: "الشجرةُ (-u)", value: "u", correct: false }, { text: "الشجرةَ (-a)", value: "a", correct: false }, { text: "الشجرةِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): second term of idafa (possessor) is always genitive." },
+                // 50 — Idafa (girl)
+                { english: "The bag of the <span class='highlight'>girl</span> is red.", 
+                  arabicStem: "البنت", 
+                  fullArabic: "حَقِيبَةُ الْبِنْتِ حَمْرَاءُ", 
+                  fullTranslit: "ḥaqībatu l-binti ḥamrāʾu",
+                  options: [ { text: "البنتُ (-u)", value: "u", correct: false }, { text: "البنتَ (-a)", value: "a", correct: false }, { text: "البنتِ (-i)", value: "i", correct: true } ], 
+                  explanation: "Genitive (-i): second term of idafa." }
+            ];
+
+            console.log('Total questions:', questions.length); // 25
+
+            // ---------- DOM ELEMENTS ----------
+            const englishPrompt = document.getElementById('englishPrompt');
+            const arabicDisplay = document.getElementById('arabicDisplay');
+            const arabicTranslit = document.getElementById('arabicTranslit');
+            const optionsContainer = document.getElementById('optionsContainer');
+            const optionBtns = Array.from(document.querySelectorAll('.option-btn'));
+            const feedbackArea = document.getElementById('feedbackArea');
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            const fullSentenceContainer = document.getElementById('fullSentenceContainer');
+            const fullSentenceArabic = document.getElementById('fullSentenceArabic');
+            const fullSentenceTranslit = document.getElementById('fullSentenceTranslit');
+            const nextButtonContainer = document.getElementById('nextButtonContainer');
+            const nextButton = document.getElementById('nextButton');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const streakDisplay = document.getElementById('streakDisplay');
+
+            // ---------- GAME STATE ----------
+            let currentQuestion = null;
+            let currentOptions = [];
+            let score = 0;
+            let streak = 0;
+            let canAnswer = true;
+            let answered = false;
+            let lastQuestionIndex = -1;
+
+            // ---------- HELPER FUNCTIONS ----------
+            function pickRandomQuestion() {
+                if (questions.length === 0) return null;
+                let idx = Math.floor(Math.random() * questions.length);
+                if (questions.length > 1) {
+                    while (idx === lastQuestionIndex) {
+                        idx = Math.floor(Math.random() * questions.length);
+                    }
+                }
+                lastQuestionIndex = idx;
+                return questions[idx];
+            }
+
+            function resetButtons() {
+                optionBtns.forEach(btn => {
+                    btn.disabled = false;
+                    btn.classList.remove('correct', 'wrong');
+                });
+            }
+
+            function updateStatsUI() {
+                scoreDisplay.textContent = score;
+                streakDisplay.textContent = streak;
+            }
+
+            function loadQuestion() {
+                const q = pickRandomQuestion();
+                if (!q) return;
+                currentQuestion = q;
+                currentOptions = q.options;
+
+                englishPrompt.innerHTML = q.english;
+                arabicDisplay.textContent = q.arabicStem;
+                arabicTranslit.textContent = ''; // clear until answer
+
+                optionBtns.forEach((btn) => {
+                    const value = btn.dataset.value;
+                    const opt = currentOptions.find(o => o.value === value);
+                    if (opt) {
+                        btn.textContent = opt.text;
+                    }
+                });
+
+                feedbackArea.classList.remove('correct-fb', 'wrong-fb');
+                feedbackMessage.textContent = 'Click an ending above to test your knowledge.';
+                nextButtonContainer.classList.add('hidden');
+                fullSentenceContainer.classList.add('hidden');
+                fullSentenceArabic.textContent = '';
+                fullSentenceTranslit.textContent = '';
+
+                resetButtons();
+                canAnswer = true;
+                answered = false;
+            }
+
+            function checkAnswer(selectedValue) {
+                if (!canAnswer || answered || !currentQuestion) return;
+                canAnswer = false;
+                answered = true;
+
+                optionBtns.forEach(btn => btn.disabled = true);
+
+                const selectedOption = currentOptions.find(o => o.value === selectedValue);
+                const isCorrect = selectedOption ? selectedOption.correct : false;
+
+                optionBtns.forEach(btn => {
+                    const val = btn.dataset.value;
+                    const opt = currentOptions.find(o => o.value === val);
+                    if (opt && opt.correct) {
+                        btn.classList.add('correct');
+                    }
+                    if (val === selectedValue && !isCorrect) {
+                        btn.classList.add('wrong');
+                    }
+                });
+
+                // Update Arabic display with the full word (with vowel) for the stem
+                const correctOption = currentOptions.find(o => o.correct === true);
+                if (correctOption) {
+                    let displayWord = correctOption.text;
+                    displayWord = displayWord.replace(/\s*\(-[uai]\)$/, '');
+                    arabicDisplay.textContent = displayWord;
+                }
+
+                // Show full sentence after answer
+                if (currentQuestion.fullArabic) {
+                    fullSentenceArabic.textContent = currentQuestion.fullArabic;
+                    fullSentenceTranslit.textContent = currentQuestion.fullTranslit || '';
+                    fullSentenceContainer.classList.remove('hidden');
+                }
+
+                // Update score and streak
+                if (isCorrect) {
+                    score += 1;
+                    streak += 1;
+                    feedbackArea.classList.add('correct-fb');
+                    feedbackArea.classList.remove('wrong-fb');
+                    feedbackMessage.textContent = '✅ Correct! ' + (currentQuestion.explanation || '');
+                } else {
+                    streak = 0;
+                    feedbackArea.classList.add('wrong-fb');
+                    feedbackArea.classList.remove('correct-fb');
+                    feedbackMessage.textContent = '❌ Incorrect. ' + (currentQuestion.explanation || '');
+                }
+                updateStatsUI();
+                nextButtonContainer.classList.remove('hidden');
+            }
+
+            function nextQuestion() {
+                loadQuestion();
+            }
+
+            // ---------- EVENT LISTENERS ----------
+            optionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const val = this.dataset.value;
+                    checkAnswer(val);
+                });
+            });
+
+            nextButton.addEventListener('click', nextQuestion);
+
+            document.addEventListener('keydown', function(e) {
+                const key = e.key;
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+                if (key === 'Enter') {
+                    e.preventDefault();
+                    if (!nextButtonContainer.classList.contains('hidden')) {
+                        nextQuestion();
+                    }
+                    return;
+                }
+
+                if (!canAnswer || answered) return;
+
+                let selectedValue = null;
+                if (key === '1' || key === 'u' || key === 'U') selectedValue = 'u';
+                else if (key === '2' || key === 'a' || key === 'A') selectedValue = 'a';
+                else if (key === '3' || key === 'i' || key === 'I') selectedValue = 'i';
+
+                if (selectedValue) {
+                    e.preventDefault();
+                    checkAnswer(selectedValue);
+                }
+            });
+
+            // ---------- START GAME ----------
+            score = 0; streak = 0; updateStatsUI();
+            loadQuestion();
+        })();
+    </script>
+</body>
+</html>
